@@ -1910,6 +1910,38 @@ var chart = ui.Chart.image.series({
 });
 
 
+// Add options to customize the chart
+chart.setOptions({
+  title: 'Vegetation Indices Over Time', // Add a chart title
+  vAxis: {
+    title: 'Index Value', // Y-axis label
+    minValue: -1,        // Minimum Y-axis value
+    maxValue: 1,         // Maximum Y-axis value
+    //scaleType: 'log'     // Set scale to logarithmic
+
+  },
+  hAxis: {
+    format: 'scientific',
+    title: 'Date' // X-axis label
+  },
+  series: {
+    0: {lineWidth: 3, color: 'E37D05', pointSize: 7},
+    1: {lineWidth: 7, color: '1D6B99', lineDashStyle: [4, 4]},
+    2: {lineWidth: 3, color: 'E37D05', pointSize: 7},
+    3: {lineWidth: 7, color: '1D6B99', lineDashStyle: [4, 4]}
+  
+  },
+  legend: {
+    position: 'right'     // Position of the legend
+  },
+  curveType: 'function',    // Smoothing option for lines
+  backgroundColor: '#f0f8ff', // Change background color
+
+  chartArea: {backgroundColor: 'EBEBEB'}   
+});
+
+
+
 
 var chart2 = ui.Chart.image.series({
   imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
@@ -1918,36 +1950,6 @@ var chart2 = ui.Chart.image.series({
   scale: 1000,        // Adjust scale as needed
   xProperty: 'system:time_start', // gets the image at a specific time 
 });
-
-// Add options to customize the chart
-chart.setOptions({
-  title: 'Vegetation Indices Over Time', // Add a chart title
-  vAxis: {
-    title: 'Index Value', // Y-axis label
-    minValue: -1,        // Minimum Y-axis value
-    maxValue: 1         // Maximum Y-axis value
-  },
-  hAxis: {
-    title: 'Date' // X-axis label
-  },
-  series: {
-    0: { color: 'blue' },     // NDVI series
-    1: { color: 'orange' },   // GNDVI series
-    2: { color: 'cyan' },     // GRNDVI series
-    3: { color: 'indigo' },  // NDUI series
-    4: { color: 'red' }      // NDWI series
-    },
-  legend: {
-    position: 'right'     // Position of the legend
-  },
-  curveType: 'function',    // Smoothing option for lines
-  backgroundColor: '#f0f8ff' // Change background color
-
-});
-
-
-
-
 
 
 
