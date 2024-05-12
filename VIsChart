@@ -1909,9 +1909,13 @@ var chart = ui.Chart.image.series({
   xProperty: 'system:time_start', // gets the image at a specific time 
 });
 
-
-
-
+var chart2 = ui.Chart.image.series({
+  imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'DVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
+  region: ROI,
+  reducer: ee.Reducer.mean(),
+  scale: 100,        // Adjust scale as needed
+  xProperty: 'system:time_start', // gets the image at a specific time 
+});
 
 // Add options to customize the chart
 chart.setOptions({
@@ -1952,7 +1956,7 @@ chart.setOptions({
 
 // Display the chart in the Earth Engine console
 print(chart)
-
+print(chart2)
 
 
 
