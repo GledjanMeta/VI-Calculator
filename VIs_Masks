@@ -1992,7 +1992,7 @@ var visParams = {
     DVI: {min: -1, max: 2000, palette: ['red', 'brown','orange','chartreuse', 'green']},
     
     
-    EVI: {min: -1, max: 1, palette: ['blue', 'orange','chartreuse', 'green']},
+    EVI: {min: 0, max: 1, palette: ['red', 'orange','chartreuse', 'green']},
     EVI2: {min: -1, max: 1, palette: ['blue', 'orange','chartreuse', 'green']},
     
     
