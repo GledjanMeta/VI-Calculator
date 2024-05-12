@@ -1874,9 +1874,22 @@ var addIndices = function(img){
     var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');                           // Normalized Difference Water Index (NDWI)
 
    // Return the image with all calculated indices added as bands
-    return img.addBands(NDVI).addBands(GNDVI).addBands(NDGRI).addBands(NGVI).addBands(SRVI)
-              .addBands(RVI).addBands(DVI).addBands(EVI2).addBands(EVI).addBands(GDVI)
-              .addBands(TVI).addBands(MTVI).addBands(MSAVI).addBands(OSAVI).addBands(NDUI).addBands(NDWI);
+    return img.addBands(NDVI)
+              .addBands(GNDVI)
+              .addBands(NDGRI)
+              .addBands(NGVI)
+              .addBands(SRVI)
+              .addBands(RVI)
+              .addBands(DVI)
+              .addBands(EVI)
+              .addBands(EVI2)
+              .addBands(GDVI)
+              .addBands(TVI)
+              .addBands(MTVI)
+              .addBands(MSAVI)
+              .addBands(OSAVI)
+              .addBands(NDUI)
+              .addBands(NDWI);
 };
 
 
@@ -1910,8 +1923,8 @@ chart.setOptions({
     0: { color: 'blue' },     // NDVI series
     1: { color: 'orange' },   // GNDVI series
     2: { color: 'cyan' },     // GRNDVI series
-    3: { color: 'magenta' },  // NDGRI series
-    4: { color: 'teal' },     // NGVI series
+    3: { color: 'darkcyan'},  // NDGRI series
+    4: { color: 'magenta'},   // NGVI series
     5: { color: 'teal' },     // SRVI series
     6: { color: 'brown' },    // RVI series
     7: { color: 'navy' },     // DVI series
