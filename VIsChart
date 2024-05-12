@@ -1947,17 +1947,6 @@ chart.setOptions({
 });
 
 
-
-
-
-
-
-
-
-
-
-
-
 var chart2 = ui.Chart.image.series({
   imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
   region: ROI,
