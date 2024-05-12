@@ -1876,7 +1876,7 @@ var addIndices = function(img) {
    // Return the image with all calculated indices added as bands
     return img.addBands(NDVI).addBands(GNDVI).addBands(NDGRI).addBands(NGVI).addBands(SRVI)
               .addBands(RVI).addBands(DVI).addBands(EVI2).addBands(EVI).addBands(GDVI)
-              .addBands(TVI).addBands(MTVI).addBands(MSAVI).addBands(OSAVI).addBands(NDUI).addBands(NDWI);
+              .addBands(TVI).addBands(MTVI).addBands(MSAVI).addBands(OSAVI).addBands(NDUI).addBands(NDWI)
 };
 
 //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
