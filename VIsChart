@@ -1821,7 +1821,7 @@ var addIndices = function(img){
     var NGVI = img.expression('B8/B3',{
             'B8': img.select('B8'), // NIR
             'B3': img.select('B3')  // Green
-        }).rename('GRVI');                         //Simple ratio near-infrared (NIR)/green ratio VI
+        }).rename('NGVI');                         //Simple ratio near-infrared (NIR)/green ratio VI
     var SRVI = img.expression('B8 / B4', {
         'B8': img.select('B8'), // NIR
         'B4': img.select('B4')  // Red
@@ -1900,14 +1900,18 @@ var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LE
 print(img);
 print(img.size()); // Nr of images that satisy the requests
 
-
+  
 var chart = ui.Chart.image.series({
-  imageCollection: img.select(['NDVI', 'GNDVI', 'GRNDVI', 'NDGRI', 'NGVI', 'SRVI', 'RVI', 'DVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI', 'NDUI', 'NDWI']),
+  imageCollection: img.select(['NDVI', 'GNDVI', 'GRNDVI', 'NDUI', 'NDWI']),
   region: ROI,
   reducer: ee.Reducer.mean(),
-  scale: 30,
+  scale: 100,        // Adjust scale as needed
   xProperty: 'system:time_start', // gets the image at a specific time 
-})
+});
+
+
+
+
 
 // Add options to customize the chart
 chart.setOptions({
