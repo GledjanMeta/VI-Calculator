@@ -1811,13 +1811,13 @@ Map.centerObject(ROI, 7);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var addIndices = function(img) {
-    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');                   // Normalized Difference Vegetation Index (NDVI)
-    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');                // Green Normalized Difference Vegetation Index (GNDVI)
-    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');               // Normalized Difference Green/Red Index (NDGRI)
+    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');       // Normalized Difference Vegetation Index (NDVI)
+    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');    // Green Normalized Difference Vegetation Index (GNDVI)
+    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');   // Normalized Difference Green/Red Index (NDGRI)
     var NGVI = img.expression('B8/B3',{
             'B8': img.select('B8'), // NIR
             'B3': img.select('B3')  // Green
-        }).rename('GRVI');                         //Simple ratio near-infrared (NIR)/green ratio VI
+        }).rename('GRVI');             //Simple ratio near-infrared (NIR)/green ratio VI
     var SRVI = img.expression('B8 / B4', {
         'B8': img.select('B8'), // NIR
         'B4': img.select('B4')  // Red
@@ -1836,8 +1836,6 @@ var addIndices = function(img) {
             'C1': 2.4,     // Coefficient for aerosol resistance
             'L': 1        // Canopy background adjustmen
         }).rename('EVI2');   // Enhanced Vegetation Index 2 (EVI2)
-    
-    // Calculate the Enhanced Vegetation Index (EVI)
     var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
             'B2': img.select('B2'),   // Blue band
             'B4': img.select('B4'),  // Red band
@@ -1846,65 +1844,35 @@ var addIndices = function(img) {
             'C1': 6,    // Coefficient for aerosol resistance
             'C2': 7.5, // Coefficient for aerosol resistance
             'L': 1    // Canopy background adjustment
-        }).rename('EVI');
-    
-    // Calculate Generalized Difference Vegetation Index (GDVI) using the SR approach and an exponent
+        }).rename('EVI');     // Calculate the Enhanced Vegetation Index (EVI)
     var GDVI = img.expression('(pow(SRVI,n)-1)/(pow(SRVI,n)+1)',{
             'SRVI': SRVI,
             'n': 1     // Exponent value for non-linear transformation
-        }).rename('GDVI');
-    
-    // Transformed Vegetation Index (TVI)
+        }).rename('GDVI'); // Calculate Generalized Difference Vegetation Index (GDVI) using the SR approach and an exponent
     var TVI = img.expression('1/2*(NDVI+0.5)', {
             'NDVI': NDVI // Use the previously calculated NDVI
-        }).rename('TVI');
-    
-    // Calculate the Modified Triangular Vegetation Index (MTVI)
+        }).rename('TVI');                  // Transformed Vegetation Index (TVI)
     var MTVI = img.expression('1/(2 *(1.2*(B8 - B3) - 2.5*(B4 - B3)))',{
               'B8': img.select('B8'),  // NIR band
               'B4': img.select('B4'), // RED band
               'B3': img.select('B3') // GREEN band
-          }).rename('MTVI');
-
-
-    // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
+          }).rename('MTVI');        // Calculate the Modified Triangular Vegetation Index (MTVI)
     var MSAVI = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))',{
             'B8': img.select('B8'), // Near Infrared band
             'B4': img.select('B4') // Red band
-        }).rename('MSAVI');
-    
-    // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
+        }).rename('MSAVI'); // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
     var OSAVI = img.expression('(B8-B4)/(B8+B4+L)',{
             'B8': img.select('B8'),   // NIR band
             'B4': img.select('B4'),  // Red band
             'L': 0.16               // Canopy background adjustment factor
-        }).rename('OSAVI');
-    
-    // Calculate the Normalized Difference Urban Index (NDUI)
-    var NDUI = img.normalizedDifference(['B8', 'B11']).rename('NDUI');
-    
-    // Normalized Difference Water Index (NDWI)
-    var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
-    
+        }).rename('OSAVI');                         // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
+    var NDUI = img.normalizedDifference(['B8', 'B11']).rename('NDUI');                            // Calculate the Normalized Difference Urban Index (NDUI)
+    var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');                           // Normalized Difference Water Index (NDWI)
 
    // Return the image with all calculated indices added as bands
-    return img
-        .addBands(NDVI)
-        .addBands(GNDVI)
-        .addBands(NDGRI)
-        .addBands(NGVI)
-        .addBands(SRVI)
-        .addBands(RVI)
-        .addBands(DVI)
-        .addBands(EVI2)
-        .addBands(EVI)
-        .addBands(GDVI)
-        .addBands(TVI)
-        .addBands(MTVI)
-        .addBands(MSAVI)
-        .addBands(OSAVI)
-        .addBands(NDUI)
-        .addBands(NDWI);
+    return img.addBands(NDVI).addBands(GNDVI).addBands(NDGRI).addBands(NGVI).addBands(SRVI)
+              .addBands(RVI).addBands(DVI).addBands(EVI2).addBands(EVI).addBands(GDVI)
+              .addBands(TVI).addBands(MTVI).addBands(MSAVI).addBands(OSAVI).addBands(NDUI).addBands(NDWI);
 };
 
 
