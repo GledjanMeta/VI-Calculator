@@ -1981,11 +1981,11 @@ print(img);
 // Define visualization parameters for each index
 var visParams = {
     NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
-    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3= 3.3  | 0 ->  3.3 -> 6.6  -> 1
-    GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4= 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
-    NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4= 5      |-1 -> -0.5 -> 0    -> 0.5 -> 1
+    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3 = 3.3 | 0 ->  3.3 -> 6.6  -> 1
+    GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5    |-1 -> -0.5 -> 0    -> 0.5 -> 1
+    NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
     NGVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},   //✔  3.5/5 = 0.7   | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
-    SRVI: {min: 0, max: 10, palette: ['red', 'orange','chartreuse']},
+    SRVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},  //✔  3.5/5 = 0.7    | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
     
     
     
@@ -2070,7 +2070,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-addIndexLayer(img, 'NGVI');// This will add also the NDVI layer to the map
+addIndexLayer(img, 'SRVI');// This will add also the NDVI layer to the map
 
 
 /*//Export IMG to Google Drive
