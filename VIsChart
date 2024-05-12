@@ -1810,13 +1810,18 @@ Map.centerObject(ROI, 7);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var addIndices = function(img) {
-    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');       // Normalized Difference Vegetation Index (NDVI)
-    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');    // Green Normalized Difference Vegetation Index (GNDVI)
-    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');   // Normalized Difference Green/Red Index (NDGRI)
+    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');              // Normalized Difference Vegetation Index (NDVI)
+    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');           // Green Normalized Difference Vegetation Index (GNDVI)
+    var GRNDVI = img.expression('B8-(B3+B4)/B8+(B3+B4)',{
+            'B8': img.select('B8'), // NIR
+            'B4': img.select('B4')  // Red
+            'B3': img.select('B3')  // Green
+        }).rename('GRNDVI'); //Green red NDVI     
+    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');               // Normalized Difference Green/Red Index (NDGRI)
     var NGVI = img.expression('B8/B3',{
             'B8': img.select('B8'), // NIR
             'B3': img.select('B3')  // Green
-        }).rename('GRVI');             //Simple ratio near-infrared (NIR)/green ratio VI
+        }).rename('GRVI');                         //Simple ratio near-infrared (NIR)/green ratio VI
     var SRVI = img.expression('B8 / B4', {
         'B8': img.select('B8'), // NIR
         'B4': img.select('B4')  // Red
@@ -1881,87 +1886,6 @@ print(img);
 print(img.size()); // Nr of images that satisy the requests
 
 
-// Define visualization parameters for each index
-var visParams = {
-    NDVI: {min: -1, max: 1, palette: ['red','orange','green']},  // min:0, max:1, palette: ["#ff0004","#f6ff00","#10d22c"]
-    GNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
-    NDGRI: {min: -1, max: 1, palette: ['blue', 'brown', 'green']},
-    NGVI: {min: 0, max: 3, palette: ['white', 'green', 'black']},
-    SRVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
-    RVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
-    DVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    EVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    EVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    TVI: {palette: ['blue', 'white', 'green']},
-    MTVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    NDUI: {min: -1, max: 1, palette: ['red', 'yellow', 'blue']}, // Updated palette to red, yellow, and blue
-    NDWI: {min: -1, max: 1, palette: ['red', 'yellow', 'blue']} // Updated palette to red, yellow, and blue
-};
-
-
-// Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(img, chosenIndex) {
-    // Check which index is chosen and add only that layer to the map
-    switch (chosenIndex) {
-        case 'NDVI':
-            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI');
-            break;
-        case 'GNDVI':
-            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI');
-            break;
-        case 'NDGRI':
-            Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI');
-            break;
-        case 'NGVI':
-            Map.addLayer(img.select('GRVI'), visParams.GRVI, 'NGVI');
-            break;
-        case 'SRVI':
-            Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI');
-            break;
-        case 'RVI':
-            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI');
-            break;
-        case 'DVI':
-            Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI');
-            break;
-        case 'EVI2':
-            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2');
-            break;
-        case 'EVI':
-            Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI');
-            break;
-        case 'GDVI':
-            Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI');
-            break;
-        case 'TVI':
-            Map.addLayer(img.select('TVI'), visParams.EVI, 'TVI');
-            break;
-        case 'MTVI':
-            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI');
-            break;
-        case 'MSAVI':
-            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI');
-            break;
-        case 'OSAVI':
-            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI');
-            break;
-        case 'NDUI':
-            Map.addLayer(img.select('NDUI'), visParams.NDUI, 'NDUI');
-            break;
-        case 'NDWI':
-            Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI');
-            break;
-        default:
-            console.log('Invalid index selected. Please choose a valid index.');
-            break;
-    }
-}
-
-
-
 var chart = ui.Chart.image.series({
   imageCollection: img.select(['NDVI','EVI','NDWI']),
   region: ROI,
@@ -2015,12 +1939,6 @@ var chart = ui.Chart.image.series({
 
 // Display the chart in the Earth Engine console
 print(chart)
-
-
-// Now use the function to add a specific layer to the map
-//addIndexLayer(img, 'NDVI');// This will add only the NDVI layer to the map
-addIndexLayer(img, 'NDVI');// This will add also the GNDVI layer to the map
-
 
 
 
