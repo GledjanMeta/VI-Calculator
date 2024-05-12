@@ -1814,10 +1814,10 @@ var addIndices = function(img){
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');           // Green Normalized Difference Vegetation Index (GNDVI)
     var GRNDVI = img.expression('B8-(B3+B4)/B8+(B3+B4)',{
             'B8': img.select('B8'), // NIR
-            'B4': img.select('B4')  // Red
+            'B4': img.select('B4'),  // Red
             'B3': img.select('B3')  // Green
         }).rename('GRNDVI'); //Green red NDVI     
-    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');               // Normalized Difference Green/Red Index (NDGRI)
+    var NDGRI = img.normalizedDifference(['B3','B4']).rename('NDGRI');               // Normalized Difference Green/Red Index (NDGRI)
     var NGVI = img.expression('B8/B3',{
             'B8': img.select('B8'), // NIR
             'B3': img.select('B3')  // Green
@@ -1876,6 +1876,7 @@ var addIndices = function(img){
    // Return the image with all calculated indices added as bands
     return img.addBands(NDVI)
               .addBands(GNDVI)
+              .addBands(GRNDVI)
               .addBands(NDGRI)
               .addBands(NGVI)
               .addBands(SRVI)
@@ -1904,7 +1905,7 @@ var chart = ui.Chart.image.series({
   imageCollection: img.select(['NDVI', 'GNDVI', 'GRNDVI', 'NDGRI', 'NGVI', 'SRVI', 'RVI', 'DVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI', 'NDUI', 'NDWI']),
   region: ROI,
   reducer: ee.Reducer.mean(),
-  scale: 100,
+  scale: 30,
   xProperty: 'system:time_start', // gets the image at a specific time 
 })
 
@@ -1944,19 +1945,6 @@ chart.setOptions({
   curveType: 'function'    // Smoothing option for lines
 });
 
-
-// Display the chart in the Earth Engine console
-print(chart)
-
-
-var chart = ui.Chart.image.series({
-  imageCollection: img.select(['NDUI','NDVI','NDWI','EVI']),
-  region: ROI,
-  reducer: ee.Reducer.mean(),
-  scale: 30,
-  xProperty: 'system:time_start' // gets the image at a specific time 
-  
-})
 
 // Display the chart in the Earth Engine console
 print(chart)
