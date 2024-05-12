@@ -1827,7 +1827,7 @@ Nuk po e kusptoj
 
 // Here we will tell the map to center and zoom to a particular location
 Map.setCenter(16.788971027309348,40.88463023575499, 7);
-Map.centerObject(ROI, 7);
+Map.centerObject(ROI, 9);
 
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
@@ -1980,7 +1980,7 @@ print(img);
 
 // Define visualization parameters for each index
 var visParams = {
-    NDVI: {min: -1, max: 1, palette: ['red','orange','green']},  //✔
+    NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},  //✔
     GNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
     GRNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
     NDGRI: {min: -1, max: 1, palette: ['blue', 'brown', 'green']},
