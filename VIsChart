@@ -1895,14 +1895,14 @@ var addIndices = function(img){
 
 
 //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-01-01","2023-12-31").map(addIndices)
+var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-09-01","2023-12-31").map(addIndices)
 
 print(img);
 print(img.size()); // Nr of images that satisy the requests
 
   
 var chart = ui.Chart.image.series({
-  imageCollection: img.select(['NDVI', 'GNDVI', 'GRNDVI', 'NDUI', 'NDWI']),
+  imageCollection: img.select(['GNDVI', 'GRNDVI', 'NDUI','NDVI', 'NDWI']),
   region: ROI,
   reducer: ee.Reducer.mean(),
   scale: 100,        // Adjust scale as needed
@@ -1913,6 +1913,11 @@ var chart = ui.Chart.image.series({
 // Add options to customize the chart
 chart.setOptions({
   title: 'Vegetation Indices Over Time', // Add a chart title
+  titleTextStyle: {
+    fontSize: 18,      // Set the font size for the title
+    bold: true,        // Make the title bold
+    textAlign: 'center' // Center-align the title
+  },
   vAxis: {
     title: 'Index Value', // Y-axis label
     minValue: -1,        // Minimum Y-axis value
@@ -1921,15 +1926,16 @@ chart.setOptions({
 
   },
   hAxis: {
-    format: 'scientific',
-    title: 'Date' // X-axis label
+    title: 'Date', // X-axis label
+    format: 'MMM-yyyy'
   },
   series: {
-    0: {lineWidth: 3, color: 'E37D05', pointSize: 7},
-    1: {lineWidth: 7, color: '1D6B99', lineDashStyle: [4, 4]},
-    2: {lineWidth: 3, color: 'E37D05', pointSize: 7},
-    3: {lineWidth: 7, color: '1D6B99', lineDashStyle: [4, 4]}
-  
+    0: {lineWidth: 2, color: 'green', pointSize: 3},
+    1: {lineWidth: 2.2, color: '#ff4d01', lineDashStyle: [15, 4], pointSize: 4},
+    2: {lineWidth: 2.4, color: 'black', pointShape: 'square', pointSize: 4},
+    3: {lineWidth: 3, color: 'red', pointShape: '*', pointSize: 3, tooltip: {textStyle: {fontSize: 12}}},
+    4: {lineWidth: 2.6, color: 'blue', pointSize: 3},
+
   },
   legend: {
     position: 'right'     // Position of the legend
@@ -1943,6 +1949,15 @@ chart.setOptions({
 
 
 
+
+
+
+
+
+
+
+
+
 var chart2 = ui.Chart.image.series({
   imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
   region: ROI,
@@ -1952,6 +1967,45 @@ var chart2 = ui.Chart.image.series({
 });
 
 
+
+
+chart2.setOptions({
+  title: 'Vegetation Indices Over Time', // Add a chart title
+  titleTextStyle: {
+    fontSize: 18,      // Set the font size for the title
+    bold: true,        // Make the title bold
+    textAlign: 'center' // Center-align the title
+  },
+  vAxis: {
+    title: 'Index Value', // Y-axis label
+    minValue: -1,        // Minimum Y-axis value
+    maxValue: 1,         // Maximum Y-axis value
+    //scaleType: 'log'     // Set scale to logarithmic
+
+  },
+  hAxis: {
+    title: 'Date', // X-axis label
+    format: 'MMM-yyyy'
+  },
+  series: {
+    0: {lineWidth: 2, pointSize: 4},
+    1: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+    2: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+    3: {lineWidth: 2, pointSize: 4},
+    4: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+    5: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+    6: {lineWidth: 2, pointSize: 4},
+    7: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+    8: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+  },
+  legend: {
+    position: 'right'     // Position of the legend
+  },
+  curveType: 'function',    // Smoothing option for lines
+  backgroundColor: '#f0f8ff', // Change background color
+
+  chartArea: {backgroundColor: 'EBEBEB'}   
+});
 
 
 // Display the chart in the Earth Engine console
