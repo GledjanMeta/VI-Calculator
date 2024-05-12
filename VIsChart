@@ -1930,14 +1930,8 @@ chart.setOptions({
 });
 
 
-
-
 // Display the chart in the Earth Engine console
 print(chart)
-
-
-
-
 
 
 var chart = ui.Chart.image.series({
