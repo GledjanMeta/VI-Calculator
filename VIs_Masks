@@ -1970,7 +1970,7 @@ var img = L2_A.filterBounds(ROI)
 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
 .filterDate("2023-09-01","2023-12-31")
 .map(addIndices)
-.median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
+.first()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
 .clip(ROI)
 
 print(img);
