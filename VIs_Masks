@@ -1908,7 +1908,7 @@ var addIndices = function(img) {
         }).rename('TVI');
     
     // Calculate the Modified Triangular Vegetation Index (MTVI)
-    var MTVI = img.expression('1/(2 *(1.2*(B8 - B3) - 2.5*(B4 - B3)))',{
+    var MTVI = img.expression('1/(2 *(1.2*(B8 - B3)-(2.5*(B4 - B3))))',{
               'B8': img.select('B8'),  // NIR band
               'B4': img.select('B4'), // RED band
               'B3': img.select('B3') // GREEN band
@@ -1999,11 +1999,13 @@ var visParams = {
     GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     
     TVI: {palette: ['blue', 'white', 'green']},
-    MTVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+    MTVI: {min: -0.05, max: 0.05, palette: ['green', 'chartreuse', 'brown','red']},
+    
     MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+    
     NDUI: {min: -1, max: 1, palette: ['green','yellow', 'black']}, //✔
-    NDWI: {min: -1, max: 1, palette: ['red', 'yellow', 'blue']} 
+    NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']} 
 };
 
 
@@ -2047,7 +2049,7 @@ function addIndexLayer(img, chosenIndex) {
             Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI');
             break;
         case 'TVI':
-            Map.addLayer(img.select('TVI'), visParams.EVI, 'TVI');
+            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI');
             break;
         case 'MTVI':
             Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI');
@@ -2074,7 +2076,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-addIndexLayer(img, 'TVI');// This will add also the NDVI layer to the map
+addIndexLayer(img, 'MTVI');// This will add also the NDVI layer to the map
 
 
 /*//Export IMG to Google Drive
