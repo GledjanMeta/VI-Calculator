@@ -1804,27 +1804,6 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
-/* Sentinel-2 Level-2A Bands:
-B1:  Coastal aerosol              (443 nm)
-B2:  Blue                         (490 nm)
-B3:  Green                        (560 nm)
-B4:  Red                          (665 nm)
-B5:  Vegetation red edge 1        (705 nm)
-B6:  Vegetation red edge 2        (740 nm)
-B7:  Vegetation red edge 3        (783 nm)
-B8:  Near infrared (NIR)          (842 nm)
-B8A: Vegetation red edge 4        (865 nm)
-B9:  Water vapor                  (945 nm)
-B10: Cirrus                       (1375 nm)
-B11: Shortwave infrared (SWIR) 1  (1610 nm)
-B12: Shortwave infrared (SWIR) 2  (2190 nm)
-
-//The numbers in parentheses indicate the central 
-wavelengths of each band in nanometers (nm).
-
-*/
-
-
 // Here we will tell the map to center and zoom to a particular location
 Map.setCenter(16.788971027309348,40.88463023575499, 7);
 Map.centerObject(ROI, 7);
