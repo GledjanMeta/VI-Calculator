@@ -2022,15 +2022,6 @@ print(chart)
 addIndexLayer(img, 'NDVI');// This will add also the GNDVI layer to the map
 
 
-//Export IMG to Google Drive
-Export.image.toDrive({
-  image: img.select('NDVI').visualize(visParams.NDVI),
-  description: 'NDVI',
-  scale: 10,
-  region: ROI,
-  maxPixels: 1000000000 // Adjust the maxPixels value as needed
-});
-
 
 
 
