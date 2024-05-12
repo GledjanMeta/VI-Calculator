@@ -1811,52 +1811,31 @@ Map.centerObject(ROI, 7);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var addIndices = function(img) {
-
-    // Normalized Difference Vegetation Index (NDVI)
-    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
-    
-    // Green Normalized Difference Vegetation Index (GNDVI)
-    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
-    
-    // Normalized Difference Green/Red Index (NDGRI)
-    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
-     
-    //Simple ratio near-infrared (NIR)/green ratio VI
+    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');                   // Normalized Difference Vegetation Index (NDVI)
+    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');                // Green Normalized Difference Vegetation Index (GNDVI)
+    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');               // Normalized Difference Green/Red Index (NDGRI)
     var NGVI = img.expression('B8/B3',{
             'B8': img.select('B8'), // NIR
             'B3': img.select('B3')  // Green
-        }).rename('GRVI');
-    
-    
-    // Simple Ratio VI
+        }).rename('GRVI');                         //Simple ratio near-infrared (NIR)/green ratio VI
     var SRVI = img.expression('B8 / B4', {
         'B8': img.select('B8'), // NIR
         'B4': img.select('B4')  // Red
-    }).rename('SRVI');
-    
-    
-    // Ratio VI
+    }).rename('SRVI');                     // Simple Ratio VI
     var RVI = img.expression('1/SRVI', {
         'SRVI': SRVI  // Simple Ratio VI
-    }).rename('RVI');
-    
-    
-    
-    
-    // Calculate the Difference Vegetation Index (DVI)
-    var DVI = img.expression('B8-B4',{  // s = 1 scaling factor
-            'B8': img.select('B8'), // Near Infrared band
-            'B4': img.select('B4')  // Red band
-        }).rename('DVI');
-        
-    // Enhanced Vegetation Index 2 (EVI2)
+    }).rename('RVI');                       // Ratio VI
+    var DVI = img.expression('B8-B4',{  
+            'B8': img.select('B8'),// Near Infrared band
+            'B4': img.select('B4')// Red band
+        }).rename('DVI');                        // Calculate the Difference Vegetation Index (DVI)
     var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
             'B4': img.select('B4'),   // Red
             'B8': img.select('B8'),  // NIR
             'G': 2.5,       // Gain factor
             'C1': 2.4,     // Coefficient for aerosol resistance
             'L': 1        // Canopy background adjustmen
-        }).rename('EVI2');
+        }).rename('EVI2');   // Enhanced Vegetation Index 2 (EVI2)
     
     // Calculate the Enhanced Vegetation Index (EVI)
     var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
