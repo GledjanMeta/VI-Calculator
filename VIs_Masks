@@ -1847,9 +1847,6 @@ var addIndices = function(img) {
     }).rename('GRNDVI');  
     
     
-    
-    
-    
     // Normalized Difference Green/Red Index (NDGRI)
     var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
      
@@ -1857,7 +1854,7 @@ var addIndices = function(img) {
     var NGVI = img.expression('B8/B3',{
             'B8': img.select('B8'), // NIR
             'B3': img.select('B3')  // Green
-        }).rename('GRVI');
+        }).rename('NGVI');
     
     
     // Simple Ratio VI
@@ -1983,13 +1980,11 @@ print(img);
 
 // Define visualization parameters for each index
 var visParams = {
-    NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},  //✔  20/5 = 4 | -1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
-    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']}, //✔  10/3= 3.3 | 0 -> 3.3 -> 6.6 -> 1
-    GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},//✔  20/4= 5|  -1 -> -0.5 ->0-> 0.5 -> 1
-    NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},//✔  20/4= 5|  -1 -> -0.5 ->0-> 0.5 -> 1
-    
-    NGVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},
-    
+    NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
+    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3= 3.3  | 0 ->  3.3 -> 6.6  -> 1
+    GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4= 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
+    NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4= 5      |-1 -> -0.5 -> 0    -> 0.5 -> 1
+    NGVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},   //✔  3.5/5 = 0.7   | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
     SRVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
     RVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
     DVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
@@ -2018,13 +2013,13 @@ function addIndexLayer(img, chosenIndex) {
             Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI');
             break;
         case 'GRNDVI':
-            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GRNDVI');
+            Map.addLayer(img.select('GRNDVI'), visParams.GRNDVI, 'GRNDVI');
             break;  
         case 'NDGRI':
             Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI');
             break;
         case 'NGVI':
-            Map.addLayer(img.select('GRVI'), visParams.GRVI, 'NGVI');
+            Map.addLayer(img.select('NGVI'), visParams.NGVI, 'NGVI');
             break;
         case 'SRVI':
             Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI');
