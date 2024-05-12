@@ -2063,7 +2063,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-addIndexLayer(img, 'NDVI');// This will add also the NDVI layer to the map
+addIndexLayer(img, 'GRNDVI');// This will add also the NDVI layer to the map
 
 
 /*//Export IMG to Google Drive
