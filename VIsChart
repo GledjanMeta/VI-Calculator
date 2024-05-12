@@ -1909,6 +1909,8 @@ var chart = ui.Chart.image.series({
   xProperty: 'system:time_start', // gets the image at a specific time 
 });
 
+
+
 var chart2 = ui.Chart.image.series({
   imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
   region: ROI,
@@ -1922,8 +1924,8 @@ chart.setOptions({
   title: 'Vegetation Indices Over Time', // Add a chart title
   vAxis: {
     title: 'Index Value', // Y-axis label
-    minValue: -0.8,        // Minimum Y-axis value
-    maxValue: 0.8         // Maximum Y-axis value
+    minValue: -1,        // Minimum Y-axis value
+    maxValue: 1         // Maximum Y-axis value
   },
   hAxis: {
     title: 'Date' // X-axis label
@@ -1932,26 +1934,22 @@ chart.setOptions({
     0: { color: 'blue' },     // NDVI series
     1: { color: 'orange' },   // GNDVI series
     2: { color: 'cyan' },     // GRNDVI series
-    3: { color: 'darkcyan'},  // NDGRI series
-    4: { color: 'magenta'},   // NGVI series
-    5: { color: 'teal' },     // SRVI series
-    6: { color: 'brown' },    // RVI series
-    7: { color: 'navy' },     // DVI series
-    8: { color: 'purple' },   // EVI series
-    9: { color: 'olive' },    // EVI2 series
-    10: { color: 'green' },    // NDWI series
-    11: { color: 'maroon' },  // MSAVI series
-    12: { color: 'gold' },    // OSAVI series
-    13: { color: 'lime' },    // GRVI series
-    14: { color: 'pink' },    // TVI series
-    15: { color: 'indigo' },  // NDUI series
-    16: { color: 'red' }      // NDWI series
+    3: { color: 'indigo' },  // NDUI series
+    4: { color: 'red' }      // NDWI series
     },
   legend: {
-    position: 'bottom'     // Position of the legend
+    position: 'right'     // Position of the legend
   },
-  curveType: 'function'    // Smoothing option for lines
+  curveType: 'function',    // Smoothing option for lines
+  backgroundColor: '#f0f8ff' // Change background color
+
 });
+
+
+
+
+
+
 
 
 // Display the chart in the Earth Engine console
