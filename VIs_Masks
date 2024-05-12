@@ -2060,7 +2060,7 @@ function addIndexLayer(img, chosenIndex) {
 addIndexLayer(img, 'NDVI');// This will add also the GNDVI layer to the map
 
 
-//Export IMG to Google Drive
+/*//Export IMG to Google Drive
 Export.image.toDrive({
   image: img.select('NDVI').visualize(visParams.NDVI),
   description: 'NDVI',
@@ -2069,55 +2069,9 @@ Export.image.toDrive({
   maxPixels: 1000000000 // Adjust the maxPixels value as needed
 });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
-var chart = ui.Chart.image.series({
-  imageCollection: img.select(['NDVI','EVI','NDWI']),
-  region: ROI,
-  reducer: ee.Reducer.mean(),
-  scale: 100,
-  xProperty: 'system:time_start', // gets the image at a specific time 
-})
-
-// Add options to customize the chart
-chart.setOptions({
-  title: 'Vegetation Indices Over Time', // Add a chart title
-  vAxis: {
-    title: 'Index Value', // Y-axis label
-    minValue: -1,        // Minimum Y-axis value
-    maxValue: 1         // Maximum Y-axis value
-  },
-  hAxis: {
-    title: 'Date' // X-axis label
-  },
-  series: {
-    0: { color: 'blue' }, // Set color for NDUI series
-    1: { color: 'green' }, // Set color for NDVI series
-    2: { color: 'red' }, // Set color for NDWI series
-    3: { color: 'purple' } // Set color for EVI series
-  },
-  legend: {
-    position: 'bottom' // Position of the legend
-  },
-  curveType: 'function' // Smoothing option for lines
-});
-
-// Display the chart in the Earth Engine console
-print(chart)
-
 */
+
+
 
 
 
