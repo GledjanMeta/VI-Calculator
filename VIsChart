@@ -1809,7 +1809,7 @@ Map.centerObject(ROI, 7);
 
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
-var addIndices = function(img) {
+var addIndices = function(img){
     var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');              // Normalized Difference Vegetation Index (NDVI)
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');           // Green Normalized Difference Vegetation Index (GNDVI)
     var GRNDVI = img.expression('B8-(B3+B4)/B8+(B3+B4)',{
@@ -1833,13 +1833,6 @@ var addIndices = function(img) {
             'B8': img.select('B8'),// Near Infrared band
             'B4': img.select('B4')// Red band
         }).rename('DVI');                        // Calculate the Difference Vegetation Index (DVI)
-    var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
-            'B4': img.select('B4'),   // Red
-            'B8': img.select('B8'),  // NIR
-            'G': 2.5,       // Gain factor
-            'C1': 2.4,     // Coefficient for aerosol resistance
-            'L': 1        // Canopy background adjustmen
-        }).rename('EVI2');   // Enhanced Vegetation Index 2 (EVI2)
     var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
             'B2': img.select('B2'),   // Blue band
             'B4': img.select('B4'),  // Red band
@@ -1848,7 +1841,14 @@ var addIndices = function(img) {
             'C1': 6,    // Coefficient for aerosol resistance
             'C2': 7.5, // Coefficient for aerosol resistance
             'L': 1    // Canopy background adjustment
-        }).rename('EVI');     // Calculate the Enhanced Vegetation Index (EVI)
+        }).rename('EVI');      // Calculate the Enhanced Vegetation Index (EVI)
+    var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
+            'B4': img.select('B4'),   // Red
+            'B8': img.select('B8'),  // NIR
+            'G': 2.5,       // Gain factor
+            'C1': 2.4,     // Coefficient for aerosol resistance
+            'L': 1        // Canopy background adjustmen
+        }).rename('EVI2');          // Enhanced Vegetation Index 2 (EVI2)
     var GDVI = img.expression('(pow(SRVI,n)-1)/(pow(SRVI,n)+1)',{
             'SRVI': SRVI,
             'n': 1     // Exponent value for non-linear transformation
@@ -1876,8 +1876,9 @@ var addIndices = function(img) {
    // Return the image with all calculated indices added as bands
     return img.addBands(NDVI).addBands(GNDVI).addBands(NDGRI).addBands(NGVI).addBands(SRVI)
               .addBands(RVI).addBands(DVI).addBands(EVI2).addBands(EVI).addBands(GDVI)
-              .addBands(TVI).addBands(MTVI).addBands(MSAVI).addBands(OSAVI).addBands(NDUI).addBands(NDWI)
+              .addBands(TVI).addBands(MTVI).addBands(MSAVI).addBands(OSAVI).addBands(NDUI).addBands(NDWI);
 };
+
 
 //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
 var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 10).filterDate("2023-01-01","2023-12-31").map(addIndices)
@@ -1887,7 +1888,7 @@ print(img.size()); // Nr of images that satisy the requests
 
 
 var chart = ui.Chart.image.series({
-  imageCollection: img.select(['NDVI', 'GNDVI', 'GRNDVI', 'NDGRI', 'GRVI', 'SRVI', 'RVI', 'DVI', 'EVI2', 'EVI', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI', 'NDUI']),
+  imageCollection: img.select(['NDVI', 'GNDVI', 'GRNDVI', 'NDGRI', 'NGVI', 'SRVI', 'RVI', 'DVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI', 'NDUI', 'NDWI']),
   region: ROI,
   reducer: ee.Reducer.mean(),
   scale: 100,
@@ -1906,23 +1907,24 @@ chart.setOptions({
     title: 'Date' // X-axis label
   },
   series: {
-    0: { color: 'blue' },     // NDUI series
-    1: { color: 'green' },    // NDVI series
-    2: { color: 'red' },      // NDWI series
-    3: { color: 'purple' },   // EVI series
-    4: { color: 'orange' },   // GNDVI series
-    5: { color: 'cyan' },     // GRNDVI series
-    6: { color: 'magenta' },  // NDGRI series
-    7: { color: 'lime' },     // GRVI series
-    8: { color: 'teal' },     // SRVI series
-    9: { color: 'brown' },    // RVI series
-    10: { color: 'navy' },    // DVI series
-    11: { color: 'olive' },   // EVI2 series
-    12: { color: 'pink' },    // TVI series
-    13: { color: 'maroon' },  // MTVI series
-    14: { color: 'gold' },    // MSAVI series
-    15: { color: 'indigo' }   // OSAVI series
-  },
+    0: { color: 'blue' },     // NDVI series
+    1: { color: 'orange' },   // GNDVI series
+    2: { color: 'cyan' },     // GRNDVI series
+    3: { color: 'magenta' },  // NDGRI series
+    4: { color: 'teal' },     // NGVI series
+    5: { color: 'teal' },     // SRVI series
+    6: { color: 'brown' },    // RVI series
+    7: { color: 'navy' },     // DVI series
+    8: { color: 'purple' },   // EVI series
+    9: { color: 'olive' },    // EVI2 series
+    10: { color: 'green' },    // NDWI series
+    11: { color: 'maroon' },  // MSAVI series
+    12: { color: 'gold' },    // OSAVI series
+    13: { color: 'lime' },    // GRVI series
+    14: { color: 'pink' },    // TVI series
+    15: { color: 'indigo' },  // NDUI series
+    16: { color: 'red' }      // NDWI series
+    },
   legend: {
     position: 'bottom'     // Position of the legend
   },
