@@ -1839,7 +1839,12 @@ var addIndices = function(img) {
     // Green Normalized Difference Vegetation Index (GNDVI)
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
     
-    
+    //Green red NDVI
+    var GRNDVI = img.expression('(B8-(B3+B4))/(B8+(B3+B4))',{
+        'B8': img.select('B8'), // NIR
+        'B4': img.select('B4'),  // Red
+        'B3': img.select('B3')  // Green
+    }).rename('GRNDVI');  
     
     
     // Normalized Difference Green/Red Index (NDGRI)
@@ -1934,6 +1939,7 @@ var addIndices = function(img) {
     return img
         .addBands(NDVI)
         .addBands(GNDVI)
+        .addBands(GRNDVI)
         .addBands(NDGRI)
         .addBands(NGVI)
         .addBands(SRVI)
@@ -1963,27 +1969,23 @@ var img = L2_A.filterBounds(ROI)
 .median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
 .clip(ROI)
 
-//var imglist = img.toList(img.size()); 
 print(img);
-
 //print(img.size()); // Gives the number of images in the collection
-
-
-
-
+//var imglist = img.toList(img.size()); 
 
 
 // Define visualization parameters for each index
 var visParams = {
     NDVI: {min: -1, max: 1, palette: ['red','orange','green']},  // min:0, max:1, palette: ["#ff0004","#f6ff00","#10d22c"]
     GNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
+    GRNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
     NDGRI: {min: -1, max: 1, palette: ['blue', 'brown', 'green']},
     NGVI: {min: 0, max: 3, palette: ['white', 'green', 'black']},
     SRVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
     RVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
     DVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    EVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     EVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+    EVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     TVI: {palette: ['blue', 'white', 'green']},
     MTVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
@@ -2006,6 +2008,9 @@ function addIndexLayer(img, chosenIndex) {
         case 'GNDVI':
             Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI');
             break;
+        case 'GRNDVI':
+            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GRNDVI');
+            break;  
         case 'NDGRI':
             Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI');
             break;
@@ -2021,11 +2026,11 @@ function addIndexLayer(img, chosenIndex) {
         case 'DVI':
             Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI');
             break;
-        case 'EVI2':
-            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2');
-            break;
         case 'EVI':
             Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI');
+            break;            
+        case 'EVI2':
+            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2');
             break;
         case 'GDVI':
             Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI');
@@ -2058,8 +2063,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-//addIndexLayer(img, 'NDVI');// This will add only the NDVI layer to the map
-addIndexLayer(img, 'NDVI');// This will add also the GNDVI layer to the map
+addIndexLayer(img, 'NDVI');// This will add also the NDVI layer to the map
 
 
 /*//Export IMG to Google Drive
