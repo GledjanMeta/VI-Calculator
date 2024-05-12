@@ -1938,15 +1938,6 @@ var img = L2_A.filterBounds(ROI)
 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 10)
 .filterDate("2023-01-01","2023-12-31")
 .map(addIndices)
-.median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
-.clip(ROI)
-
-//var imglist = img.toList(img.size()); 
-print(img);
-
-//print(img.size()); // Gives the number of images in the collection
-
-
 
 
 
@@ -1954,8 +1945,6 @@ print(img);
 // Define visualization parameters for each index
 var visParams = {
     NDVI: {min: -1, max: 1, palette: ['red','orange','green']},  // min:0, max:1, palette: ["#ff0004","#f6ff00","#10d22c"]
-    
-    
     GNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
     NDGRI: {min: -1, max: 1, palette: ['blue', 'brown', 'green']},
     NGVI: {min: 0, max: 3, palette: ['white', 'green', 'black']},
@@ -2036,35 +2025,6 @@ function addIndexLayer(img, chosenIndex) {
 
 
 
-
-// Now use the function to add a specific layer to the map
-//addIndexLayer(img, 'NDVI');// This will add only the NDVI layer to the map
-addIndexLayer(img, 'NDVI');// This will add also the GNDVI layer to the map
-
-
-//Export IMG to Google Drive
-Export.image.toDrive({
-  image: img.select('NDVI').visualize(visParams.NDVI),
-  description: 'NDVI',
-  scale: 10,
-  region: ROI,
-  maxPixels: 1000000000 // Adjust the maxPixels value as needed
-});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*
 var chart = ui.Chart.image.series({
   imageCollection: img.select(['NDVI','EVI','NDWI']),
   region: ROI,
@@ -2099,7 +2059,39 @@ chart.setOptions({
 // Display the chart in the Earth Engine console
 print(chart)
 
-*/
+
+
+
+
+
+var chart = ui.Chart.image.series({
+  imageCollection: img.select(['NDUI','NDVI','NDWI','EVI']),
+  region: ROI,
+  reducer: ee.Reducer.mean(),
+  scale: 30,
+  xProperty: 'system:time_start' // gets the image at a specific time 
+  
+})
+
+// Display the chart in the Earth Engine console
+print(chart)
+
+
+// Now use the function to add a specific layer to the map
+//addIndexLayer(img, 'NDVI');// This will add only the NDVI layer to the map
+addIndexLayer(img, 'NDVI');// This will add also the GNDVI layer to the map
+
+
+//Export IMG to Google Drive
+Export.image.toDrive({
+  image: img.select('NDVI').visualize(visParams.NDVI),
+  description: 'NDVI',
+  scale: 10,
+  region: ROI,
+  maxPixels: 1000000000 // Adjust the maxPixels value as needed
+});
+
+
 
 
 
