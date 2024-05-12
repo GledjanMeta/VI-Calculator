@@ -1970,7 +1970,9 @@ var img = L2_A.filterBounds(ROI)
 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
 .filterDate("2023-09-01","2023-12-31")
 .map(addIndices)
-.median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
+//.median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
+//.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
+.mean()
 .clip(ROI)
 
 print(img);
