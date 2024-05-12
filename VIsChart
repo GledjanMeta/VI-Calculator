@@ -1812,7 +1812,7 @@ Map.centerObject(ROI, 7);
 var addIndices = function(img){
     var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');              // Normalized Difference Vegetation Index (NDVI)
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');           // Green Normalized Difference Vegetation Index (GNDVI)
-    var GRNDVI = img.expression('B8-(B3+B4)/B8+(B3+B4)',{
+    var GRNDVI = img.expression('(B8-(B3+B4))/(B8+(B3+B4))',{
             'B8': img.select('B8'), // NIR
             'B4': img.select('B4'),  // Red
             'B3': img.select('B3')  // Green
@@ -1895,7 +1895,7 @@ var addIndices = function(img){
 
 
 //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 10).filterDate("2023-01-01","2023-12-31").map(addIndices)
+var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-01-01","2023-12-31").map(addIndices)
 
 print(img);
 print(img.size()); // Nr of images that satisy the requests
@@ -1910,10 +1910,10 @@ var chart = ui.Chart.image.series({
 });
 
 var chart2 = ui.Chart.image.series({
-  imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'DVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
+  imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
   region: ROI,
   reducer: ee.Reducer.mean(),
-  scale: 100,        // Adjust scale as needed
+  scale: 1000,        // Adjust scale as needed
   xProperty: 'system:time_start', // gets the image at a specific time 
 });
 
@@ -1922,8 +1922,8 @@ chart.setOptions({
   title: 'Vegetation Indices Over Time', // Add a chart title
   vAxis: {
     title: 'Index Value', // Y-axis label
-    minValue: -1,        // Minimum Y-axis value
-    maxValue: 1         // Maximum Y-axis value
+    minValue: -0.8,        // Minimum Y-axis value
+    maxValue: 0.8         // Maximum Y-axis value
   },
   hAxis: {
     title: 'Date' // X-axis label
@@ -1959,9 +1959,12 @@ print(chart)
 print(chart2)
 
 
-
-
-
-
+/*// Export 
+Export.table.toDrive({
+  collection: img.flatten(),  // Flatten the image collection
+  description: '2023',
+  fileFormat: 'CSV'
+});
+*/
 
 
