@@ -1985,7 +1985,10 @@ var visParams = {
     GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4= 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
     NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4= 5      |-1 -> -0.5 -> 0    -> 0.5 -> 1
     NGVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},   //✔  3.5/5 = 0.7   | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
-    SRVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
+    SRVI: {min: 0, max: 10, palette: ['red', 'orange','chartreuse']},
+    
+    
+    
     RVI: {min: 0, max: 10, palette: ['white', 'green', 'black']},
     DVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     EVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
