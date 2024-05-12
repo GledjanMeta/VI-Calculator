@@ -1839,6 +1839,9 @@ var addIndices = function(img) {
     // Green Normalized Difference Vegetation Index (GNDVI)
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
     
+    
+    
+    
     // Normalized Difference Green/Red Index (NDGRI)
     var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
      
@@ -1867,16 +1870,7 @@ var addIndices = function(img) {
             'B4': img.select('B4')  // Red band
         }).rename('DVI');
         
-    // Enhanced Vegetation Index 2 (EVI2)
-    var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
-            'B4': img.select('B4'),   // Red
-            'B8': img.select('B8'),  // NIR
-            'G': 2.5,       // Gain factor
-            'C1': 2.4,     // Coefficient for aerosol resistance
-            'L': 1        // Canopy background adjustmen
-        }).rename('EVI2');
-    
-    // Calculate the Enhanced Vegetation Index (EVI)
+        // Calculate the Enhanced Vegetation Index (EVI)
     var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
             'B2': img.select('B2'),   // Blue band
             'B4': img.select('B4'),  // Red band
@@ -1886,6 +1880,16 @@ var addIndices = function(img) {
             'C2': 7.5, // Coefficient for aerosol resistance
             'L': 1    // Canopy background adjustment
         }).rename('EVI');
+        
+    // Enhanced Vegetation Index 2 (EVI2)
+    var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
+            'B4': img.select('B4'),   // Red
+            'B8': img.select('B8'),  // NIR
+            'G': 2.5,       // Gain factor
+            'C1': 2.4,     // Coefficient for aerosol resistance
+            'L': 1        // Canopy background adjustmen
+        }).rename('EVI2');
+  
     
     // Calculate Generalized Difference Vegetation Index (GDVI) using the SR approach and an exponent
     var GDVI = img.expression('(pow(SRVI,n)-1)/(pow(SRVI,n)+1)',{
@@ -1972,8 +1976,6 @@ print(img);
 // Define visualization parameters for each index
 var visParams = {
     NDVI: {min: -1, max: 1, palette: ['red','orange','green']},  // min:0, max:1, palette: ["#ff0004","#f6ff00","#10d22c"]
-    
-    
     GNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
     NDGRI: {min: -1, max: 1, palette: ['blue', 'brown', 'green']},
     NGVI: {min: 0, max: 3, palette: ['white', 'green', 'black']},
