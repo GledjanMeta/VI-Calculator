@@ -1967,7 +1967,7 @@ var addIndices = function(img) {
 
 
 var img = L2_A.filterBounds(ROI)
-.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 20)
+.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
 .filterDate("2023-09-01","2023-12-31")
 .map(addIndices)
 .median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
@@ -2067,7 +2067,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-addIndexLayer(img, 'OSAVI');// This will add also the NDVI layer to the map
+addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
 
 
 /*//Export IMG to Google Drive
