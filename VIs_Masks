@@ -1967,8 +1967,8 @@ var addIndices = function(img) {
 
 
 var img = L2_A.filterBounds(ROI)
-.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 10)
-.filterDate("2023-01-01","2023-12-31")
+.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 20)
+.filterDate("2023-09-01","2023-12-31")
 .map(addIndices)
 .median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
 .clip(ROI)
@@ -1980,8 +1980,8 @@ print(img);
 
 // Define visualization parameters for each index
 var visParams = {
-    NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},  //✔
-    GNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
+    NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},  //✔  20/5 = 4 | -1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
+    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']}, //✔  10/3= 3.3 | 0 -> 3.3 -> 6.6 -> 1
     GRNDVI: {min: 0, max: 1, palette: ['red', 'orange', 'green']},
     NDGRI: {min: -1, max: 1, palette: ['blue', 'brown', 'green']},
     NGVI: {min: 0, max: 3, palette: ['white', 'green', 'black']},
@@ -2067,7 +2067,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-addIndexLayer(img, 'NDVI');// This will add also the NDVI layer to the map
+addIndexLayer(img, 'GNDVI');// This will add also the NDVI layer to the map
 
 
 /*//Export IMG to Google Drive
