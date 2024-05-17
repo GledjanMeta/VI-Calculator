@@ -2003,75 +2003,6 @@ var visParams = {
 
 
 
-
-// Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(img, chosenIndex) {
-    // Check which index is chosen and add only that layer to the map
-    switch (chosenIndex) {
-        case 'NDVI':
-            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI');
-            break;
-        case 'GNDVI':
-            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI');
-            break;
-        case 'GRNDVI':
-            Map.addLayer(img.select('GRNDVI'), visParams.GRNDVI, 'GRNDVI');
-            break;  
-        case 'NDGRI':
-            Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI');
-            break;
-        case 'NGVI':
-            Map.addLayer(img.select('NGVI'), visParams.NGVI, 'NGVI');
-            break;
-        case 'SRVI':
-            Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI');
-            break;
-        case 'RVI':
-            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI');
-            break;
-        case 'DVI':
-            Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI');
-            break;
-        case 'EVI':
-            Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI');
-            break;            
-        case 'EVI2':
-            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2');
-            break;
-        case 'GDVI':
-            Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI');
-            break;
-        case 'TVI':
-            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI');
-            break;
-        case 'MTVI':
-            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI');
-            break;
-        case 'MSAVI':
-            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI');
-            break;
-        case 'OSAVI':
-            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI');
-            break;
-        case 'NDUI':
-            Map.addLayer(img.select('NDUI'), visParams.NDUI, 'NDUI');
-            break;
-        case 'NDWI':
-            Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI');
-            break;
-        default:
-            console.log('Invalid index selected. Please choose a valid index.');
-            break;
-    }
-}
-
-
-
-
-// Now use the function to add a specific layer to the map
-addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
-
-
 // Create a panel to hold the legend.
 var legend = ui.Panel({
   style: {
@@ -2082,72 +2013,188 @@ var legend = ui.Panel({
 
 
 
-// Create a title for the legend.
-var legendTitle = ui.Label({
-  value: 'Legend',
-  style: {
-    fontWeight: 'bold',
-    fontSize: '18px',
-    margin: '0 0 4px 0',
-    padding: '10px'
-  }
-});
 
 
 
-// Add the title to the legend panel.
-legend.add(legendTitle);
-
-var colorBar = ui.Thumbnail({
-  image: ee.Image.pixelLonLat().select(0),
-  params: {
-    bbox: [0, 0, 1, 0.1],
-    dimensions: '200x10',
-    format: 'png',
-    min: 0,
-    max: 1,
-    palette: visParams.NDVI.palette,
-  },
-  style: {stretch: 'horizontal', margin: '0 8px'}
-});
-
-
-
-
-// Add the color bar to the legend panel.
-legend.add(colorBar);
-
-
-
-
-
-// Create a panel with three labels for the min, middle, and max values.
-var legendLabels = ui.Panel({
-  widgets: [
+// Function to add a specific layer to the map based on the chosen index
+function addIndexLayer(img, chosenIndex) {
+  var index;
+    // Check which index is chosen and add only that layer to the map
+    switch (chosenIndex) {
+        case 'NDVI':
+            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI');
+            index = visParams.NDVI;
+            break;
+        case 'GNDVI':
+            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI');
+            index = visParams.GNDVI;
+            break;
+        case 'GRNDVI':
+            Map.addLayer(img.select('GRNDVI'), visParams.GRNDVI, 'GRNDVI');
+            index = visParams.GRNDVI;
+            break;  
+        case 'NDGRI':
+            Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI');
+            index = visParams.NDGRI;
+            break;
+        case 'NGVI':
+            Map.addLayer(img.select('NGVI'), visParams.NGVI, 'NGVI');
+            index = visParams.NGVI;
+            break;
+        case 'SRVI':
+            Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI');
+            index = visParams.SRVI;
+            break;
+        case 'RVI':
+            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI');
+            index = visParams.RVI;
+            break;
+        case 'DVI':
+            Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI');
+            index = visParams.DVI;
+            break;
+        case 'EVI':
+            Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI');
+            index = visParams.EVI;
+            break;            
+        case 'EVI2':
+            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2');
+            index = visParams.EVI2;
+            break;
+        case 'GDVI':
+            Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI');
+            index = visParams.GDVI;
+            break;
+        case 'TVI':
+            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI');
+            index = visParams.TVI;
+            break;
+        case 'MTVI':
+            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI');
+            index = visParams.MTVI;
+            break;
+        case 'MSAVI':
+            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI');
+            index = visParams.MSAVI;
+            break;
+        case 'OSAVI':
+            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI');
+            index = visParams.OSAVI;
+            break;
+        case 'NDUI':
+            Map.addLayer(img.select('NDUI'), visParams.NDUI, 'NDUI');
+            index = visParams.NDUI;
+            break;
+        case 'NDWI':
+            Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI');
+            index = visParams.NDWI;
+            break;
+        default:
+            console.log('Invalid index selected. Please choose a valid index.');
+            break;
+    }
     
-    ui.Label(visParams.NDVI.min.toString(), {margin: '4px 8px'}), // minimo
-    ui.Label(((visParams.NDVI.min + ((visParams.NDVI.min + ((visParams.NDVI.min + visParams.NDVI.max) / 2)) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-    ui.Label(((visParams.NDVI.min + ((visParams.NDVI.min + visParams.NDVI.max) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+   
+   if (index){
+     
+        // Create a title for the legend.
+        var legendTitle = ui.Label({
+          value: "Legend " + chosenIndex,
+          style: {
+            fontWeight: 'bold',
+            fontSize: '18px',
+            margin: '0 0 4px 0',
+            padding: '10px'
+          }
+        });
+        
+        
+        
+        var colorBar = ui.Thumbnail({
+          image: ee.Image.pixelLonLat().select(0),
+          params: {
+            bbox: [0, 0, 1, 0.1],
+            dimensions: '300x10',
+            format: 'png',
+            min: 0,
+            max: 1,
+            palette: index.palette,
+          },
+          style: {stretch: 'horizontal', margin: '0 8px'}
+        });
+        
+        
+        
+        //var palete = vector.map(item => index.palette);
+        var widget;
+        print(index.palette.length)
+        
+        if (index.palette.length <= 3){
+         widget = [
+            ui.Label(Math.round(index.min).toString(), {margin: '4px 8px'}), // minimo
+            ui.Label(Math.round(((index.min + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(index.max).toString(), {margin: '4px 8px'})
+          ];
+          
+        }else if(index.palette.length == 4){
+         widget = [
+            ui.Label(Math.round(index.min).toString(), {margin: '4px 8px'}), // minimo
+            ui.Label(Math.round(((index.min + ((index.min + index.max) / 2)) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(((index.min + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(((((index.min + index.max) / 2) + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(index.max).toString(), {margin: '4px 8px'})
+          ];
+        }else{
+          widget = [
+            ui.Label(Math.round(index.min).toString(), {margin: '4px 8px'}), // minimo
+            ui.Label(Math.round(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(((index.min + ((index.min + index.max) / 2)) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(((index.min + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(((((index.min + index.max) / 2) + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(Math.round(index.max).toString(), {margin: '4px 8px'})
+          ];
+          
+        }
+        
+        
+        // Create a panel with three labels for the min, middle, and max values.
+        var legendLabels = ui.Panel({
+          widgets: widget,
+          layout: ui.Panel.Layout.flow('horizontal')
+        });
+        
+        
+        
+        
+        return [legendTitle, colorBar, legendLabels]
+  
+   }
     
-    ui.Label(((visParams.NDVI.min + visParams.NDVI.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-    
-    ui.Label(((((visParams.NDVI.min + visParams.NDVI.max) / 2) + visParams.NDVI.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-    ui.Label(((((((visParams.NDVI.min + visParams.NDVI.max) / 2) + visParams.NDVI.max) / 2) + visParams.NDVI.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-    ui.Label(visParams.NDVI.max.toString(), {margin: '4px 8px'})
-  ],
-  layout: ui.Panel.Layout.flow('horizontal')
-});
+}
 
 
 
-// Add the labels to the legend panel.
-legend.add(legendLabels);
+// Now use the function to add a specific layer to the map
+var legendProp = addIndexLayer(img,'DVI');// This will add also the NDVI layer to the map
+
+if(legendProp){
+  legendProp.forEach(function(value) {
+      legend.add(value);
+      
+    /*
+    // Add the title to the legend panel.
+    legend.add(legendTitle);
+    // Add the color bar to the legend panel.
+    legend.add(colorBar);
+    // Add the labels to the legend panel.
+    legend.add(legendLabels);
+    */
+  });
+}
 
 // Add the legend to the map.
 Map.add(legend);
-
-
-
 
 
 
