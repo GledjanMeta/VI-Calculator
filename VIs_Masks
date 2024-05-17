@@ -2182,7 +2182,7 @@ for (var i = 0; i < startDate.length; i++) {
   
   print(year);
   // Now use the function to add a specific layer to the map
-  var legendProp = addIndexLayer(img,'NDWI',year);// This will add also the NDVI layer to the map
+  var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
 }
 
   if(legendProp){
