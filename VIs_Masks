@@ -1989,7 +1989,7 @@ var visParams = {
     NGVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},   //✔  3.5/5 = 0.7   | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
     SRVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},  //✔  3.5/5 = 0.7    | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
     RVI: {min: 0, max: 1, palette: ['green', 'chartreuse', 'brown','red']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
-    DVI: {min: -1, max: 2000, palette: ['red', 'brown','orange','chartreuse', 'green']},
+    DVI: {min: -1, max: 2000, palette: ['red','orange','chartreuse', 'green']},
     EVI: {min: 0, max: 1, palette: ['red', 'orange','chartreuse', 'green']},
     EVI2: {min: -1, max: 1, palette: ['blue', 'orange','chartreuse', 'green']},
     GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
@@ -2146,13 +2146,13 @@ function addIndexLayer(img, chosenIndex) {
           ];
         }else{
           widget = [
-            ui.Label(Math.round(index.min).toString(), {margin: '4px 8px'}), // minimo
-            ui.Label(Math.round(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(((index.min + ((index.min + index.max) / 2)) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(((index.min + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(((((index.min + index.max) / 2) + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(index.max).toString(), {margin: '4px 8px'})
+            ui.Label(index.min.toString(), {margin: '4px 8px'}), // minimo
+            ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(((index.min + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+            ui.Label(index.max.toString(), {margin: '4px 8px'})
           ];
           
         }
@@ -2176,7 +2176,7 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Now use the function to add a specific layer to the map
-var legendProp = addIndexLayer(img,'DVI');// This will add also the NDVI layer to the map
+var legendProp = addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
 
 if(legendProp){
   legendProp.forEach(function(value) {
