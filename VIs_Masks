@@ -2072,6 +2072,95 @@ function addIndexLayer(img, chosenIndex) {
 addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
 
 
+// Create a panel to hold the legend.
+var legend = ui.Panel({
+  style: {
+    position: 'bottom-right',
+    padding: '18px 50px'
+  }
+});
+
+// Create a title for the legend.
+var legendTitle = ui.Label({
+  value: 'NDVI Legend',
+  style: {
+    fontWeight: 'bold',
+    fontSize: '18px',
+    margin: '0 0 4px 0',
+    padding: '0'
+  }
+});
+
+
+
+// Add the title to the legend panel.
+legend.add(legendTitle);
+
+// Create the color bar for the legend.
+var makeColorBarParams = function(palette) {
+  return {
+    bbox: [0, 0, 1, 0.1],
+    dimensions: '100x10',
+    format: 'png',
+    min: 0,
+    max: 1,
+    palette: palette,
+  };
+};
+
+
+
+
+var colorBar = ui.Thumbnail({
+  image: ee.Image.pixelLonLat().select(0),
+  params: makeColorBarParams(visParams.NDVI.palette),
+  style: {stretch: 'horizontal', margin: '0 8px'}
+});
+
+
+
+
+// Add the color bar to the legend panel.
+legend.add(colorBar);
+
+
+
+
+
+// Create a panel with three labels for the min, middle, and max values.
+var legendLabels = ui.Panel({
+  widgets: [
+    
+    
+    ui.Label(visParams.NDVI.min.toString(), {margin: '4px 8px'}),
+    
+    
+    
+    ui.Label(((visParams.NDVI.min + visParams.NDVI.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+    
+    ui.Label(visParams.NDVI.max.toString(), {margin: '4px 8px'})
+  ],
+  layout: ui.Panel.Layout.flow('horizontal')
+});
+
+// Add the labels to the legend panel.
+legend.add(legendLabels);
+
+// Add the legend to the map.
+Map.add(legend);
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*//Export IMG to Google Drive
 Export.image.toDrive({
   image: img.select('NDVI').visualize(visParams.NDVI),
