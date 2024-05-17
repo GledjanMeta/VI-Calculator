@@ -1830,7 +1830,7 @@ Map.setCenter(16.788971027309348,40.88463023575499, 7);
 Map.centerObject(ROI, 9);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
-var addIndices = function(img) {
+var vegetationIndices = function(img) {
 
     // Normalized Difference Vegetation Index (NDVI)
     var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
@@ -1980,13 +1980,6 @@ var visParams = {
     NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']} 
 };
 
-// Create a panel to hold the legend.
-var legend = ui.Panel({
-  style: {
-    position: 'bottom-right',
-    padding: '18px 50px'
-  }
-});
 
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex) {
@@ -2152,6 +2145,15 @@ function addIndexLayer(img, chosenIndex) {
 
 
 
+// Create a panel to hold the legend.
+var legend = ui.Panel({
+  style: {
+    position: 'bottom-right',
+    padding: '18px 50px'
+  }
+});
+
+
 
 // Definisci la data di interesse per il primo anno
 var startDate = '2017-01-01';
@@ -2163,12 +2165,12 @@ var endDate = '2017-12-31'; // Imposta la fine dell'anno
     var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31',];
 
 
-for (let i = 0; i < startDate.length; i++) {
+for (var i = 0; i < startDate.length; i++) {
 
     var img = L2_A.filterBounds(ROI)
                   .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
                   .filterDate(startDate[i],endDate[i])
-                  .map(addIndices)
+                  .map(vegetationIndices)
                   //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
                   .mean()
@@ -2197,12 +2199,12 @@ for (let i = 0; i < startDate.length; i++) {
     });
   }
   
-  // Add the legend to the map.
-  Map.add(legend);
-    
 }
 
 
+
+  // Add the legend to the map.
+  Map.add(legend);
 
 
 
