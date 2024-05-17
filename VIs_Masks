@@ -2099,7 +2099,7 @@ function addIndexLayer(img, chosenIndex) {
         
         //var palete = vector.map(item => index.palette);
         var widget;
-        print(index.palette.length)
+        //print(index.palette.length)
         
         if (index.palette.length <= 3){
          widget = [
@@ -2154,8 +2154,8 @@ function addIndexLayer(img, chosenIndex) {
 
 
 // Definisci la data di interesse per il primo anno
-var startDate = '2015-01-01';
-var endDate = '2015-12-31'; // Imposta la fine dell'anno
+var startDate = '2017-01-01';
+var endDate = '2017-12-31'; // Imposta la fine dell'anno
 
 
 
@@ -2163,7 +2163,7 @@ var img = L2_A.filterBounds(ROI)
 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
 .filterDate(startDate,endDate)
 .map(addIndices)
-//.median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
+//.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
 //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
 .mean()
 .clip(ROI)
@@ -2175,7 +2175,7 @@ print(img);
 
 
 // Now use the function to add a specific layer to the map
-var legendProp = addIndexLayer(img,'MSAVI');// This will add also the NDVI layer to the map
+var legendProp = addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
 
 if(legendProp){
   legendProp.forEach(function(value) {
