@@ -1982,12 +1982,12 @@ var visParams = {
 
 
 // Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(img, chosenIndex) {
+function addIndexLayer(img, chosenIndex, year) {
   var index;
     // Check which index is chosen and add only that layer to the map
     switch (chosenIndex) {
         case 'NDVI':
-            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI');
+            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI '+year);
             index = visParams.NDVI;
             break;
         case 'GNDVI':
@@ -2155,14 +2155,10 @@ var legend = ui.Panel({
 
 
 
-// Definisci la data di interesse per il primo anno
-var startDate = '2017-01-01';
-var endDate = '2017-12-31'; // Imposta la fine dell'anno
 
-
-
- var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01', '2024-01-01']; 
-    var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31',];
+// Definisci le date di interesse
+var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01', '2024-01-01']; 
+var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31',];
 
 
 for (var i = 0; i < startDate.length; i++) {
@@ -2181,8 +2177,9 @@ for (var i = 0; i < startDate.length; i++) {
   //print(img.size()); // Gives the number of images in the collection
   //var imglist = img.toList(img.size()); 
     // Now use the function to add a specific layer to the map
-  
-  var legendProp = addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
+    
+  var year = startDate[i].split('-')[0];
+  var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
   
   if(legendProp){
     legendProp.forEach(function(value) {
@@ -2198,6 +2195,8 @@ for (var i = 0; i < startDate.length; i++) {
       */
     });
   }
+  
+  
   
 }
 
