@@ -2159,41 +2159,58 @@ var endDate = '2017-12-31'; // Imposta la fine dell'anno
 
 
 
-var img = L2_A.filterBounds(ROI)
-.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
-.filterDate(startDate,endDate)
-.map(addIndices)
-//.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
-//.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
-.mean()
-.clip(ROI)
+ var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01', '2024-01-01']; 
+    var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31',];
 
 
-print(img);
-//print(img.size()); // Gives the number of images in the collection
-//var imglist = img.toList(img.size()); 
+for (let i = 0; i < startDate.length; i++) {
+
+    var img = L2_A.filterBounds(ROI)
+                  .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
+                  .filterDate(startDate[i],endDate[i])
+                  .map(addIndices)
+                  //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
+                  //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
+                  .mean()
+                  .clip(ROI)
 
 
-// Now use the function to add a specific layer to the map
-var legendProp = addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
-
-if(legendProp){
-  legendProp.forEach(function(value) {
-      legend.add(value);
-      
-    /*
-    // Add the title to the legend panel.
-    legend.add(legendTitle);
-    // Add the color bar to the legend panel.
-    legend.add(colorBar);
-    // Add the labels to the legend panel.
-    legend.add(legendLabels);
-    */
-  });
+  print(img);
+  //print(img.size()); // Gives the number of images in the collection
+  //var imglist = img.toList(img.size()); 
+    // Now use the function to add a specific layer to the map
+  
+  var legendProp = addIndexLayer(img,'NDVI');// This will add also the NDVI layer to the map
+  
+  if(legendProp){
+    legendProp.forEach(function(value) {
+        legend.add(value);
+        
+      /*
+      // Add the title to the legend panel.
+      legend.add(legendTitle);
+      // Add the color bar to the legend panel.
+      legend.add(colorBar);
+      // Add the labels to the legend panel.
+      legend.add(legendLabels);
+      */
+    });
+  }
+  
+  // Add the legend to the map.
+  Map.add(legend);
+    
 }
 
-// Add the legend to the map.
-Map.add(legend);
+
+
+
+
+
+
+
+
+
 
 
 
