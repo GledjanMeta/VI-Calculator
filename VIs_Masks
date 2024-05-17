@@ -1967,7 +1967,7 @@ var addIndices = function(img) {
 
 
 var img = L2_A.filterBounds(ROI)
-.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+.filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1) // 1 %
 .filterDate("2023-09-01","2023-12-31")
 .map(addIndices)
 //.median()       // we compute a median image so basically each pixel contains the mean pixel of all the images.
@@ -1978,6 +1978,11 @@ var img = L2_A.filterBounds(ROI)
 print(img);
 //print(img.size()); // Gives the number of images in the collection
 //var imglist = img.toList(img.size()); 
+
+
+
+
+
 
 
 // Define visualization parameters for each index
@@ -2163,7 +2168,6 @@ function addIndexLayer(img, chosenIndex) {
           widgets: widget,
           layout: ui.Panel.Layout.flow('horizontal')
         });
-        
         
         
         
