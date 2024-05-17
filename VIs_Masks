@@ -1987,71 +1987,71 @@ function addIndexLayer(img, chosenIndex, year) {
     // Check which index is chosen and add only that layer to the map
     switch (chosenIndex) {
         case 'NDVI':
-            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI '+year);
+            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI ' + year, false);
             index = visParams.NDVI;
             break;
         case 'GNDVI':
-            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI');
+            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI ' + year, false);
             index = visParams.GNDVI;
             break;
         case 'GRNDVI':
-            Map.addLayer(img.select('GRNDVI'), visParams.GRNDVI, 'GRNDVI');
+            Map.addLayer(img.select('GRNDVI'), visParams.GRNDVI, 'GRNDVI ' + year, false);
             index = visParams.GRNDVI;
             break;  
         case 'NDGRI':
-            Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI');
+            Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI ' + year, false);
             index = visParams.NDGRI;
             break;
         case 'NGVI':
-            Map.addLayer(img.select('NGVI'), visParams.NGVI, 'NGVI');
+            Map.addLayer(img.select('NGVI'), visParams.NGVI, 'NGVI ' + year, false);
             index = visParams.NGVI;
             break;
         case 'SRVI':
-            Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI');
+            Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI ' + year, false);
             index = visParams.SRVI;
             break;
         case 'RVI':
-            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI');
+            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI ' + year, false);
             index = visParams.RVI;
             break;
         case 'DVI':
-            Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI');
+            Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI ' + year, false);
             index = visParams.DVI;
             break;
         case 'EVI':
-            Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI');
+            Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI ' + year, false);
             index = visParams.EVI;
             break;            
         case 'EVI2':
-            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2');
+            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2 ' + year, false);
             index = visParams.EVI2;
             break;
         case 'GDVI':
-            Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI');
+            Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI ' + year, false);
             index = visParams.GDVI;
             break;
         case 'TVI':
-            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI');
+            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI ' + year, false);
             index = visParams.TVI;
             break;
         case 'MTVI':
-            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI');
+            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI ' + year, false);
             index = visParams.MTVI;
             break;
         case 'MSAVI':
-            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI');
+            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI ' + year, false);
             index = visParams.MSAVI;
             break;
         case 'OSAVI':
-            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI');
+            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI ' + year, false);
             index = visParams.OSAVI;
             break;
         case 'NDUI':
-            Map.addLayer(img.select('NDUI'), visParams.NDUI, 'NDUI');
+            Map.addLayer(img.select('NDUI'), visParams.NDUI, 'NDUI ' + year, false);
             index = visParams.NDUI;
             break;
         case 'NDWI':
-            Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI');
+            Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI ' + year, false);
             index = visParams.NDWI;
             break;
         default:
@@ -2157,8 +2157,8 @@ var legend = ui.Panel({
 
 
 // Definisci le date di interesse
-var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01', '2024-01-01']; 
-var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31', '2024-12-31',];
+var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
+var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
 
 
 for (var i = 0; i < startDate.length; i++) {
@@ -2173,14 +2173,18 @@ for (var i = 0; i < startDate.length; i++) {
                   .clip(ROI)
 
 
-  print(img);
+  //print(img);
   //print(img.size()); // Gives the number of images in the collection
   //var imglist = img.toList(img.size()); 
-    // Now use the function to add a specific layer to the map
     
+  //Extract the year
   var year = startDate[i].split('-')[0];
-  var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
   
+  print(year);
+  // Now use the function to add a specific layer to the map
+  var legendProp = addIndexLayer(img,'NDWI',year);// This will add also the NDVI layer to the map
+}
+
   if(legendProp){
     legendProp.forEach(function(value) {
         legend.add(value);
@@ -2196,12 +2200,6 @@ for (var i = 0; i < startDate.length; i++) {
     });
   }
   
-  
-  
-}
-
-
-
   // Add the legend to the map.
   Map.add(legend);
 
