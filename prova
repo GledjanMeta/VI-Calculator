@@ -1,0 +1,8 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var table = ee.FeatureCollection("projects/tree-progression-drying-data/assets/lecce");
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+
+
+
+var myFeature = table;
+Map.addLayer(myFeature, {}, "My Feature Collection");
