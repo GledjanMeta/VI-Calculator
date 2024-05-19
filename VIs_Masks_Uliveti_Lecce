@@ -1,8 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Lecce"),
-    ulivetiCampomarino = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Campomarino"),
-    table = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_N");
+    ulivetiCampomarino = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Campomarino");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
