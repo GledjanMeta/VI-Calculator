@@ -2244,8 +2244,8 @@ Map.add(legend);
 
 
 
-
-// ADD black mask
+//***********************************************************************************************************
+// ADD BLACK MASK
 var blackImg = L2_A.filterBounds(ROI)
                .filterDate('2023-01-01', '2023-12-31')
                .mean()
