@@ -2203,7 +2203,7 @@ for (var i = 0; i < startDate.length; i++) {
     //*******************************************************************************************
     
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(50); // Simplify with a max error of 100 meters
+    var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(30); // Simplify with a max error of 100 meters
 
 
     //Export IMG to Google Drive
