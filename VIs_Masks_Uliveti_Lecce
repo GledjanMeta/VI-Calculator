@@ -1,5 +1,5 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var imageCollection = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
+var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/ulivetiLecce");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
