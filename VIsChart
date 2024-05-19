@@ -1801,13 +1801,19 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
+    ulivetiPuglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/pugliaMerge_NCL"),
+    ulivetiCampomarino = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Campomarino"),
+    ulivetiVieste = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Vieste"),
     ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Lecce"),
-    table = ee.FeatureCollection("projects/tree-progression-drying-data/assets/pugliaMerge_NCL");
+    ulivetiCentrale = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_C");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 // Here we will tell the map to center and zoom to a particular location
 Map.setCenter(16.788971027309348,40.88463023575499, 7);
 Map.centerObject(ulivetiLecce, 7);
+
+var zone = [ulivetiCampomarino, ulivetiVieste, ulivetiLecce, ulivetiCentrale];
+var zoneString = ['Campomarino', 'Vieste', 'Lecce', 'Center Puglia'];
 
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
@@ -1895,14 +1901,13 @@ var addIndices = function(img){
               .addBands(NDWI);
 };
 
-
-
-for(){
+for(var i=0; i < zone.length; i++){
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-  var img = L2_A.filterBounds(ulivetiLecce).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-01-01","2023-12-31").map(addIndices);
+  var img = L2_A.filterBounds(zone[i]).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-01-01","2023-12-31").map(addIndices);
   
+  //print(i);
   print(img);
-  print(img.size()); // Nr of images that satisy the requests
+  //print(img.size()); // Nr of images that satisy the requests
   
     
   var chart = ui.Chart.image.series({
@@ -1913,10 +1918,12 @@ for(){
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
   
-  
+   //var zone = JSON.stringify(zone[i].getInfo());  
+   
+   
   // Add options to customize the chart
   chart.setOptions({
-    title: 'Vegetation Indices Over Time', // Add a chart title
+    title: 'Vegetation Indices Over Time in '+ zoneString[i] , // Add a chart title
     titleTextStyle: {
       fontSize: 18,      // Set the font size for the title
       bold: true,        // Make the title bold
@@ -1951,6 +1958,7 @@ for(){
   });
   
   
+  //*************************************************** CHART 2 **********************************
   var chart2 = ui.Chart.image.series({
     imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
     region: ROI,
@@ -1960,7 +1968,7 @@ for(){
   });
   
   chart2.setOptions({
-    title: 'Vegetation Indices Over Time', // Add a chart title
+    title: 'Vegetation Indices Over Time in '+ zoneString[i], // Add a chart title
     titleTextStyle: {
       fontSize: 18,      // Set the font size for the title
       bold: true,        // Make the title bold
@@ -2006,7 +2014,12 @@ for(){
 
 
 
-/*// Export 
+
+
+
+
+/*// Export  DATA
+
 Export.table.toDrive({
   collection: img.flatten(),  // Flatten the image collection
   description: '2023',
