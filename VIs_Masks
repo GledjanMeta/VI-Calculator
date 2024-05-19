@@ -1801,7 +1801,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
-    uliveti_Nord_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_N");
+    uliveti_Nord_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_N"),
+    puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/pugliaMerge_NCL");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
@@ -2172,7 +2173,7 @@ for (var i = 0; i < startDate.length; i++) {
                   //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
                   .mean()
-                  .clip(uliveti_Nord_Puglia)
+                  .clip(puglia)
 
 
   //print(img);
@@ -2187,7 +2188,7 @@ for (var i = 0; i < startDate.length; i++) {
   var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
   
   
-  // Crea un file con le zone che contengono gli uliveti in pugli del nord
+  // Crea un file con le zone che contengono gli uliveti in puglia del nord
   if(year == '2023'){
     
     
@@ -2203,13 +2204,13 @@ for (var i = 0; i < startDate.length; i++) {
     //*******************************************************************************************
     
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(40); // Simplify with a max error of 100 meters
+    var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(100); // Simplify with a max error of 100 meters
 
 
     //Export IMG to Google Drive
     Export.image.toDrive({
       image: ndviImage,
-      description: 'NDVI2023',
+      description: 'NDVI'+ year,  // Indice:Simplify:Year:Scale
       scale: 10,
       region: simplifiedRegion,
       maxPixels: 100000000 // Adjust the maxPixels value as needed
