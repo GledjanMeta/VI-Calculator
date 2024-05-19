@@ -1800,7 +1800,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.06146287090339, 40.5160351401545],
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
-          [17.10199262214573, 40.52051249571711]]]);
+          [17.10199262214573, 40.52051249571711]]]),
+    uliveti_Nord_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_N");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
@@ -1826,7 +1827,7 @@ Nuk po e kusptoj
 
 
 // Here we will tell the map to center and zoom to a particular location
-Map.setCenter(16.788971027309348,40.88463023575499, 7);
+//Map.setCenter(16.788971027309348,40.88463023575499, 7);
 Map.centerObject(ROI, 9);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
@@ -2171,7 +2172,7 @@ for (var i = 0; i < startDate.length; i++) {
                   //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
                   .mean()
-                  .clip(ROI)
+                  .clip(uliveti_Nord_Puglia)
 
 
   //print(img);
@@ -2211,20 +2212,7 @@ Map.add(legend);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*//Export IMG to Google Drive
+//Export IMG to Google Drive
 Export.image.toDrive({
   image: img.select('NDVI').visualize(visParams.NDVI),
   description: 'NDVI',
@@ -2233,7 +2221,24 @@ Export.image.toDrive({
   maxPixels: 1000000000 // Adjust the maxPixels value as needed
 });
 
-*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
