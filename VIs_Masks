@@ -2190,15 +2190,26 @@ for (var i = 0; i < startDate.length; i++) {
   // Crea un file con le zone che contengono gli uliveti in pugli del nord
   if(year == '2023'){
     
+        
+    // Select and visualize the NDVI band
+    var ndviImage = img.select('NDVI').visualize(visParams.NDVI);
+    // Create a white background image
+    var whiteBackground = ee.Image.constant(255).visualize({palette: ['ffffff'], opacity: 1});
+    // Mask the NDVI image to ensure only valid NDVI values are shown
+    var ndviMasked = ndviImage.updateMask(ndviImage.mask());
+    // Combine the NDVI image with the white background
+    var finalImage = whiteBackground.blend(ndviMasked);
+    
+    
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
     var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(100); // Simplify with a max error of 100 meters
 
 
     //Export IMG to Google Drive
     Export.image.toDrive({
-      image: img.select('NDVI').visualize(visParams.NDVI),
+      image: finalImage,
       description: 'NDVI2023',
-      scale: 30,
+      scale: 10,
       region: simplifiedRegion,
       maxPixels: 100000000 // Adjust the maxPixels value as needed
     });
