@@ -1802,7 +1802,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
     table = ee.FeatureCollection("projects/tree-progression-drying-data/assets/lecce"),
-    lecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/lecce_map");
+    lecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/lecce_map"),
+    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/ulivetiLecce");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
@@ -2166,7 +2167,7 @@ for (var i = 0; i < startDate.length; i++) {
                   .median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
                   //.mean()
-                  .clip(lecce)
+                  .clip(ulivetiLecce)
 
 
   //print(img);
