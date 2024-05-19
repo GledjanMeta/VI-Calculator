@@ -2182,7 +2182,7 @@ for (var i = 0; i < startDate.length; i++) {
   //Extract the year
   var year = startDate[i].split('-')[0];
   
-  print(year);
+  //print(year);
   // Now use the function to add a specific layer to the map
   var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
   
@@ -2192,13 +2192,14 @@ for (var i = 0; i < startDate.length; i++) {
     //Export IMG to Google Drive
     Export.image.toDrive({
       image: img.select('NDVI').visualize(visParams.NDVI),
-      description: 'NDVI 2023',
+      description: 'NDVI2023',
       scale: 10,
       region: uliveti_Nord_Puglia,
-      //maxPixels: 1000000000 // Adjust the maxPixels value as needed
+      maxPixels: 100000000 // Adjust the maxPixels value as needed
     });
-
   }
+  
+  
 }
 
 
