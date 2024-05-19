@@ -2185,6 +2185,20 @@ for (var i = 0; i < startDate.length; i++) {
   print(year);
   // Now use the function to add a specific layer to the map
   var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
+  
+  
+  
+  if(year == '2023'){
+    //Export IMG to Google Drive
+    Export.image.toDrive({
+      image: img.select('NDVI').visualize(visParams.NDVI),
+      description: 'NDVI 2023',
+      scale: 10,
+      region: uliveti_Nord_Puglia,
+      //maxPixels: 1000000000 // Adjust the maxPixels value as needed
+    });
+
+  }
 }
 
 
@@ -2203,6 +2217,7 @@ if(legendProp){
     legend.add(legendLabels);
     */
   });
+  
 }
 
 // Add the legend to the map.
@@ -2212,14 +2227,6 @@ Map.add(legend);
 
 
 
-//Export IMG to Google Drive
-Export.image.toDrive({
-  image: img.select('NDVI').visualize(visParams.NDVI),
-  description: 'NDVI',
-  scale: 10,
-  region: ROI,
-  maxPixels: 1000000000 // Adjust the maxPixels value as needed
-});
 
 
 
