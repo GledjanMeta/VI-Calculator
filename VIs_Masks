@@ -2060,6 +2060,8 @@ function addIndexLayer(img, chosenIndex, year) {
     }
     
    
+   
+   
    if (index){
      
         // Create a title for the legend.
@@ -2129,13 +2131,18 @@ function addIndexLayer(img, chosenIndex, year) {
           layout: ui.Panel.Layout.flow('horizontal')
         });
         
-        
-        
         return [legendTitle, colorBar, legendLabels]
-  
    }
+   
+   
+   
     
 }
+
+
+
+
+
 
 
 
@@ -2161,9 +2168,9 @@ for (var i = 0; i < startDate.length; i++) {
                   .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
                   .filterDate(startDate[i],endDate[i])
                   .map(vegetationIndices)
-                  .median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
+                  //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
-                  //.mean()
+                  .mean()
                   .clip(ROI)
 
 
@@ -2179,23 +2186,26 @@ for (var i = 0; i < startDate.length; i++) {
   var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
 }
 
-  if(legendProp){
-    legendProp.forEach(function(value) {
-        legend.add(value);
-        
-      /*
-      // Add the title to the legend panel.
-      legend.add(legendTitle);
-      // Add the color bar to the legend panel.
-      legend.add(colorBar);
-      // Add the labels to the legend panel.
-      legend.add(legendLabels);
-      */
-    });
-  }
-  
-  // Add the legend to the map.
-  Map.add(legend);
+
+
+
+if(legendProp){
+  legendProp.forEach(function(value) {
+      legend.add(value);
+      
+    /*
+    // Add the title to the legend panel.
+    legend.add(legendTitle);
+    // Add the color bar to the legend panel.
+    legend.add(colorBar);
+    // Add the labels to the legend panel.
+    legend.add(legendLabels);
+    */
+  });
+}
+
+// Add the legend to the map.
+Map.add(legend);
 
 
 
