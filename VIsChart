@@ -1800,7 +1800,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.06146287090339, 40.5160351401545],
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
-          [17.10199262214573, 40.52051249571711]]]);
+          [17.10199262214573, 40.52051249571711]]]),
+    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Lecce");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 // Here we will tell the map to center and zoom to a particular location
@@ -1894,8 +1895,11 @@ var addIndices = function(img){
 };
 
 
+
+
+
 //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-var img = L2_A.filterBounds(ROI).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-09-01","2023-12-31").map(addIndices)
+var img = L2_A.filterBounds(ulivetiLecce).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-09-01","2023-12-31").map(addIndices)
 
 print(img);
 print(img.size()); // Nr of images that satisy the requests
