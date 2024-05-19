@@ -1912,7 +1912,7 @@ for(var i=0; i < zone.length; i++){
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
   var img = L2_A.filterBounds(zone[i])
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-                .filterDate(startDate[6],endDate[6])
+                .filterDate('2022-12-01',endDate[6]) // 01/12/2022 -> 31/12/2023
                 .map(addIndices); 
   
   print(img);
