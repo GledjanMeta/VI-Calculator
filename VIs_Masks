@@ -2208,7 +2208,7 @@ for (var i = 0; i < startDate.length; i++) {
 
     //Export IMG to Google Drive
     Export.image.toDrive({
-      image: finalImage,
+      image: ndviImage,
       description: 'NDVI2023',
       scale: 10,
       region: simplifiedRegion,
