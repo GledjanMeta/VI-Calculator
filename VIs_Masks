@@ -1801,8 +1801,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
-    uliveti_Nord_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_N"),
-    puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/pugliaMerge_NCL");
+    puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_All_NCS"),
+    uliveti_Nord_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Nord");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
