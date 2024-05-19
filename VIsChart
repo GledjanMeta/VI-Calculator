@@ -1801,20 +1801,18 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
-    ulivetiPuglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/pugliaMerge_NCL"),
-    ulivetiNord = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_N"),
-    ulivetiCampomarino = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Campomarino"),
-    ulivetiVieste = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Vieste"),
-    ulivetiCentrale = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_C"),
-    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Lecce");
+    ulivetiPuglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_All_NCS"),
+    ulivetiNord = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Nord"),
+    ulivetiCentrale = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Central"),
+    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 // Here we will tell the map to center and zoom to a particular location
 Map.setCenter(16.788971027309348,40.88463023575499, 7);
 Map.centerObject(ulivetiLecce, 7);
 
-var zone = [ulivetiNord, ulivetiCampomarino, ulivetiVieste, ulivetiCentrale, ulivetiLecce];
-var zoneString = ['Nord Puglia','Campomarino', 'Vieste', 'Center Puglia', 'Lecce'];
+var zone = [ulivetiNord, ulivetiCentrale, ulivetiLecce];
+var zoneString = ['Nord Puglia','Center Puglia', 'Lecce'];
 
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
