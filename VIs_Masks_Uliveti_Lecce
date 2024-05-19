@@ -1,7 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
-    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/ulivetiLecce"),
-    geometry = /* color: #d63000 */ee.Geometry.Point([18.17182220558735, 40.3506582871623]);
+    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/ulivetiLecce");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
@@ -28,7 +27,7 @@ Nuk po e kusptoj
 
 
 // Here we will tell the map to center and zoom to a particular location
-Map.setCenter(18.17182220558735,40.3506582871623, 7);
+Map.setCenter(18.17182220558735,40.3506582871623, 12);
 //Map.centerObject(ulivetiLecce, 9);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
