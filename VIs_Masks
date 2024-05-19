@@ -2187,7 +2187,7 @@ for (var i = 0; i < startDate.length; i++) {
   var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
   
   
-  
+  // Crea un file con le zone che contengono gli uliveti in pugli del nord
   if(year == '2023'){
     //Export IMG to Google Drive
     Export.image.toDrive({
