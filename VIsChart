@@ -1899,7 +1899,7 @@ var addIndices = function(img){
 
 
 //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-var img = L2_A.filterBounds(ulivetiLecce).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-09-01","2023-12-31").map(addIndices)
+var img = L2_A.filterBounds(ulivetiLecce).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-01-01","2023-12-31").map(addIndices)
 
 print(img);
 print(img.size()); // Nr of images that satisy the requests
