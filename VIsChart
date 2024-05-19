@@ -1815,6 +1815,14 @@ var zone = [ulivetiNord, ulivetiCentrale, ulivetiLecce];
 var zoneString = ['Nord Puglia','Center Puglia', 'Lecce'];
 
 
+// Definisci le date di interesse
+var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
+var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
+
+
+
+
+
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var addIndices = function(img){
     var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');              // Normalized Difference Vegetation Index (NDVI)
@@ -1902,13 +1910,17 @@ var addIndices = function(img){
 
 for(var i=0; i < zone.length; i++){
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-  var img = L2_A.filterBounds(zone[i]).filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1).filterDate("2023-01-01","2023-12-31").map(addIndices);
+  var img = L2_A.filterBounds(zone[i])
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate[6],endDate[6])
+                .map(addIndices); 
   
-  //print(i);
   print(img);
   //print(img.size()); // Nr of images that satisy the requests
   
-    
+  var year = startDate[6].split('-')[0];
+  
+  
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['GNDVI', 'GRNDVI', 'NDUI','NDVI', 'NDWI']),
     region: ROI,
@@ -1922,7 +1934,7 @@ for(var i=0; i < zone.length; i++){
    
   // Add options to customize the chart
   chart.setOptions({
-    title: 'Vegetation Indices Over Time in '+ zoneString[i] , // Add a chart title
+    title: 'Vegetation Indices Over Time in '+ zoneString[i]+" "+year, // Add a chart title
     titleTextStyle: {
       fontSize: 18,      // Set the font size for the title
       bold: true,        // Make the title bold
@@ -1967,7 +1979,7 @@ for(var i=0; i < zone.length; i++){
   });
   
   chart2.setOptions({
-    title: 'Vegetation Indices Over Time in '+ zoneString[i], // Add a chart title
+    title: 'Vegetation Indices Over Time in '+ zoneString[i]+" "+year, // Add a chart title
     titleTextStyle: {
       fontSize: 18,      // Set the font size for the title
       bold: true,        // Make the title bold
@@ -2025,5 +2037,6 @@ Export.table.toDrive({
   fileFormat: 'CSV'
 });
 */
+
 
 
