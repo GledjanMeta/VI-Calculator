@@ -29,7 +29,7 @@ Nuk po e kusptoj
 
 // Here we will tell the map to center and zoom to a particular location
 //Map.setCenter(18.17182220558735,40.3506582871623, 12);
-Map.centerObject(table, 9);
+Map.centerObject(ulivetiLecce, 9);
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var vegetationIndices = function(img) {
@@ -359,14 +359,14 @@ var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-
 
 for (var i = 0; i < startDate.length; i++) {
 
-    var img = L2_A.filterBounds(table)
+    var img = L2_A.filterBounds(ulivetiLecce)
                   .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
                   .filterDate(startDate[i],endDate[i])
                   .map(vegetationIndices)
                   //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
                   .mean()
-                  .clip(table)
+                  .clip(ulivetiLecce)
 
 
   //print(img);
