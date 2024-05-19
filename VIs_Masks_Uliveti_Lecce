@@ -1,33 +1,14 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
-    table = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South");
+    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
-/* Sentinel-2 Level-2A Bands:
-B1:  Coastal aerosol              (443 nm)
-B2:  Blue                         (490 nm)
-B3:  Green                        (560 nm)
-B4:  Red                          (665 nm)
-B5:  Vegetation red edge 1        (705 nm)
-B6:  Vegetation red edge 2        (740 nm)
-B7:  Vegetation red edge 3        (783 nm)
-B8:  Near infrared (NIR)          (842 nm)
-B8A: Vegetation red edge 4        (865 nm)
-B9:  Water vapor                  (945 nm)
-B10: Cirrus                       (1375 nm)
-B11: Shortwave infrared (SWIR) 1  (1610 nm)
-B12: Shortwave infrared (SWIR) 2  (2190 nm)
-
-//The numbers in parentheses indicate the central 
-wavelengths of each band in nanometers (nm).
-Nuk po e kusptoj
-*/
 
 
 // Here we will tell the map to center and zoom to a particular location
-//Map.setCenter(16.788971027309348,40.88463023575499, 7);
-Map.centerObject(ROI, 9);
+Map.centerObject(ulivetiLecce, 9);
+
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var vegetationIndices = function(img) {
@@ -158,6 +139,7 @@ var vegetationIndices = function(img) {
         .addBands(NDUI)
         .addBands(NDWI);
 };
+
 
 // Define visualization parameters for each index
 var visParams = {
@@ -334,9 +316,6 @@ function addIndexLayer(img, chosenIndex, year) {
         return [legendTitle, colorBar, legendLabels]
    }
    
-   
-   
-    
 }
 
 
@@ -358,20 +337,20 @@ var legend = ui.Panel({
 
 
 // Definisci le date di interesse
-var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
-var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
+var startDate = ['2017-08-01', '2018-08-01', '2019-08-01', '2020-08-01', '2021-08-01', '2022-08-01', '2023-08-01']; 
+var endDate = ['2017-08-31', '2018-08-31', '2019-08-31', '2020-08-31', '2021-08-31', '2022-08-31', '2023-08-31'];
 
 
 for (var i = 0; i < startDate.length; i++) {
 
-    var img = L2_A.filterBounds(ROI)
+    var img = L2_A.filterBounds(ulivetiLecce)
                   .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
                   .filterDate(startDate[i],endDate[i])
                   .map(vegetationIndices)
                   //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
                   //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
                   .mean()
-                  .clip(puglia)
+                  .clip(ulivetiLecce)
 
 
   //print(img);
@@ -384,36 +363,6 @@ for (var i = 0; i < startDate.length; i++) {
   //print(year);
   // Now use the function to add a specific layer to the map
   var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
-  
-  
-  // Crea un file con le zone che contengono gli uliveti in puglia del nord
-  /*if(year == '2023'){
-    
-    
-    // ********************************** FOR WHITE BACKGROUND ****************************** \\    
-    // Select and visualize the NDVI band
-    var ndviImage = img.select('NDVI').visualize(visParams.NDVI);   // FOR BLACK BACKGROUND
-    // Create a white background image
-    var whiteBackground = ee.Image.constant(255).visualize({palette: ['ffffff'], opacity: 1});
-    // Mask the NDVI image to ensure only valid NDVI values are shown
-    var ndviMasked = ndviImage.updateMask(ndviImage.mask());
-    // Combine the NDVI image with the white background
-    var finalImage = whiteBackground.blend(ndviMasked);
-    //*******************************************************************************************
-    
-    // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(100); // Simplify with a max error of 100 meters
-
-
-   //Export IMG to Google Drive
-    Export.image.toDrive({
-      image: ndviImage,
-      description: 'NDVI'+ year,  // Indice:Simplify:Year:Scale
-      scale: 10,
-      region: simplifiedRegion,
-      maxPixels: 100000000 // Adjust the maxPixels value as needed
-    });
-  }*/
   
   
 }
@@ -439,49 +388,3 @@ if(legendProp){
 
 // Add the legend to the map.
 Map.add(legend);
-
-
-
-
-// ADD black mask
-var blackImg = L2_A.filterBounds(ROI)
-               .filterDate('2023-01-01', '2023-12-31')
-               .mean()
-               .clip(ROI);
-
-// Create a black mask image with the same dimensions as img2
-var blackMask = ee.Image(0).clip(ROI);
-
-// Add the image layer on top of the black mask
-Map.addLayer(blackImg.blend(blackMask), {}, 'Black Mask', true, 0.1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
