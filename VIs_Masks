@@ -2205,17 +2205,43 @@ for (var i = 0; i < startDate.length; i++) {
     //*******************************************************************************************
     
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = ulivetiPuglia.geometry().simplify(100); // Simplify with a max error of 100 meters
+    //var simplifiedRegion = ulivetiPuglia.geometry().simplify(100); // Simplify with a max error of 100 meters
 
 
    //Export IMG to Google Drive
-    Export.image.toDrive({
+    /*Export.image.toDrive({
       image: ndviImage,
       description: 'NDVI'+ year,  // Indice:Simplify:Year:Scale
       scale: 10,
       region: simplifiedRegion,
-      maxPixels: 100000000 // Adjust the maxPixels value as needed
+      maxPixels: 10000000000 // Adjust the maxPixels value as needed
     });
+    */
+    
+    // Reduce the geometry to vectors and simplify
+    var vectors = ulivetiPuglia.reduceToVectors({
+      geometryType: 'polygon',
+      reducer: ee.Reducer.countEvery(),
+      scale: 10
+    });
+    
+    var simplifiedVectors = vectors.geometry().simplify(100);
+    
+    // Export IMG to Google Drive
+    Export.image.toDrive({
+      image: ndviImage,
+      description: 'NDVI' + year,  // Indice:Simplify:Year:Scale
+      scale: 10,
+      region: simplifiedVectors,
+      maxPixels: 10000000000 // Adjust the maxPixels value as needed
+    });
+
+    
+    
+    
+    
+    
+    
   }
   
   
