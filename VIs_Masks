@@ -2205,7 +2205,16 @@ for (var i = 0; i < startDate.length; i++) {
     //*******************************************************************************************
     
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = ROI.geometry().simplify(1000).clip(ulivetiPuglia); // Simplify with a max error of 100 meters
+    //var simplifiedRegion = ROI.geometry().simplify(1000).clip(ulivetiPuglia); // Simplify with a max error of 100 meters
+
+
+    var simplifiedRegion = ulivetiPuglia
+    .filterBounds(ROI)  // Discard ones that don't intersect at all
+    .map(function (feature) {
+        return feature.intersection(ROI);  // Compute the intersection of each
+    });
+
+
 
    //Export IMG to Google Drive
     Export.image.toDrive({
