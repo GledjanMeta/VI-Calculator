@@ -2211,6 +2211,7 @@ for (var i = 0; i < startDate.length; i++) {
       var simplifiedRegion = ulivetiPuglia.map(function(feature) {
         return feature.simplify({maxError: 100});
       });
+      
    //Export IMG to Google Drive
     Export.image.toDrive({
       image: ndviImage,
