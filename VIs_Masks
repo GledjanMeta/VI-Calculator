@@ -2087,7 +2087,7 @@ function addIndexLayer(img, chosenIndex, year) {
           image: ee.Image.pixelLonLat().select(0),
           params: {
             bbox: [0, 0, 1, 0.1],
-            dimensions: '300x10',
+            dimensions: '280x10',
             format: 'png',
             min: 0,
             max: 1,
@@ -2153,7 +2153,7 @@ function addIndexLayer(img, chosenIndex, year) {
 var legend = ui.Panel({
   style: {
     position: 'bottom-right',
-    padding: '18px 50px'
+    padding: '18px 30px'
   }
 });
 
@@ -2192,7 +2192,7 @@ for (var i = 0; i < startDate.length; i++) {
   // Crea un file con le zone che contengono gli uliveti in puglia del nord
   if(year == '2023'){
     
-    
+    print(img);
     // ********************************** FOR WHITE BACKGROUND ****************************** \\    
     // Select and visualize the NDVI band
     var ndviImage = img.select('NDVI').visualize(visParams.NDVI);   // FOR BLACK BACKGROUND
@@ -2207,22 +2207,17 @@ for (var i = 0; i < startDate.length; i++) {
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
     //var simplifiedRegion = ROI.geometry().simplify(1000).clip(ulivetiPuglia); // Simplify with a max error of 100 meters
 
-
-    var simplifiedRegion = ulivetiPuglia
-    .filterBounds(ROI)  // Discard ones that don't intersect at all
-    .map(function (feature) {
-        return feature.intersection(ROI);  // Compute the intersection of each
-    });
-
-
-
+    //var simplifiedRegion = ee.Feature(img).simplify({maxError: 100});
+      var simplifiedRegion = ulivetiPuglia.map(function(feature) {
+        return feature.simplify({maxError: 100});
+      });
    //Export IMG to Google Drive
     Export.image.toDrive({
       image: ndviImage,
       description: 'NDVI'+ year,  // Indice:Simplify:Year:Scale
-      scale: 100,
+      scale: 10,
       region: simplifiedRegion,
-      maxPixels: 10000000000 // Adjust the maxPixels value as needed
+      maxPixels: 1000000000 // Adjust the maxPixels value as needed
     });
     
   }
