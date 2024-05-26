@@ -2205,15 +2205,13 @@ for (var i = 0; i < startDate.length; i++) {
     //*******************************************************************************************
     
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = ulivetiPuglia.geometry().simplify(10000); // Simplify with a max error of 100 meters
-
-    print('Number of edges:', simplifiedRegion.edges());
+    var simplifiedRegion = ulivetiPuglia.geometry().simplify(1000000); // Simplify with a max error of 100 meters
 
    //Export IMG to Google Drive
     Export.image.toDrive({
       image: ndviImage,
       description: 'NDVI'+ year,  // Indice:Simplify:Year:Scale
-      scale: 10,
+      scale: 100,
       region: simplifiedRegion,
       maxPixels: 10000000000 // Adjust the maxPixels value as needed
     });
