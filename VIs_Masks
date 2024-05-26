@@ -2205,7 +2205,7 @@ for (var i = 0; i < startDate.length; i++) {
     //*******************************************************************************************
     
     // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = ulivetiPuglia.geometry().simplify(1000000); // Simplify with a max error of 100 meters
+    var simplifiedRegion = ROI.geometry().simplify(1000).clip(ulivetiPuglia); // Simplify with a max error of 100 meters
 
    //Export IMG to Google Drive
     Export.image.toDrive({
