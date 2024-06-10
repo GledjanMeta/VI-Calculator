@@ -1,6 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+Map.centerObject(ROI, 9);
 
 
 /* Sentinel-2 Level-2A Bands:
@@ -20,13 +21,12 @@ B12: Shortwave infrared (SWIR) 2  (2190 nm)
 
 //The numbers in parentheses indicate the central 
 wavelengths of each band in nanometers (nm).
-Nuk po e kusptoj
 */
 
 
 // Here we will tell the map to center and zoom to a particular location
 //Map.setCenter(16.788971027309348,40.88463023575499, 7);
-Map.centerObject(ROI, 9);
+
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var vegetationIndices = function(img) {
@@ -158,7 +158,6 @@ var vegetationIndices = function(img) {
         .addBands(NDWI);
 };
 
-
 // Define visualization parameters for each index
 var visParams = {
     NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
@@ -179,7 +178,6 @@ var visParams = {
     NDUI: {min: -1, max: 1, palette: ['green','yellow', 'black']}, //✔
     NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']} 
 };
-
 
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
@@ -336,13 +334,6 @@ function addIndexLayer(img, chosenIndex, year) {
    
 }
 
-
-
-
-
-
-
-
 // Create a panel to hold the legend.
 var legend = ui.Panel({
   style: {
@@ -352,12 +343,9 @@ var legend = ui.Panel({
 });
 
 
-
-
-// Definisci le date di interesse
+//I have defined the interest data
 var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
 var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
-
 
 for (var i = 0; i < startDate.length; i++) {
 
@@ -416,8 +404,6 @@ for (var i = 0; i < startDate.length; i++) {
 }
 
 
-
-
 if(legendProp){
   legendProp.forEach(function(value) {
       legend.add(value);
@@ -436,6 +422,12 @@ if(legendProp){
 
 // Add the legend to the map.
 Map.add(legend);
+
+
+
+
+
+
 
 
 
