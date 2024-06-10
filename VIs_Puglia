@@ -177,11 +177,29 @@ var visParams = {
 
 
 
+
+
+
+        .addBands(SAVI)
+        .addBands(OSAVI)
+        .addBands(SAVI2)
+        .addBands(MSAVI)
+
+
+        
+        
+        
+        
+
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
   var index;
     // Check which index is chosen and add only that layer to the map
     switch (chosenIndex) {
+        case 'RVI':
+            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI ' + year, false);
+            index = visParams.RVI;
+            break;
         case 'NDVI':
             Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI ' + year, false);
             index = visParams.NDVI;
@@ -198,21 +216,29 @@ function addIndexLayer(img, chosenIndex, year) {
             Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI ' + year, false);
             index = visParams.NDGRI;
             break;
-        case 'NGVI':
-            Map.addLayer(img.select('NGVI'), visParams.NGVI, 'NGVI ' + year, false);
-            index = visParams.NGVI;
+        case 'TVI':
+            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI ' + year, false);
+            index = visParams.TVI;
             break;
-        case 'SRVI':
-            Map.addLayer(img.select('SRVI'), visParams.SRVI, 'SRVI ' + year, false);
-            index = visParams.SRVI;
+        case 'MTVI':
+            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI ' + year, false);
+            index = visParams.MTVI;
+            break;            
+        case 'SAVI':
+            Map.addLayer(img.select('SAVI'), visParams.SAVI, 'SAVI ' + year, false);
+            index = visParams.MSAVI;
             break;
-        case 'RVI':
-            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI ' + year, false);
-            index = visParams.RVI;
+        case 'OSAVI':
+            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI ' + year, false);
+            index = visParams.OSAVI;
             break;
-        case 'DVI':
-            Map.addLayer(img.select('DVI'), visParams.DVI, 'DVI ' + year, false);
-            index = visParams.DVI;
+        case 'SAVI2':
+            Map.addLayer(img.select('SAVI2'), visParams.SAVI2, 'SAVI2 ' + year, false);
+            index = visParams.OSAVI;
+            break;
+        case 'MSAVI':
+            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI ' + year, false);
+            index = visParams.MSAVI;
             break;
         case 'EVI':
             Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI ' + year, false);
@@ -221,29 +247,13 @@ function addIndexLayer(img, chosenIndex, year) {
         case 'EVI2':
             Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2 ' + year, false);
             index = visParams.EVI2;
-            break;
+            break;            
         case 'GDVI':
             Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI ' + year, false);
             index = visParams.GDVI;
-            break;
-        case 'TVI':
-            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI ' + year, false);
-            index = visParams.TVI;
-            break;
-        case 'MTVI':
-            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI ' + year, false);
-            index = visParams.MTVI;
-            break;
-        case 'MSAVI':
-            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI ' + year, false);
-            index = visParams.MSAVI;
-            break;
-        case 'OSAVI':
-            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI ' + year, false);
-            index = visParams.OSAVI;
-            break;
-        case 'NDUI':
-            Map.addLayer(img.select('NDUI'), visParams.NDUI, 'NDUI ' + year, false);
+            break;            
+        case 'LSWI':
+            Map.addLayer(img.select('LSWI'), visParams.LSWI, 'LSWI ' + year, false);
             index = visParams.NDUI;
             break;
         case 'NDWI':
