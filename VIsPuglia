@@ -1962,7 +1962,7 @@ var vegetationIndices = function(img) {
 
 // Define visualization parameters for each index
 var visParams = {
-    RVI: {min: 0.4, max: 18, palette: ['White Smoke', 'Honeydew', 'Jet Stream', 'Shadow Green', 'Polished Pine', 'Zomp', 'Teal', 'Midnight Green', 'Prussian Blue', 'Dark Blue']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
+    RVI: {min: 0.4, max: 18, palette: ['WhiteSmoke', 'Honeydew', 'LightGreen', 'DarkSeaGreen', 'MediumAquamarine', 'CadetBlue', 'Teal', 'DarkSlateGray', 'MidnightBlue', 'Navy']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
     NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
     GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3 = 3.3 | 0 ->  3.3 -> 6.6  -> 1
     NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
