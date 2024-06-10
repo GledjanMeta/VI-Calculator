@@ -1926,7 +1926,7 @@ var vegetationIndices = function(img) {
         
     // Calculate Generalized Difference Vegetation Index (GDVI) 
     var GDVI = img.expression('(pow(RVI,n)-1)/(pow(RVI,n)+1)',{
-            'RVI': SRVI,
+            'RVI': RVI,
             'n': 1     // Exponent value for non-linear transformation
         }).rename('GDVI');
     
