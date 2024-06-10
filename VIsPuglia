@@ -2166,7 +2166,7 @@ for (var i = 0; i < startDate.length; i++) {
   
   //print(year);
   // Now use the function to add a specific layer to the map
-  var legendProp = addIndexLayer(img,'NDVI',year);// This will add also the NDVI layer to the map
+  var legendProp = addIndexLayer(img,'RVI',year);// This will add also the NDVI layer to the map
   
   
   // Crea un file con le zone che contengono gli uliveti in puglia del nord
