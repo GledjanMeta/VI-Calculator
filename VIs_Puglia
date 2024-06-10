@@ -160,20 +160,22 @@ var visParams = {
     RVI: {min: 0, max: 1, palette: ['green', 'chartreuse','orange', 'brown','red']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
     NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
     GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3 = 3.3 | 0 ->  3.3 -> 6.6  -> 1
-    GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5    |-1 -> -0.5 -> 0    -> 0.5 -> 1
     NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
-    NGVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},   //✔  3.5/5 = 0.7   | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
-    DVI: {min: -1, max: 2000, palette: ['red','orange','chartreuse', 'green']},
+    TVI: {palette: ['blue', 'white', 'green']},
+    MTVI: {min: 0, max: 0.002, palette: ['red', 'yellow','green']},  //??
+    SAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+    OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+    SAVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+    MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
     EVI: {min: 0, max: 1, palette: ['red', 'brown','orange','chartreuse', 'green']},
     EVI2: {min: -1, max: 1, palette: ['blue', 'brown', 'orange','chartreuse', 'green']},
     GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    TVI: {palette: ['blue', 'white', 'green']},
-    MTVI: {min: 0, max: 0.002, palette: ['red', 'yellow','green']},  //??
-    MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    NDUI: {min: -1, max: 1, palette: ['green','yellow', 'black']}, //✔
+    LSWI: {min: -1, max: 1, palette: ['green','yellow', 'black']}, //✔
     NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']} 
 };
+
+
+
 
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
