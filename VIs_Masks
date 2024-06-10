@@ -2068,6 +2068,17 @@ function addIndexLayer(img, chosenIndex, year) {
    
    
    
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
+   
    if (index){
      
         // Create a title for the legend.
