@@ -176,21 +176,6 @@ var visParams = {
 
 
 
-
-
-
-
-        .addBands(SAVI)
-        .addBands(OSAVI)
-        .addBands(SAVI2)
-        .addBands(MSAVI)
-
-
-        
-        
-        
-        
-
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
   var index;
