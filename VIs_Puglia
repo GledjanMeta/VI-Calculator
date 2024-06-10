@@ -29,7 +29,16 @@ wavelengths of each band in nanometers (nm).
 
 
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
+
+
 var vegetationIndices = function(img) {
+
+
+    // Ratio VI (RVI)
+    var RVI = img.expression('B8 / B4', {
+        'B8': img.select('B8'), // NIR
+        'B4': img.select('B4')  // Red
+    }).rename('RVI');
 
     // Normalized Difference Vegetation Index (NDVI)
     var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
@@ -37,42 +46,57 @@ var vegetationIndices = function(img) {
     // Green Normalized Difference Vegetation Index (GNDVI)
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
     
-    //Green red NDVI
-    var GRNDVI = img.expression('(B8-(B3+B4))/(B8+(B3+B4))',{
-        'B8': img.select('B8'), // NIR
-        'B4': img.select('B4'),  // Red
-        'B3': img.select('B3')  // Green
-    }).rename('GRNDVI');  
-    
-    
+
     // Normalized Difference Green/Red Index (NDGRI)
     var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
      
-    //Simple ratio near-infrared (NIR)/green ratio VI
-    var NGVI = img.expression('B8/B3',{
-            'B8': img.select('B8'), // NIR
-            'B3': img.select('B3')  // Green
-        }).rename('NGVI');
     
+    // Transformed Vegetation Index (TVI)
+    var TVI = img.expression('1/2*(NDVI+0.5)', {
+            'NDVI': NDVI // Use the previously calculated NDVI
+        }).rename('TVI');
+     
     
-    // Simple Ratio VI
-    var SRVI = img.expression('B8 / B4', {
-        'B8': img.select('B8'), // NIR
-        'B4': img.select('B4')  // Red
-    }).rename('SRVI');
+    // Calculate the Modified Triangular Vegetation Index (MTVI)
+    var MTVI = img.expression('1/(2 *(1.2*(B8-B3)-(2.5*(B4-B3))))',{
+              'B8': img.select('B8'),  // NIR band
+              'B4': img.select('B4'), // RED band
+              'B3': img.select('B3') // GREEN band
+          }).rename('MTVI');
+ 
     
+    // Calculate Soil-Adjusted Vegetation Index (SAVI)
+    var SAVI = img.expression('((B8-B4)/(B8+B4+L))*(1+L)',{
+            'B8': img.select('B8'),   // NIR band
+            'B4': img.select('B4'),  // Red band
+            'L': 0.5               // Canopy background adjustment factor
+        }).rename('SAVI');
+     
     
-    // Ratio VI
-    var RVI = img.expression('1/SRVI', {
-        'SRVI': SRVI  // Simple Ratio VI
-    }).rename('RVI');
-    
-    // Calculate the Difference Vegetation Index (DVI)
-    var DVI = img.expression('B8-B4',{  // s = 1 scaling factor
-            'B8': img.select('B8'), // Near Infrared band
-            'B4': img.select('B4')  // Red band
-        }).rename('DVI');
+    // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
+    var OSAVI = img.expression('(B8-B4)/(B8+B4+L)',{
+            'B8': img.select('B8'),   // NIR band
+            'B4': img.select('B4'),  // Red band
+            'L': 0.16               // Canopy background adjustment factor
+        }).rename('OSAVI');
         
+     
+     // Calculate the Soil-Adjusted Vegetation Index 2 (SAVI2)
+    var SAVI2 = img.expression('(B8)/(B4)',{
+            'B8': img.select('B8'),   // NIR band
+            'B4': img.select('B4'),  // Red band
+        }).rename('SAVI2');
+     
+     
+
+    // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
+    var MSAVI = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))',{
+            'B8': img.select('B8'), // Near Infrared band
+            'B4': img.select('B4') // Red band
+        }).rename('MSAVI');
+     
+     
+             
         // Calculate the Enhanced Vegetation Index (EVI)
     var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
             'B2': img.select('B2'),   // Blue band
@@ -92,81 +116,53 @@ var vegetationIndices = function(img) {
             'C1': 2.4,     // Coefficient for aerosol resistance
             'L': 1        // Canopy background adjustmen
         }).rename('EVI2');
-  
-    
-    // Calculate Generalized Difference Vegetation Index (GDVI) using the SR approach and an exponent
-    var GDVI = img.expression('(pow(SRVI,n)-1)/(pow(SRVI,n)+1)',{
-            'SRVI': SRVI,
+        
+        
+        
+    // Calculate Generalized Difference Vegetation Index (GDVI) 
+    var GDVI = img.expression('(pow(RVI,n)-1)/(pow(RVI,n)+1)',{
+            'RVI': SRVI,
             'n': 1     // Exponent value for non-linear transformation
         }).rename('GDVI');
     
-    // Transformed Vegetation Index (TVI)
-    var TVI = img.expression('1/2*(NDVI+0.5)', {
-            'NDVI': NDVI // Use the previously calculated NDVI
-        }).rename('TVI');
     
-    // Calculate the Modified Triangular Vegetation Index (MTVI)
-    var MTVI = img.expression('1/(2 *(1.2*(B8 - B3)-(2.5*(B4 - B3))))',{
-              'B8': img.select('B8'),  // NIR band
-              'B4': img.select('B4'), // RED band
-              'B3': img.select('B3') // GREEN band
-          }).rename('MTVI');
-
-
-    // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
-    var MSAVI = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))',{
-            'B8': img.select('B8'), // Near Infrared band
-            'B4': img.select('B4') // Red band
-        }).rename('MSAVI');
-    
-    // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
-    var OSAVI = img.expression('(B8-B4)/(B8+B4+L)',{
-            'B8': img.select('B8'),   // NIR band
-            'B4': img.select('B4'),  // Red band
-            'L': 0.16               // Canopy background adjustment factor
-        }).rename('OSAVI');
-    
-    // Calculate the Normalized Difference Urban Index (NDUI)
-    var NDUI = img.normalizedDifference(['B8', 'B11']).rename('NDUI');  // B11 penetrates the smoke molecules 
-     /* Se il valore di NDUI ≈ 1, indica la presenza di aree urbane o costruite.
-        Se il valore di NDUI ≈ -1, indica la presenza di vegetazione.
-        Valori intermedi -1 < NDUI < 1 indicano una combinazione di entrambi.
-      */
+    // Calculate the Land Surface Water Index (LSWI)
+    var LSWI = img.normalizedDifference(['B8', 'B11']).rename('LSWI');  // B11 penetrates the smoke molecules 
     
     // Normalized Difference Water Index (NDWI)
     var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
     
 
+
+
+
    // Return the image with all calculated indices added as bands
     return img
+        .addBands(RVI)
         .addBands(NDVI)
         .addBands(GNDVI)
-        .addBands(GRNDVI)
         .addBands(NDGRI)
-        .addBands(NGVI)
-        .addBands(SRVI)
-        .addBands(RVI)
-        .addBands(DVI)
-        .addBands(EVI2)
-        .addBands(EVI)
-        .addBands(GDVI)
         .addBands(TVI)
         .addBands(MTVI)
-        .addBands(MSAVI)
+        .addBands(SAVI)
         .addBands(OSAVI)
-        .addBands(NDUI)
+        .addBands(SAVI2)
+        .addBands(MSAVI)
+        .addBands(EVI)
+        .addBands(EVI2)
+        .addBands(GDVI)
+        .addBands(LSWI)
         .addBands(NDWI);
 };
 
 // Define visualization parameters for each index
 var visParams = {
+    RVI: {min: 0, max: 1, palette: ['green', 'chartreuse','orange', 'brown','red']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
     NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
     GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3 = 3.3 | 0 ->  3.3 -> 6.6  -> 1
     GRNDVI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5    |-1 -> -0.5 -> 0    -> 0.5 -> 1
     NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
     NGVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},   //✔  3.5/5 = 0.7   | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
-    SRVI: {min: 0, max: 3.5, palette: ['red', 'brown','orange','chartreuse', 'green']},  //✔  3.5/5 = 0.7    | 0 ->  0.7 -> 1.4  -> 2.1 -> 2.8 -> 3.5
-    RVI: {min: 0, max: 1, palette: ['green', 'chartreuse','orange', 'brown','red']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
     DVI: {min: -1, max: 2000, palette: ['red','orange','chartreuse', 'green']},
     EVI: {min: 0, max: 1, palette: ['red', 'brown','orange','chartreuse', 'green']},
     EVI2: {min: -1, max: 1, palette: ['blue', 'brown', 'orange','chartreuse', 'green']},
