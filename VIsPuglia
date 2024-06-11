@@ -1857,7 +1857,7 @@ var vegetationIndices = function(img) {
      
     
     // Transformed Vegetation Index (TVI)
-    var TVI = img.expression('1/2*(NDVI+0.5)', {
+    var TVI = img.expression('sqrt(NDVI+0.5)', {
             'NDVI': NDVI // Use the previously calculated NDVI
         }).rename('TVI');
      
