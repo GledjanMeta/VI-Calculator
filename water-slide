@@ -248,6 +248,9 @@ function WDRVI (imagen)
     ["system:time_start", "satelite", "sensor", "tile"]);
   return wdrvi;
 }
+
+
+
 // ===============================================================================***************************************************
 // Function for regression
 // ===============================================================================
@@ -300,6 +303,8 @@ function RegresionFe (imagen)
       ["system:time_start", "satelite", "sensor", "tile", ]);
     return imagen.addBands(arvi);
 }
+
+
 // ===============================================================================****************************************************
 // 4. PANEL DE NAVEGACION-TEXTO DE PRESENTACIÓN
 // ===============================================================================
@@ -365,9 +370,13 @@ var STHelp_Button = ui.Button({
   imageUrl: St.IconName('help_outline'),
   onClick: function(){Map.add(ST_PANEL)}
 });
+
+
 // ===============================================================================
 // DIFERENTES CUADROS DE DIALOGOS
 // ===============================================================================
+
+
 var FAQ_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
     widgets:[
@@ -570,6 +579,8 @@ PR_PANEL.add(CloseButtonPR);
 // 5. PANEL DE NAVEGACION-SELECCION DE OPCIONES
 // ===============================================================================
 // 5.1. Agrega panel con dos etiquetas para la fecha inicial y final y los cuadros de texto
+
+
 var Box_Data= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget,//border: '0.5px solid #000000' 
@@ -1317,6 +1328,7 @@ function buildSelectDisplay(number) {
    minBox_C1.setDisabled(true);
    maxBox_C1.setDisabled(true);
 }
+
 // ===============================================================================**************************************
 // 6. LAMADA DE FUNCIONES
 // ===============================================================================************************************
