@@ -1812,6 +1812,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 // Import the ui module
 var ui = require('ui');
 
+
 // Create a panel to hold our widgets
 var panel = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -1830,6 +1831,7 @@ var indexDropdown = ui.Select({
     updateMapLayers();
   }
 });
+
 
 // Create a dropdown for selecting the year
 var yearDropdown = ui.Select({
@@ -1979,6 +1981,7 @@ var vegetationIndices = function(img) {
     .addBands(NDWI);
 };
 
+
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
   var index;
@@ -2098,8 +2101,13 @@ var legend = ui.Panel({
 var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01'];
 var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
 
+
+
+
+
 // Function to update the map layers based on user selection
 function updateMapLayers() {
+  
   var chosenIndex = indexDropdown.getValue();
   var chosenYear = yearDropdown.getValue();
   
@@ -2107,11 +2115,19 @@ function updateMapLayers() {
     return;
   }
   
+  
+  
+  
+  
+  print(chosenYear);
+  
   var yearIndex = startDate.findIndex(date => date.startsWith(chosenYear));
   
   if (yearIndex === -1) {
     return;
   }
+  
+  
   
   var img = L2_A.filterBounds(ROI)
     .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1%
