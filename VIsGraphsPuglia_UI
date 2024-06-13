@@ -1807,337 +1807,286 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ulivetiCentrale = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Central"),
     ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-Map.centerObject(ROI, 9);
 
 
-/* Sentinel-2 Level-2A Bands:
-B1:  Coastal aerosol              (443 nm)
-B2:  Blue                         (490 nm)
-B3:  Green                        (560 nm)
-B4:  Red                          (665 nm)
-B5:  Vegetation red edge 1        (705 nm)
-B6:  Vegetation red edge 2        (740 nm)
-B7:  Vegetation red edge 3        (783 nm)
-B8:  Near infrared (NIR)          (842 nm)
-B8A: Vegetation red edge 4        (865 nm)
-B9:  Water vapor                  (945 nm)
-B10: Cirrus                       (1375 nm)
-B11: Shortwave infrared (SWIR) 1  (1610 nm)
-B12: Shortwave infrared (SWIR) 2  (2190 nm)
+// Import the ui module
+var ui = require('ui');
 
-//The numbers in parentheses indicate the central 
-wavelengths of each band in nanometers (nm).
-*/
+// Create a panel to hold our widgets
+var panel = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: {width: '300px'}
+});
 
+// Create a dropdown for selecting the vegetation index
+var indexDropdown = ui.Select({
+  items: [
+    'RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 
+    'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 
+    'GDVI', 'LSWI', 'NDWI'
+  ],
+  placeholder: 'Select an index',
+  onChange: function(value) {
+    updateMapLayers();
+  }
+});
 
-// Here we will tell the map to center and zoom to a particular location
-//Map.setCenter(16.788971027309348,40.88463023575499, 7);
+// Create a dropdown for selecting the year
+var yearDropdown = ui.Select({
+  items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+  placeholder: 'Select a year',
+  onChange: function(value) {
+    updateMapLayers();
+  }
+});
 
+// Add the dropdowns to the panel
+panel.add(ui.Label('Select Vegetation Index:'));
+panel.add(indexDropdown);
+panel.add(ui.Label('Select Year:'));
+panel.add(yearDropdown);
 
-// Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
-
-
-
-
-
-
-var vegetationIndices = function(img) {
-
-
-    // Ratio VI (RVI)
-    var RVI = img.expression('B8 / B4', {
-        'B8': img.select('B8'), // NIR
-        'B4': img.select('B4')  // Red
-    }).rename('RVI');
-
-    // Normalized Difference Vegetation Index (NDVI)
-    var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
-    
-    // Green Normalized Difference Vegetation Index (GNDVI)
-    var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
-    
-
-    // Normalized Difference Green/Red Index (NDGRI)
-    var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
-     
-    
-    // Transformed Vegetation Index (TVI)
-    var TVI = img.expression('sqrt(NDVI+0.5)', {
-            'NDVI': NDVI // Use the previously calculated NDVI
-        }).rename('TVI');
-     
-    
-    // Calculate the Modified Triangular Vegetation Index (MTVI)
-    var MTVI = img.expression('1/(2 *(1.2*(B8-B3)-(2.5*(B4-B3))))',{
-              'B8': img.select('B8'),  // NIR band
-              'B4': img.select('B4'), // RED band
-              'B3': img.select('B3') // GREEN band
-          }).rename('MTVI');
- 
-    
-    // Calculate Soil-Adjusted Vegetation Index (SAVI)
-    var SAVI = img.expression('((B8-B4)/(B8+B4+L))*(1+L)',{
-            'B8': img.select('B8'),   // NIR band
-            'B4': img.select('B4'),  // Red band
-            'L': 0.5               // Canopy background adjustment factor
-        }).rename('SAVI');
-     
-    
-    // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
-    var OSAVI = img.expression('(B8-B4)/(B8+B4+L)',{
-            'B8': img.select('B8'),   // NIR band
-            'B4': img.select('B4'),  // Red band
-            'L': 0.16               // Canopy background adjustment factor
-        }).rename('OSAVI');
-        
-     
-     // Calculate the Soil-Adjusted Vegetation Index 2 (SAVI2)
-    var SAVI2 = img.expression('(B8)/(B4)',{
-            'B8': img.select('B8'),   // NIR band
-            'B4': img.select('B4'),  // Red band
-        }).rename('SAVI2');
-     
-     
-
-    // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
-    var MSAVI = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))',{
-            'B8': img.select('B8'), // Near Infrared band
-            'B4': img.select('B4') // Red band
-        }).rename('MSAVI');
-     
-     
-             
-        // Calculate the Enhanced Vegetation Index (EVI)
-    var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
-            'B2': img.select('B2'),   // Blue band
-            'B4': img.select('B4'),  // Red band
-            'B8': img.select('B8'), // Near Infrared band
-            'G': 2.5,    // Gain factor
-            'C1': 6,    // Coefficient for aerosol resistance
-            'C2': 7.5, // Coefficient for aerosol resistance
-            'L': 1    // Canopy background adjustment
-        }).rename('EVI');
-        
-    // Enhanced Vegetation Index 2 (EVI2)
-    var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
-            'B4': img.select('B4'),   // Red
-            'B8': img.select('B8'),  // NIR
-            'G': 2.5,       // Gain factor
-            'C1': 2.4,     // Coefficient for aerosol resistance
-            'L': 1        // Canopy background adjustmen
-        }).rename('EVI2');
-        
-        
-        
-    // Calculate Generalized Difference Vegetation Index (GDVI) 
-    var GDVI = img.expression('(pow(RVI,n)-1)/(pow(RVI,n)+1)',{
-            'RVI': RVI,
-            'n': 1     // Exponent value for non-linear transformation
-        }).rename('GDVI');
-    
-    
-    // Calculate the Land Surface Water Index (LSWI)
-    var LSWI = img.normalizedDifference(['B8', 'B11']).rename('LSWI');  // B11 penetrates the smoke molecules 
-    
-    // Normalized Difference Water Index (NDWI)
-    var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
-    
-
-
-
-
-   // Return the image with all calculated indices added as bands
-    return img
-        .addBands(RVI)
-        .addBands(NDVI)
-        .addBands(GNDVI)
-        .addBands(NDGRI)
-        .addBands(TVI)
-        .addBands(MTVI)
-        .addBands(SAVI)
-        .addBands(OSAVI)
-        .addBands(SAVI2)
-        .addBands(MSAVI)
-        .addBands(EVI)
-        .addBands(EVI2)
-        .addBands(GDVI)
-        .addBands(LSWI)
-        .addBands(NDWI);
-};
+// Add the panel to the map
+ui.root.insert(0, panel);
 
 // Define visualization parameters for each index
 var visParams = {
-    RVI: {min: 0.4, max: 15, palette: ['WhiteSmoke', 'Honeydew', 'LightGreen', 'DarkSeaGreen', 'MediumAquamarine', 'CadetBlue', 'Teal', 'DarkSlateGray', 'MidnightBlue', 'Navy']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
-    NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},       //✔  20/5 = 4  |-1 -> -0.6 -> -0.2 -> 0.2 -> 0.6 -> 1
-    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},                        //✔  10/3 = 3.3 | 0 ->  3.3 -> 6.6  -> 1
-    NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},             //✔  20/4 = 5     |-1 -> -0.5 -> 0    -> 0.5 -> 1
-    TVI: {palette: ['blue', 'white', 'green']},
-    MTVI: {min: 0, max: 0.002, palette: ['red', 'yellow','green']},  //??
-    SAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    SAVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    EVI: {min: 0, max: 1, palette: ['red', 'brown','orange','chartreuse', 'green']},
-    EVI2: {min: -1, max: 1, palette: ['blue', 'brown', 'orange','chartreuse', 'green']},
-    GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    LSWI: {min: -1, max: 1, palette: ['green','yellow', 'black']}, //✔
-    NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']} 
+  RVI: {min: 0.4, max: 15, palette: ['WhiteSmoke', 'Honeydew', 'LightGreen', 'DarkSeaGreen', 'MediumAquamarine', 'CadetBlue', 'Teal', 'DarkSlateGray', 'MidnightBlue', 'Navy']},
+  NDVI: {min: -1, max: 1, palette: ['blue', 'aquamarine', 'red', 'orange', 'green']},
+  GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},
+  NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},
+  TVI: {palette: ['blue', 'white', 'green']},
+  MTVI: {min: 0, max: 0.002, palette: ['red', 'yellow','green']},
+  SAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+  OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+  SAVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+  MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+  EVI: {min: 0, max: 1, palette: ['red', 'brown','orange','chartreuse', 'green']},
+  EVI2: {min: -1, max: 1, palette: ['blue', 'brown', 'orange','chartreuse', 'green']},
+  GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
+  LSWI: {min: -1, max: 1, palette: ['green','yellow', 'black']},
+  NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']}
 };
 
+// Define the region of interest (ROI)
+var ROI = ee.Geometry.Polygon([
+  [[16.1, 40.2], [16.1, 41.5], [17.5, 41.5], [17.5, 40.2]]
+]);
 
+// Define the function to calculate various vegetation indices
+var vegetationIndices = function(img) {
+  // Ratio VI (RVI)
+  var RVI = img.expression('B8 / B4', {
+    'B8': img.select('B8'), // NIR
+    'B4': img.select('B4')  // Red
+  }).rename('RVI');
+
+  // Normalized Difference Vegetation Index (NDVI)
+  var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
+  
+  // Green Normalized Difference Vegetation Index (GNDVI)
+  var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
+  
+  // Normalized Difference Green/Red Index (NDGRI)
+  var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
+   
+  // Transformed Vegetation Index (TVI)
+  var TVI = img.expression('sqrt(NDVI + 0.5)', {
+    'NDVI': NDVI // Use the previously calculated NDVI
+  }).rename('TVI');
+   
+  // Calculate the Modified Triangular Vegetation Index (MTVI)
+  var MTVI = img.expression('1/(2 * (1.2*(B8 - B3) - (2.5*(B4 - B3))))', {
+    'B8': img.select('B8'),  // NIR band
+    'B4': img.select('B4'), // RED band
+    'B3': img.select('B3') // GREEN band
+  }).rename('MTVI');
+
+  // Calculate Soil-Adjusted Vegetation Index (SAVI)
+  var SAVI = img.expression('((B8 - B4) / (B8 + B4 + L)) * (1 + L)', {
+    'B8': img.select('B8'),   // NIR band
+    'B4': img.select('B4'),  // Red band
+    'L': 0.5               // Canopy background adjustment factor
+  }).rename('SAVI');
+   
+  // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
+  var OSAVI = img.expression('(B8 - B4) / (B8 + B4 + L)', {
+    'B8': img.select('B8'),   // NIR band
+    'B4': img.select('B4'),  // Red band
+    'L': 0.16               // Canopy background adjustment factor
+  }).rename('OSAVI');
+   
+  // Calculate the Soil-Adjusted Vegetation Index 2 (SAVI2)
+  var SAVI2 = img.expression('(B8) / (B4)', {
+    'B8': img.select('B8'),   // NIR band
+    'B4': img.select('B4'),  // Red band
+  }).rename('SAVI2');
+
+  // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
+  var MSAVI = img.expression('0.5 * (2 * B8 + 1 - sqrt(pow(2 * B8 + 1, 2) - 8 * (B8 - B4)))', {
+    'B8': img.select('B8'), // Near Infrared band
+    'B4': img.select('B4') // Red band
+  }).rename('MSAVI');
+     
+  // Calculate the Enhanced Vegetation Index (EVI)
+  var EVI = img.expression('G * ((B8 - B4) / (B8 + C1 * B4 - C2 * B2 + L))', {
+    'B2': img.select('B2'),   // Blue band
+    'B4': img.select('B4'),  // Red band
+    'B8': img.select('B8'), // Near Infrared band
+    'G': 2.5,    // Gain factor
+    'C1': 6,    // Coefficient for aerosol resistance
+    'C2': 7.5, // Coefficient for aerosol resistance
+    'L': 1    // Canopy background adjustment
+  }).rename('EVI');
+  
+  // Enhanced Vegetation Index 2 (EVI2)
+  var EVI2 = img.expression('G * (B8 - B4) / (B8 + C1 * B4 + L)', {
+    'B4': img.select('B4'),   // Red
+    'B8': img.select('B8'),  // NIR
+    'G': 2.5,       // Gain factor
+    'C1': 2.4,     // Coefficient for aerosol resistance
+    'L': 1        // Canopy background adjustment
+  }).rename('EVI2');
+  
+  // Calculate Generalized Difference Vegetation Index (GDVI) 
+  var GDVI = img.expression('(pow(RVI, n) - 1) / (pow(RVI, n) + 1)', {
+    'RVI': RVI,
+    'n': 1     // Exponent value for non-linear transformation
+  }).rename('GDVI');
+  
+  // Calculate the Land Surface Water Index (LSWI)
+  var LSWI = img.normalizedDifference(['B8', 'B11']).rename('LSWI');
+  
+  // Normalized Difference Water Index (NDWI)
+  var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
+  
+  // Return the image with all calculated indices added as bands
+  return img
+    .addBands(RVI)
+    .addBands(NDVI)
+    .addBands(GNDVI)
+    .addBands(NDGRI)
+    .addBands(TVI)
+    .addBands(MTVI)
+    .addBands(SAVI)
+    .addBands(OSAVI)
+    .addBands(SAVI2)
+    .addBands(MSAVI)
+    .addBands(EVI)
+    .addBands(EVI2)
+    .addBands(GDVI)
+    .addBands(LSWI)
+    .addBands(NDWI);
+};
 
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
   var index;
-    // Check which index is chosen and add only that layer to the map
-    switch (chosenIndex) {
-        case 'RVI':
-            Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI ' + year, false);
-            index = visParams.RVI;
-            break;
-        case 'NDVI':
-            Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI ' + year, false);
-            index = visParams.NDVI;
-            break;
-        case 'GNDVI':
-            Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI ' + year, false);
-            index = visParams.GNDVI;
-            break;
-        case 'GRNDVI':
-            Map.addLayer(img.select('GRNDVI'), visParams.GRNDVI, 'GRNDVI ' + year, false);
-            index = visParams.GRNDVI;
-            break;  
-        case 'NDGRI':
-            Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI ' + year, false);
-            index = visParams.NDGRI;
-            break;
-        case 'TVI':
-            Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI ' + year, false);
-            index = visParams.TVI;
-            break;
-        case 'MTVI':
-            Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI ' + year, false);
-            index = visParams.MTVI;
-            break;            
-        case 'SAVI':
-            Map.addLayer(img.select('SAVI'), visParams.SAVI, 'SAVI ' + year, false);
-            index = visParams.MSAVI;
-            break;
-        case 'OSAVI':
-            Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI ' + year, false);
-            index = visParams.OSAVI;
-            break;
-        case 'SAVI2':
-            Map.addLayer(img.select('SAVI2'), visParams.SAVI2, 'SAVI2 ' + year, false);
-            index = visParams.OSAVI;
-            break;
-        case 'MSAVI':
-            Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI ' + year, false);
-            index = visParams.MSAVI;
-            break;
-        case 'EVI':
-            Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI ' + year, false);
-            index = visParams.EVI;
-            break;            
-        case 'EVI2':
-            Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2 ' + year, false);
-            index = visParams.EVI2;
-            break;            
-        case 'GDVI':
-            Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI ' + year, false);
-            index = visParams.GDVI;
-            break;            
-        case 'LSWI':
-            Map.addLayer(img.select('LSWI'), visParams.LSWI, 'LSWI ' + year, false);
-            index = visParams.NDUI;
-            break;
-        case 'NDWI':
-            Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI ' + year, false);
-            index = visParams.NDWI;
-            break;
-        default:
-            console.log('Invalid index selected. Please choose a valid index.');
-            break;
+  switch (chosenIndex) {
+    case 'RVI':
+      Map.addLayer(img.select('RVI'), visParams.RVI, 'RVI ' + year, false);
+      index = visParams.RVI;
+      break;
+    case 'NDVI':
+      Map.addLayer(img.select('NDVI'), visParams.NDVI, 'NDVI ' + year, false);
+      index = visParams.NDVI;
+      break;
+    case 'GNDVI':
+      Map.addLayer(img.select('GNDVI'), visParams.GNDVI, 'GNDVI ' + year, false);
+      index = visParams.GNDVI;
+      break;
+    case 'NDGRI':
+      Map.addLayer(img.select('NDGRI'), visParams.NDGRI, 'NDGRI ' + year, false);
+      index = visParams.NDGRI;
+      break;
+    case 'TVI':
+      Map.addLayer(img.select('TVI'), visParams.TVI, 'TVI ' + year, false);
+      index = visParams.TVI;
+      break;
+    case 'MTVI':
+      Map.addLayer(img.select('MTVI'), visParams.MTVI, 'MTVI ' + year, false);
+      index = visParams.MTVI;
+      break;
+    case 'SAVI':
+      Map.addLayer(img.select('SAVI'), visParams.SAVI, 'SAVI ' + year, false);
+      index = visParams.SAVI;
+      break;
+    case 'OSAVI':
+      Map.addLayer(img.select('OSAVI'), visParams.OSAVI, 'OSAVI ' + year, false);
+      index = visParams.OSAVI;
+      break;
+    case 'SAVI2':
+      Map.addLayer(img.select('SAVI2'), visParams.SAVI2, 'SAVI2 ' + year, false);
+      index = visParams.SAVI2;
+      break;
+    case 'MSAVI':
+      Map.addLayer(img.select('MSAVI'), visParams.MSAVI, 'MSAVI ' + year, false);
+      index = visParams.MSAVI;
+      break;
+    case 'EVI':
+      Map.addLayer(img.select('EVI'), visParams.EVI, 'EVI ' + year, false);
+      index = visParams.EVI;
+      break;
+    case 'EVI2':
+      Map.addLayer(img.select('EVI2'), visParams.EVI2, 'EVI2 ' + year, false);
+      index = visParams.EVI2;
+      break;
+    case 'GDVI':
+      Map.addLayer(img.select('GDVI'), visParams.GDVI, 'GDVI ' + year, false);
+      index = visParams.GDVI;
+      break;
+    case 'LSWI':
+      Map.addLayer(img.select('LSWI'), visParams.LSWI, 'LSWI ' + year, false);
+      index = visParams.LSWI;
+      break;
+    case 'NDWI':
+      Map.addLayer(img.select('NDWI'), visParams.NDWI, 'NDWI ' + year, false);
+      index = visParams.NDWI;
+      break;
+    default:
+      console.log('Invalid index selected. Please choose a valid index.');
+      break;
+  }
+  
+  // Create a title for the legend
+  var legendTitle = ui.Label({
+    value: "Legend " + chosenIndex,
+    style: {
+      fontWeight: 'bold',
+      fontSize: '18px',
+      margin: '0 0 4px 0',
+      padding: '10px'
     }
-    
-   
-   
-   
-   if (index){
-     
-        // Create a title for the legend.
-        var legendTitle = ui.Label({
-          value: "Legend " + chosenIndex,
-          style: {
-            fontWeight: 'bold',
-            fontSize: '18px',
-            margin: '0 0 4px 0',
-            padding: '10px'
-          }
-        });
-        
-        
-        
-        var colorBar = ui.Thumbnail({
-          image: ee.Image.pixelLonLat().select(0),
-          params: {
-            bbox: [0, 0, 1, 0.1],
-            dimensions: '300x10',
-            format: 'png',
-            min: 0,
-            max: 1,
-            palette: index.palette,
-          },
-          style: {stretch: 'horizontal', margin: '0 8px'}
-        });
-        
-        
-        
-        //var palete = vector.map(item => index.palette);
-        var widget;
-        //print(index.palette.length)
-        
-        if (index.palette.length <= 3){
-         widget = [
-            ui.Label(Math.round(index.min).toString(), {margin: '4px 8px'}), // minimo
-            ui.Label(Math.round(((index.min + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(index.max).toString(), {margin: '4px 8px'})
-          ];
-          
-        }else if(index.palette.length == 4){
-         widget = [
-            ui.Label(Math.round(index.min).toString(), {margin: '4px 8px'}), // minimo
-            ui.Label(Math.round(((index.min + ((index.min + index.max) / 2)) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(((index.min + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(((((index.min + index.max) / 2) + index.max) / 2)).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(Math.round(index.max).toString(), {margin: '4px 8px'})
-          ];
-        }else{
-          widget = [
-            ui.Label(index.min.toString(), {margin: '4px 8px'}), // minimo
-            ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(((index.min + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-            ui.Label(index.max.toString(), {margin: '4px 8px'})
-          ];
-          
-        }
-        
-        
-        // Create a panel with three labels for the min, middle, and max values.
-        var legendLabels = ui.Panel({
-          widgets: widget,
-          layout: ui.Panel.Layout.flow('horizontal')
-        });
-        
-        return [legendTitle, colorBar, legendLabels]
-   }
-   
+  });
+
+  // Create the color bar
+  var colorBar = ui.Thumbnail({
+    image: ee.Image.pixelLonLat().select(0),
+    params: {
+      bbox: [0, 0, 1, 0.1],
+      dimensions: '300x10',
+      format: 'png',
+      min: 0,
+      max: 1,
+      palette: index.palette,
+    },
+    style: {stretch: 'horizontal', margin: '0 8px'}
+  });
+
+  // Create labels for the min, middle, and max values
+  var legendLabels = ui.Panel({
+    widgets: [
+      ui.Label(index.min.toString(), {margin: '4px 8px'}),
+      ui.Label(((index.min + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+      ui.Label(index.max.toString(), {margin: '4px 8px'})
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+
+  return [legendTitle, colorBar, legendLabels];
 }
 
-// Create a panel to hold the legend.
+// Create a panel to hold the legend
 var legend = ui.Panel({
   style: {
     position: 'bottom-right',
@@ -2145,135 +2094,53 @@ var legend = ui.Panel({
   }
 });
 
-
-//I have defined the interest data
-var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
+// Define the interest data
+var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01'];
 var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
 
-for (var i = 0; i < startDate.length; i++) {
-
-    var img = L2_A.filterBounds(ROI)
-                  .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1 %
-                  .filterDate(startDate[i],endDate[i])
-                  .map(vegetationIndices)
-                  //.median()       // We compute a median image so basically each pixel contains the mean pixel of all the images.
-                  //.mosaic()      //This function selects the pixel value from a single image in the collection for each pixel location. It's useful for selecting a specific image from a collection based on certain criteria, such as cloud cover or acquisition date.
-                  .mean()
-                  .clip(ROI)
-
-
-  //print(img);
-  //print(img.size()); // Gives the number of images in the collection
-  //var imglist = img.toList(img.size()); 
-    
-  //Extract the year
-  var year = startDate[i].split('-')[0];
+// Function to update the map layers based on user selection
+function updateMapLayers() {
+  var chosenIndex = indexDropdown.getValue();
+  var chosenYear = yearDropdown.getValue();
   
-  //print(year);
-  // Now use the function to add a specific layer to the map
-  var legendProp = addIndexLayer(img,'RVI',year);// This will add also the NDVI layer to the map
+  if (!chosenIndex || !chosenYear) {
+    return;
+  }
   
+  var yearIndex = startDate.findIndex(date => date.startsWith(chosenYear));
   
-  // Crea un file con le zone che contengono gli uliveti in puglia del nord
-  /*if(year == '2023'){
-    
-    
-    // ********************************** FOR WHITE BACKGROUND ****************************** \\    
-    // Select and visualize the NDVI band
-    var ndviImage = img.select('NDVI').visualize(visParams.NDVI);   // FOR BLACK BACKGROUND
-    // Create a white background image
-    var whiteBackground = ee.Image.constant(255).visualize({palette: ['ffffff'], opacity: 1});
-    // Mask the NDVI image to ensure only valid NDVI values are shown
-    var ndviMasked = ndviImage.updateMask(ndviImage.mask());
-    // Combine the NDVI image with the white background
-    var finalImage = whiteBackground.blend(ndviMasked);
-    //*******************************************************************************************
-    
-    // Convert the FeatureCollection to a single geometry and simplify the geometry if it's too complex
-    var simplifiedRegion = uliveti_Nord_Puglia.geometry().simplify(100); // Simplify with a max error of 100 meters
-
-
-   //Export IMG to Google Drive
-    Export.image.toDrive({
-      image: ndviImage,
-      description: 'NDVI'+ year,  // Indice:Simplify:Year:Scale
-      scale: 10,
-      region: simplifiedRegion,
-      maxPixels: 100000000 // Adjust the maxPixels value as needed
-    });
-  }*/
+  if (yearIndex === -1) {
+    return;
+  }
   
+  var img = L2_A.filterBounds(ROI)
+    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)  // 1%
+    .filterDate(startDate[yearIndex], endDate[yearIndex])
+    .map(vegetationIndices)
+    .mean()
+    .clip(ROI);
+
+  Map.clear();
+  var legendProp = addIndexLayer(img, chosenIndex, chosenYear);
   
-}
-
-
-if(legendProp){
-  legendProp.forEach(function(value) {
+  if (legendProp) {
+    legend.clear();
+    legendProp.forEach(function(value) {
       legend.add(value);
-      
-    /*
-    // Add the title to the legend panel.
-    legend.add(legendTitle);
-    // Add the color bar to the legend panel.
-    legend.add(colorBar);
-    // Add the labels to the legend panel.
-    legend.add(legendLabels);
-    */
-  });
+    });
+    Map.add(legend);
+  }
   
+  // Add black mask layer
+  var blackImg = L2_A.filterBounds(ROI)
+    .filterDate('2023-01-01', '2023-12-31')
+    .mean()
+    .clip(ROI);
+  
+  var blackMask = ee.Image(0).clip(ROI);
+  Map.addLayer(blackImg.blend(blackMask), {}, 'Black Mask', true, 0.1);
 }
 
-// Add the legend to the map.
-Map.add(legend);
-
-
-
-
-
-
-
-
-
-//***********************************************************************************************************
-// ADD BLACK MASK
-var blackImg = L2_A.filterBounds(ROI)
-               .filterDate('2023-01-01', '2023-12-31')
-               .mean()
-               .clip(ROI);
-
-// Create a black mask image with the same dimensions as img2
-var blackMask = ee.Image(0).clip(ROI);
-
-// Add the image layer on top of the black mask
-Map.addLayer(blackImg.blend(blackMask), {}, 'Black Mask', true, 0.1);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Initial map setup
+Map.centerObject(ROI, 9);
+updateMapLayers();
