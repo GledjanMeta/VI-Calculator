@@ -1939,30 +1939,9 @@ var vegetationIndices = function(img) {
 
 
    // Return the image with all calculated indices added as bands
-    return img
-        .addBands(RVI)
-        .addBands(NDVI)
-        .addBands(GNDVI)
-        .addBands(NDGRI)
-        .addBands(TVI)
-        .addBands(MTVI)
-        .addBands(SAVI)
-        .addBands(OSAVI)
-        .addBands(SAVI2)
-        .addBands(MSAVI)
-        .addBands(EVI)
-        .addBands(EVI2)
-        .addBands(GDVI)
-        .addBands(LSWI)
-        .addBands(NDWI);
+    return img.addBands([RVI, NDVI, GNDVI, NDGRI, TVI, MTVI, SAVI, OSAVI, SAVI2, MSAVI, EVI, EVI2, GDVI, LSWI, NDWI]);
+
 };
-
-
-
-
-
-
-
 
 
 
