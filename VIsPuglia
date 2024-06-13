@@ -1836,8 +1836,11 @@ wavelengths of each band in nanometers (nm).
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 
 
-var vegetationIndices = function(img) {
 
+
+
+// Funzione che calcola ogni infice per l'img media
+var vegetationIndices = function(img) {
 
     // Ratio VI (RVI)
     var RVI = img.expression('B8 / B4', {
@@ -1851,7 +1854,6 @@ var vegetationIndices = function(img) {
     // Green Normalized Difference Vegetation Index (GNDVI)
     var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
     
-
     // Normalized Difference Green/Red Index (NDGRI)
     var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
      
@@ -1892,15 +1894,12 @@ var vegetationIndices = function(img) {
             'B4': img.select('B4'),  // Red band
         }).rename('SAVI2');
      
-     
 
     // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
     var MSAVI = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))',{
             'B8': img.select('B8'), // Near Infrared band
             'B4': img.select('B4') // Red band
         }).rename('MSAVI');
-     
-     
              
         // Calculate the Enhanced Vegetation Index (EVI)
     var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))',{
@@ -1936,9 +1935,6 @@ var vegetationIndices = function(img) {
     
     // Normalized Difference Water Index (NDWI)
     var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
-    
-
-
 
 
    // Return the image with all calculated indices added as bands
@@ -1960,6 +1956,17 @@ var vegetationIndices = function(img) {
         .addBands(NDWI);
 };
 
+
+
+
+
+
+
+
+
+
+
+
 // Define visualization parameters for each index
 var visParams = {
     RVI: {min: 0.4, max: 15, palette: ['WhiteSmoke', 'Honeydew', 'LightGreen', 'DarkSeaGreen', 'MediumAquamarine', 'CadetBlue', 'Teal', 'DarkSlateGray', 'MidnightBlue', 'Navy']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
@@ -1978,6 +1985,13 @@ var visParams = {
     LSWI: {min: -1, max: 1, palette: ['green','yellow', 'black']}, //✔
     NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']} 
 };
+
+
+
+
+
+
+
 
 
 
