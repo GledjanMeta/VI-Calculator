@@ -1947,6 +1947,13 @@ var vegetationIndices = function(img) {
 
 
 
+
+
+
+
+
+
+
 // Define visualization parameters for each index
 var visParams = {
     RVI: {min: 0.4, max: 15, palette: ['WhiteSmoke', 'Honeydew', 'LightGreen', 'DarkSeaGreen', 'MediumAquamarine', 'CadetBlue', 'Teal', 'DarkSlateGray', 'MidnightBlue', 'Navy']},             //✔  10/4 = 2.5      | 0 ->  2.5 -> 5    -> 7.5 ->  1
