@@ -2093,14 +2093,67 @@ var legend = ui.Panel({
 
 
 
+
+
+
+
+
+
 // Create the dropdown for selecting indices
 var indexSelect = ui.Select({
-    items: ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'],
+    items: [ 
+        { label:"RVI", value: 'RVI' }, 
+        { label:"NDVI", value: 'NDVI' }, 
+        { label:"GNDVI", value: 'GNDVI' }, 
+        { label:"NDGRI", value: 'NDGRI' }, 
+        { label:"TVI", value: 'TVI' }, 
+        { label:"MTVI", value: 'MTVI' }, 
+        { label:"SAVI", value: 'SAVI' }, 
+        { label:"OSAVI", value: 'OSAVI' }, 
+        { label:"SAVI2", value: 'SAVI2' }, 
+        { label:"MSAVI", value: 'MSAVI' }, 
+        { label:"EVI", value: 'EVI' }, 
+        { label:"EVI2", value: 'EVI2' }, 
+        { label:"GDVI", value: 'GDVI' }, 
+        { label:"LSWI", value: 'LSWI' }, 
+        { label:"NDWI", value: 'NDWI' }
+    ],
+    placeholder: 'Select an index',
     value: 'NDVI',
+    style: {width: '270px', border: '1px solid darkgray'},
     onChange: function(selectedIndex) {
         print('Selected index: ', selectedIndex);
     }
-});
+}); 
+
+
+
+
+var SensorT= ui.Panel({
+      layout: ui.Panel.Layout.flow("horizontal"),
+      style: {position: 'top-center'},
+      widgets: indexSelect 
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Create a button to run the code and add the layer
 var runButton = ui.Button({
@@ -2161,9 +2214,36 @@ var openButton = ui.Button({
 var more1 = ui.Label({value: 'Version 1.0 - last update: August 2022'});
 var more2 =  ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR'});
 
+var Box_Data= ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: St.styleDatWiget, //border: '0.5px solid #000000' 
+  widgets:
+    [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
+});
+
+var indiceT= ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: St.styleDatWiget,//border: '0.5px solid #000000' 
+  widgets:
+    [ui.Label({ value:'Select Vegetation Index', style: St.styleWiget}),]
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, more1, more2, indexSelect, runButton],
+    widgets: [closeButton,Box_Data, more1, more2, indiceT, SensorT, runButton],
     style: {
         width: '400px',
         position: 'top-left',
@@ -2172,6 +2252,7 @@ var controlPanel = ui.Panel({
         height: '100%'
     }
 });
+
 
 
 
