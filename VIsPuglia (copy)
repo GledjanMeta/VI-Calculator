@@ -2138,7 +2138,7 @@ function validateDate(inputDate, minDate) {
 
 
 // Box that contains the date
-var Box_Data = ui.Panel({
+var data_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, // border: '0.5px solid #000000'
   widgets: [
@@ -2294,7 +2294,7 @@ var runButton = ui.Button({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, Box_Data, datePanel, index_T, indexSelectPlaceholder, runButton],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton],
     style: {
         width: '400px',
         position: 'top-left',
