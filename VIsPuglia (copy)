@@ -1856,6 +1856,8 @@ B11: Shortwave infrared (SWIR) 1  (1610 nm)
 B12: Shortwave infrared (SWIR) 2  (2190 nm)
 */
 
+
+
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var vegetationIndices = function(img) {
     var RVI = img.expression('B8 / B4', {
@@ -2127,7 +2129,6 @@ var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', 
 
 
 
-
 // Box that contains the date
 var Box_Data = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -2137,34 +2138,27 @@ var Box_Data = ui.Panel({
   ]
 });
 
-
-
-// Create a DateSlider for the start date
-var startDateSlider = ui.DateSlider({
-  start: '2017-01-01',
+// Create a DatePicker for the start date
+var startDatePicker = ui.DatePicker({
   value: '2024-06-14',
-  period: 1,
-  onChange: function(dateRange) {
-    print('Selected start date: ', dateRange.start());
+  onChange: function(date) {
+    print('Selected start date: ', date);
   },
   style: { width: '300px' }
 });
 
-
-// Create a DateSlider for the end date
-var endDateSlider = ui.DateSlider({
-  start: '2024-01-01',
+// Create a DatePicker for the end date
+var endDatePicker = ui.DatePicker({
   value: '2024-06-14',
-  period: 1,
-  onChange: function(dateRange) {
-    print('Selected end date: ', dateRange.start());
+  onChange: function(date) {
+    print('Selected end date: ', date);
   },
   style: { width: '300px' }
 });
 
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
-  widgets: [startDateSlider, endDateSlider],
+  widgets: [startDatePicker, endDatePicker],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
 });
