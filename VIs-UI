@@ -22,8 +22,7 @@ var St = require('users/InifapCenidRaspa/VICAL:Style');
 //Pide al servidor para estimar elevación
 var elevation = ee.Image('CGIAR/SRTM90_V4');
 // Pide al servidor conjunto de datos Landsat 5, 7, 8 y 9
-function ColeccionImagenSR(fecha, recorte, umbral)
-{
+function ColeccionImagenSR(fecha, recorte, umbral){
   var L9sr = imp.ColeccionLandsatSR(fecha, 'LC09', recorte, umbral);
   var L5sr = imp.ColeccionLandsatSR(fecha, 'LT05', recorte, umbral);
   var L7sr = imp.ColeccionLandsatSR(fecha, 'LE07', recorte, umbral);
@@ -38,9 +37,9 @@ function ColeccionImagenSR(fecha, recorte, umbral)
   var serieT =L7a.merge(L5a).merge(L8a).merge(L9a).sort('system:time_start');
 	return serieT;
 }
+
 // Pide al servidor conjunto de datos Landsat 8 y 9
-function ColeccionImagenSR_L89(fecha, recorte, umbral)
-{
+function ColeccionImagenSR_L89(fecha, recorte, umbral){
   var L9sr = imp.ColeccionLandsatSR(fecha, 'LC09', recorte, umbral);
   var L8sr = imp.ColeccionLandsatSR(fecha, 'LC08', recorte, umbral);
   var L8a = L8sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
@@ -254,8 +253,7 @@ function WDRVI (imagen)
 // ===============================================================================***************************************************
 // Function for regression
 // ===============================================================================
-function RegresionF (imagen)
-{
+function RegresionF (imagen){
   var arvi = imagen.expression(
     'a*VI+b',{
     VI : imagen.select(nombreInd),
@@ -266,43 +264,7 @@ function RegresionF (imagen)
       ["system:time_start", "satelite", "sensor", "tile", ]);
     return imagen.addBands(arvi);
 }
-function RegresionFc (imagen)
-{
-  var arvi = imagen.expression(
-    'a+b*VI+c*VI**2',{
-    VI : imagen.select(nombreInd),
-    a  : parseFloat(Rac_in.getValue()),
-    b  : parseFloat(Rbc_in.getValue()),
-    c  : parseFloat(Rcc_in.getValue()),
-    });
-    arvi = arvi.rename(['QuadraticModel']).float().copyProperties(imagen, 
-      ["system:time_start", "satelite", "sensor", "tile", ]);
-    return imagen.addBands(arvi);
-}
-function RegresionFp (imagen)
-{
-  var arvi = imagen.expression(
-    'a*VI**float(b)',{
-    VI : imagen.select(nombreInd),
-    a  : parseFloat(Ra_in.getValue()),
-    b  : parseFloat(Rb_in.getValue()),
-    });
-    arvi = arvi.rename(['PotentialModel']).float().copyProperties(imagen, 
-      ["system:time_start", "satelite", "sensor", "tile", ]);
-    return imagen.addBands(arvi);
-}
-function RegresionFe (imagen)
-{
-  var arvi = imagen.expression(
-    'a*exp(float(b*VI))',{
-    VI : imagen.select(nombreInd),
-    a  : parseFloat(Ra_in.getValue()),
-    b  : parseFloat(Rb_in.getValue()),
-    });
-    arvi = arvi.rename(['ExponentialModel']).float().copyProperties(imagen, 
-      ["system:time_start", "satelite", "sensor", "tile", ]);
-    return imagen.addBands(arvi);
-}
+
 
 
 // ===============================================================================****************************************************
@@ -840,6 +802,9 @@ var indice = ui.Select({
     }
   },  
 });
+
+
+
 //=========================================================***********************************************************************
 // CONFIGURACION DE LOS VALORES DE LOS INDICES DE VEGETACIÓN
 //==========================================================
@@ -1093,6 +1058,9 @@ Regresion.onChange(function(value) {
         })
     }
 });
+
+
+
 //=====================================*******************************************************************************************
 //SE CREAN LOS TEXTBOX DE LANDSAT 7, 8 Y 9 
 //====================================
@@ -1230,6 +1198,9 @@ var procHelp= ui.Panel({
       widgets: [proc2,proc3,proc]
   });
 panel.add(procHelp);
+
+
+
 //FUNCION SI CAMBIA LA IMAGEN  (items,uris,i,ivVis,nombreInd,recorte,lis_Indice,lis_S2A )****************************************
 function buildImageSelect(items,uris,i,ivVis, reVis, nombreInd,recorte,Pr_Response,lis_S2A,prodVis, capa4, indSel,scala,lis_Regresion, Re_Response, nombreRegresion){ 
        var imageSelect = ui.Select({ 
@@ -1381,8 +1352,7 @@ titulo.style().set('position', 'bottom-center');
 Map.add(titulo);
  Map.style().set('cursor', 'hand');
 }
-function Procesa()//*****************************************************************************************************************
-{
+function Procesa(){
   var panel1 = ui.Panel([], ui.Panel.Layout.Flow('vertical'),{position:'top-right'});
   proc2.setDisabled(false)
   // 1) parar el dibujo e importar la capa creada por el usuario
