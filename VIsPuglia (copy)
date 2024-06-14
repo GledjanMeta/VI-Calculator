@@ -2089,14 +2089,49 @@ var legend = ui.Panel({
 });
 
 
-//***********************************************************************************************
+
+// ===============================================================================
+// 4. Panel Section
+// ===============================================================================
+
+var ImgButton = ui.Button({ //boton para ubicación del usuario
+  label: 'Get Current Position',
+  imageUrl: St.IconName('my_location'),
+  onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+
+var openButton = ui.Button({
+  label: 'Open Panel',
+  imageUrl: St.IconName('launch'),
+  style: {position: 'top-left'},
+  onClick: function(){
+    controlPanel.style().set('shown', true),
+    openButton.style().set('shown', false)
+    
+  }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+// Create a button to close the panel
+var closeButton = ui.Button({
+  label: 'close Panel',
+  imageUrl: St.IconName('minimize'),
+  style: {textAlign: 'top-center'},
+  onClick: function(){
+    controlPanel.style().set('shown', false), 
+    openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', style: St.titleAPP});
 
 
 
-
-
-
-
+var index_T= ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: St.styleDatWiget, //border: '0.5px solid #000000' 
+  widgets:
+    [ui.Label({ value:'::Select Vegetation Index to Calculate::', style: St.styleWiget}),]
+});
 
 
 // Create the dropdown for selecting indices
@@ -2127,16 +2162,11 @@ var indexSelect = ui.Select({
 }); 
 
 
-
-
 var indexSelectPlaceholder= ui.Panel({
       layout: ui.Panel.Layout.flow("horizontal"),
       style: {position: 'top-center'},
-      widgets: [indexSelect,] 
+      widgets: [indexSelect] 
   });
-
-
-
 
 
 // Create a button to run the code and add the layer
@@ -2169,48 +2199,6 @@ var runButton = ui.Button({
 
 
 
-
-
-
-
-
-
-
-// ===============================================================================****************************************************
-// 4. Buttons
-// ===============================================================================
-var ImgButton = ui.Button({ //boton para ubicación del usuario
-  label: 'Get Current Position',
-  imageUrl: St.IconName('my_location'),
-  onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
-});
-
-
-var openButton = ui.Button({
-  label: 'Open Panel',
-  imageUrl: St.IconName('launch'),
-  style: {position: 'top-left'},
-  onClick: function(){
-    controlPanel.style().set('shown', true),
-    openButton.style().set('shown', false)
-    
-  }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
-});
-
-// Create a button to close the panel
-var closeButton = ui.Button({
-  label: 'close Panel',
-  imageUrl: St.IconName('minimize'),
-  style: {textAlign: 'top-center'},
-  onClick: function(){
-    controlPanel.style().set('shown', false), 
-    openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
-});
-
-
-
-var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', style: St.titleAPP});
-
 /*
 var Box_Data= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -2218,12 +2206,9 @@ var Box_Data= ui.Panel({
   widgets:
     [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
 });*/
-var index_T= ui.Panel({
-  layout: ui.Panel.Layout.flow('vertical'),
-  style: St.styleDatWiget, //border: '0.5px solid #000000' 
-  widgets:
-    [ui.Label({ value:'::Select Vegetation Index to Calculate::', style: St.styleWiget}),]
-});
+
+
+
 
 
 
@@ -2231,7 +2216,7 @@ var index_T= ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton,indexSelectPlaceholder,indexSelectPlaceholder,indexSelectPlaceholder],
+    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton],
     style: {
         width: '400px',
         position: 'top-left',
