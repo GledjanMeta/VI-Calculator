@@ -2212,7 +2212,7 @@ var closeButton = ui.Button({
 
 
 
-var projectName = ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR', style: St.titleAPP});
+var projectName = ui.Label({value: 'VEGETATION INDICES CALCULATOR', style: St.titleAPP});
 
 /*
 var Box_Data= ui.Panel({
