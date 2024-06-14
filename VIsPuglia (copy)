@@ -2130,7 +2130,7 @@ var index_T= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, //border: '0.5px solid #000000' 
   widgets:
-    [ui.Label({ value:'::Select Vegetation Index to Calculate::', style: St.styleWiget}),]
+    [ui.Label({ value:'Select Vegetation Index to Calculate', style: St.styleWiget}),]
 });
 
 
@@ -2199,13 +2199,13 @@ var runButton = ui.Button({
 
 
 
-/*
+
 var Box_Data= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, //border: '0.5px solid #000000' 
   widgets:
     [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
-});*/
+});
 
 
 
@@ -2216,7 +2216,7 @@ var Box_Data= ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton],
+    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton, Box_Data],
     style: {
         width: '400px',
         position: 'top-left',
