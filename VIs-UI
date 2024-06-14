@@ -264,12 +264,13 @@ function RegresionF (imagen){
 // ===============================================================================****************************************************
 // 4. NAVIGATION PANEL - PRESENTATION TEXT
 // ===============================================================================
-// Create control panel
-var panel = ui.Panel({style: {width: '360px'}});
+// Create control panel a sx 
+var panel = ui.Panel({style: {width: '660px'}});
 var sensor;
 var bordes;
 var punto;
-// Crea panel de gráfica
+
+// Create graph panel
 var pangr = ui.Panel({style: {position: 'bottom-right', width: '400px'}});
 var ImgButton = ui.Button({ //boton para ubicación del usuario
   label: 'Get Current Position',
@@ -286,7 +287,7 @@ Map.add(ImgButton2)
 ImgButton2.style().set('shown', false)
 
 
-//Buttone di minimizzazione |_|
+// Minimizztion button |_|
 var ImgButton3 = ui.Button({
   label: 'minimize',
   imageUrl: St.IconName('minimize'),
@@ -348,10 +349,11 @@ var STHelp_Button = ui.Button({
 
 
 // ===============================================================================
-// DIFERENTES CUADROS DE DIALOGOS
+// Different Dialog Boxes
 // ===============================================================================
 
 
+// Buttone HOW TO USE THIS TOOL
 var FAQ_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
     widgets:[
@@ -370,6 +372,10 @@ var FAQ_PANEL=ui.Panel({
     ],
     style: {position: 'top-center',  shown: true,  width: '40%', height: '50%',  padding: '5px', margin: '10px'}
   });
+  
+  
+  
+  
   
   
   
