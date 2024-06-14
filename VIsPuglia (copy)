@@ -2119,7 +2119,7 @@ var indexSelect = ui.Select({
         { label:"NDWI", value: '15. NDWI' }
     ],
     placeholder: 'Select an index',
-    value: 'NDVI',
+    value: '1. RVI',
     style: {width: '350px', padding: '40px 20px', border: '3px solid darkgray'},
     onChange: function(selectedIndex) {
         print('Selected index: ', selectedIndex);
@@ -2231,7 +2231,7 @@ var index_T= ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton],
+    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton,indexSelectPlaceholder,indexSelectPlaceholder,indexSelectPlaceholder],
     style: {
         width: '400px',
         position: 'top-left',
