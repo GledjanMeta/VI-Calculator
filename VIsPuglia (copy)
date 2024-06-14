@@ -2127,30 +2127,45 @@ var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', 
 
 
 
-// Box that contins the date
-var Box_Data= ui.Panel({
+// Box that contains the date
+var Box_Data = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: St.styleDatWiget, //border: '0.5px solid #000000' 
-  widgets:
-    [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
+  style: St.styleDatWiget, // border: '0.5px solid #000000'
+  widgets: [
+    ui.Label({ value: 'Start and End date', style: St.styleWiget })
+  ]
 });
 
 
-var startDateBox = ui.Textbox({
-    placeholder: 'YYYY-MM-DD',
-    value: '2023-06-14', // Default value, can be changed
-    style: {width: '150px'}
+
+// Create a DateSlider for the start date
+var startDateSlider = ui.DateSlider({
+  start: '2017-01-01',
+  value: '2024-06-14',
+  period: 1,
+  onChange: function(dateRange) {
+    print('Selected start date: ', dateRange.start());
+  },
+  style: { width: '300px' }
 });
-var endDateBox = ui.Textbox({
-    placeholder: 'YYYY-MM-DD',
-    value: '2024-06-14', // Default value, can be changed
-    style: {width: '150px'}
+
+
+// Create a DateSlider for the end date
+var endDateSlider = ui.DateSlider({
+  start: '2024-01-01',
+  value: '2024-06-14',
+  period: 1,
+  onChange: function(dateRange) {
+    print('Selected end date: ', dateRange.start());
+  },
+  style: { width: '300px' }
 });
 
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
-    widgets: [startDateLabel, ui.Panel([startDateBox, endDateBox], ui.Panel.Layout.flow('horizontal'))],
-    style: {position: 'top-center', padding: '10px'}
+  widgets: [startDateSlider, endDateSlider],
+  layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
+  style: { position: 'top-center', padding: '10px' }
 });
 
 
@@ -2260,7 +2275,7 @@ var runButton = ui.Button({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, Box_Data, datePanel, index_T, indexSelectPlaceholder, runButton, Box_Data],
+    widgets: [closeButton, projectName, Box_Data, datePanel, index_T, indexSelectPlaceholder, runButton],
     style: {
         width: '400px',
         position: 'top-left',
