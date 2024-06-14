@@ -1806,6 +1806,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ulivetiCentrale = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Central"),
     ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+
 // Center the map on the ROI
 Map.centerObject(ROI, 9);
 
