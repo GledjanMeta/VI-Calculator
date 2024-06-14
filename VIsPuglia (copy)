@@ -2221,22 +2221,15 @@ var Box_Data= ui.Panel({
     [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
 });
 
+
+
+
 var indiceT= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: St.styleDatWiget,//border: '0.5px solid #000000' 
+  style: St.styleDatWiget, //border: '0.5px solid #000000' 
   widgets:
     [ui.Label({ value:'Select Vegetation Index', style: St.styleWiget}),]
 });
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2258,8 +2251,69 @@ var controlPanel = ui.Panel({
 
 
 
+
+
+
+var ImgButton = ui.Button({ //boton para ubicación del usuario
+  label: 'Get Current Position',
+  imageUrl: St.IconName('my_location'),
+  onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+
+var ImgButton2 = ui.Button({
+  label: 'Maximizar Panel',
+  imageUrl: St.IconName('launch'),
+  style: {position: 'top-left'},
+  onClick: function(){panel.style().set('shown', true),ImgButton2.style().set('shown', false)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+Map.add(ImgButton2)
+ImgButton2.style().set('shown', false)
+
+
+
+
+
+
+
+
+
+
 // Add the control panel to the map
+
+
+
 Map.add(controlPanel);
 
 // Add the open button to the map (this will always be visible)
 Map.add(openButton);
+
+
+
+
+
+
+
+
+var site_puglia = ui.Label('PUGLIA');
+site_puglia.style().set('position', 'bottom-right');
+site_puglia.setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
+
+
+
+
+
+var titulo = ui.Label({value:'Draw the polygons of the agricultural area using the drawing tools', style:{color:'red'}});
+titulo.style().set('position', 'bottom-center');
+
+
+
+//Creamos un botón de ubicacion 
+Map.add(ImgButton)
+Map.add(titulo);
+Map.add(inifap_leyend);
+Map.centerObject(ROI, 9);
+Map.setOptions('Hybrid');
+drawingTools.setDrawModes(['polygon']);
+ui.root.insert(0, controlPanel);
