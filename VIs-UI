@@ -569,9 +569,9 @@ PR_PANEL.add(CloseButtonPR);
 
 
 // ===============================================================================************************************************
-// 5. PANEL DE NAVEGACION-SELECCION DE OPCIONES
+// 5. NAVIGATION PANEL - OPTION SELECTION
 // ===============================================================================
-// 5.1. Agrega panel con dos etiquetas para la fecha inicial y final y los cuadros de texto
+// 5.1. Add panel with two labels for the start and end date and text boxes
 
 
 var Box_Data= ui.Panel({
