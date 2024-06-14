@@ -2312,7 +2312,7 @@ titulo.style().set('position', 'bottom-center');
 //Creamos un botón de ubicacion 
 Map.add(ImgButton)
 Map.add(titulo);
-Map.add(inifap_leyend);
+Map.add(site_puglia);
 Map.centerObject(ROI, 9);
 Map.setOptions('Hybrid');
 drawingTools.setDrawModes(['polygon']);
