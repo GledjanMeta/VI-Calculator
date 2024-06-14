@@ -3,6 +3,170 @@
         Created by INIFAP CENID RASPA 2021 
         contacto: jimenez.sergio@inifap.gob.mx
 */
+
+
+//CSS
+// Define the Style module
+var St = {
+  // General styles for UI elements
+  styleWiget: {
+    fontWeight: 'bold',
+    fontSize: '12px',
+    color: '#2c8aaf',
+    padding: '2px 5px',
+    margin: '5px 0'
+  },
+  styleTexTConf: {
+    fontWeight: 'normal',
+    fontSize: '12px',
+    color: '#2c8aaf',
+    margin: '5px 0'
+  },
+  styleConf: {
+    fontWeight: 'bold',
+    fontSize: '12px',
+    color: '#ffffff',
+    padding: '2px 5px',
+    margin: '5px 0'
+  },
+  styleDatWiget: {
+    backgroundColor: '#f5f5f5',
+    border: '1px solid #2c8aaf',
+    padding: '5px',
+    margin: '5px 0'
+  },
+  TexBoxValueIndex: {
+    width: '70px',
+    margin: '2px 5px'
+  },
+  closeButton: {
+    backgroundColor: '#2c8aaf',
+    color: '#ffffff',
+    border: 'none',
+    fontSize: '12px',
+    margin: '2px',
+    padding: '5px'
+  },
+  HelpGeneral: {
+    backgroundColor: '#2c8aaf',
+    color: '#ffffff',
+    fontSize: '12px',
+    border: 'none',
+    width: '100px'
+  },
+  ButtonPrincipal1: {
+    backgroundColor: '#2c8aaf',
+    color: '#ffffff',
+    fontSize: '12px',
+    border: 'none',
+    width: '100px',
+    margin: '5px'
+  },
+  ButtonAbout: {
+    backgroundColor: '#949494',
+    color: '#ffffff',
+    fontSize: '12px',
+    border: 'none',
+    width: '100px',
+    margin: '5px'
+  },
+  titleAPP: {
+    fontSize: '16px',
+    fontWeight: 'bold',
+    color: '#2c8aaf',
+    padding: '5px'
+  },
+  titleWidwet: {
+    fontSize: '14px',
+    fontWeight: 'bold',
+    color: '#2c8aaf',
+    padding: '10px'
+  },
+  conte: {
+    fontSize: '12px',
+    fontWeight: 'normal',
+    color: '#727171',
+    padding: '5px'
+  },
+  version: {
+    fontSize: '10px',
+    fontWeight: 'normal',
+    color: '#949494',
+    padding: '5px'
+  },
+  // Styles for map layers
+  vizParams: {
+    bands: ['B4', 'B3', 'B2'],
+    min: 0,
+    max: 0.3,
+    gamma: [0.95, 1.1, 1]
+  },
+  paletaIV: [
+    'red', 'yellow', 'green'
+  ],
+  paletaProd: [
+    'red', 'yellow', 'green'
+  ],
+  ETO: [
+    'blue', 'cyan', 'green', 'yellow', 'red'
+  ],
+  HIGHLIGHT_STYLE: {
+    color: '#FF0000',
+    width: 2
+  },
+  ButonDonwload: {
+    backgroundColor: '#2c8aaf',
+    color: '#ffffff',
+    fontSize: '12px',
+    border: 'none',
+    margin: '5px',
+    padding: '5px',
+    cursor: 'pointer'
+  },
+  // Utility function to get icon name
+  IconName: function(name) {
+    return 'https://www.gstatic.com/images/icons/material/system/1x/' + name + '_white_24dp.png';
+  },
+  // Legend panel
+  Leyenda: function(title, vizParams) {
+    var panel = ui.Panel({
+      widgets: [
+        ui.Label({
+          value: title,
+          style: {fontWeight: 'bold', fontSize: '14px', margin: '2px 0'}
+        }),
+        ui.Label({
+          value: 'Min: ' + vizParams.min,
+          style: {fontSize: '12px', margin: '2px 0'}
+        }),
+        ui.Label({
+          value: 'Max: ' + vizParams.max,
+          style: {fontSize: '12px', margin: '2px 0'}
+        })
+      ],
+      style: {backgroundColor: '#ffffff', padding: '5px', border: '1px solid #000000'}
+    });
+    return panel;
+  },
+  // Function to create an animation thumbnail
+  TextImg: function(collection, band, scale, visParams, region, title) {
+    var col = collection.map(function(img) {
+      return img.visualize(visParams)
+        .set({label: img.date().format('YYYY-MM-dd')})
+        .clip(region);
+    });
+    var textOnImage = col.map(function(img) {
+      var label = img.get('label');
+      return img.blend(ee.Image().paint(ee.Geometry.Point([0, 0]), 0, 20)
+        .visualize({palette: ['000000'], opacity: 0})
+        .set({label: label})
+        .paint({color: 1, width: 1}));
+    });
+    return textOnImage;
+  }
+};
+
+
 //=======================================================*****************************************************************************
 //Drawing Tools
 //=======================================================
@@ -15,7 +179,10 @@ var debug = ui.url.get('debug', true);
 //Se importa el documento donde se tienen todas las imagenes 
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
-var St = require('users/InifapCenidRaspa/VICAL:Style');
+//var St = require('users/InifapCenidRaspa/VICAL:Style');
+
+
+
 // ===============================================================================****************************************************
 // 1. COLECCIÓN DE IMAGENES LANDSAT Y SENTINEL
 // ===============================================================================
@@ -580,6 +747,12 @@ var Box_Data= ui.Panel({
   widgets:
     [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
 });
+
+
+
+
+
+
 var fechahoy=ee.String(ee.Date(Date.now()).get('year')).cat('-').cat(ee.Date(Date.now()).format('MM')).cat('-').cat(ee.Date(Date.now()).format('dd'));
 var fechaayer=ee.String(ee.Date(Date.now()).advance(-1,'year').get('year')).cat('-').cat(ee.Date(Date.now()).format('MM')).cat('-').cat(ee.Date(Date.now()).format('dd'));
 var fechain = ui.Textbox({
