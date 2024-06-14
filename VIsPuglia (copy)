@@ -2183,31 +2183,58 @@ var runButton = ui.Button({
     }
 });
 
+
+
+
+
+
+// ===============================================================================****************************************************
+// 4. Buttons
+// ===============================================================================
+var ImgButton = ui.Button({ //boton para ubicación del usuario
+  label: 'Get Current Position',
+  imageUrl: St.IconName('my_location'),
+  onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+
+var openButton = ui.Button({
+  label: 'Open Panel',
+  imageUrl: St.IconName('launch'),
+  style: {position: 'top-left'},
+  onClick: function(){
+    controlPanel.style().set('shown', true),
+    openButton.style().set('shown', false)
+    
+  }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+});
+
+
+
+
+
+
+
+
 // Create a button to close the panel
 var closeButton = ui.Button({
-    label: 'x',
-    onClick: function() {
-        controlPanel.style().set('shown', false);
-        openButton.style().set('shown', true);
-    }
+  label: 'close Panel',
+  imageUrl: St.IconName('minimize'),
+  style: {textAlign: 'top-center'},
+  onClick: function(){
+    controlPanel.style().set('shown', false), 
+    openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
 });
 
 
 
 
-// Create a button to open the panel
-var openButton = ui.Button({
-    label: 'Open Panel',
-    onClick: function() {
-        controlPanel.style().set('shown', true);
-        openButton.style().set('shown', false);
-    },
-    style: {
-        shown: false,  // Initially hidden
-        position: 'top-left',
-        padding: '10px'
-    }
-});
+
+
+
+
+
+
 
 
 
@@ -2236,7 +2263,7 @@ var indiceT= ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton,Box_Data, more1, more2, indiceT, SensorT, runButton],
+    widgets: [closeButton, Box_Data, more1, more2, indiceT, SensorT, runButton],
     style: {
         width: '400px',
         position: 'top-left',
@@ -2254,26 +2281,10 @@ var controlPanel = ui.Panel({
 
 
 
-var ImgButton = ui.Button({ //boton para ubicación del usuario
-  label: 'Get Current Position',
-  imageUrl: St.IconName('my_location'),
-  onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
-});
 
 
-var ImgButton2 = ui.Button({
-  label: 'Maximizar Panel',
-  imageUrl: St.IconName('launch'),
-  style: {position: 'top-left'},
-  onClick: function(){
-    controlPanel.style().set('shown', true),
-    ImgButton2.style().set('shown', false)
-    
-  }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
-});
 
-Map.add(ImgButton2)
-ImgButton2.style().set('shown', false)
+
 
 
 
@@ -2291,10 +2302,9 @@ ImgButton2.style().set('shown', false)
 
 
 
-Map.add(controlPanel);
+ui.root.insert(0, controlPanel);
 
-// Add the open button to the map (this will always be visible)
-Map.add(openButton);
+
 
 
 
@@ -2307,10 +2317,6 @@ var site_puglia = ui.Label('PUGLIA');
 site_puglia.style().set('position', 'bottom-right');
 site_puglia.setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
 
-
-
-
-
 var titulo = ui.Label({value:'Draw the polygons of the agricultural area using the drawing tools', style:{color:'red'}});
 titulo.style().set('position', 'bottom-center');
 
@@ -2318,12 +2324,15 @@ titulo.style().set('position', 'bottom-center');
 
 //Creamos un botón de ubicacion 
 Map.add(ImgButton)
+Map.add(openButton)
+openButton.style().set('shown', false)
 Map.add(titulo);
 Map.add(site_puglia);
 Map.centerObject(ROI, 9);
 Map.setOptions('Hybrid');
 drawingTools.setDrawModes(['polygon']);
-ui.root.insert(0, controlPanel);
+
+
 
 
 
