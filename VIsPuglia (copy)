@@ -2126,12 +2126,53 @@ var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', 
 
 
 
+
+// Box that contins the date
+var Box_Data= ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: St.styleDatWiget, //border: '0.5px solid #000000' 
+  widgets:
+    [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
+});
+
+
+var startDateBox = ui.Textbox({
+    placeholder: 'YYYY-MM-DD',
+    value: '2023-06-14', // Default value, can be changed
+    style: {width: '150px'}
+});
+var endDateBox = ui.Textbox({
+    placeholder: 'YYYY-MM-DD',
+    value: '2024-06-14', // Default value, can be changed
+    style: {width: '150px'}
+});
+
+// Create a panel to hold the date inputs
+var datePanel = ui.Panel({
+    widgets: [startDateLabel, ui.Panel([startDateBox, endDateBox], ui.Panel.Layout.flow('horizontal'))],
+    style: {position: 'top-center', padding: '10px'}
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 var index_T= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, //border: '0.5px solid #000000' 
   widgets:
     [ui.Label({ value:'Select Vegetation Index to Calculate', style: St.styleWiget}),]
 });
+
 
 
 // Create the dropdown for selecting indices
@@ -2169,10 +2210,16 @@ var indexSelectPlaceholder= ui.Panel({
   });
 
 
+
+
+
+
+
 // Create a button to run the code and add the layer
 var runButton = ui.Button({
     label: 'Add Index Layer',
     onClick: function() {
+      
         var selectedIndex = indexSelect.getValue();
         var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
         var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
@@ -2200,12 +2247,9 @@ var runButton = ui.Button({
 
 
 
-var Box_Data= ui.Panel({
-  layout: ui.Panel.Layout.flow('vertical'),
-  style: St.styleDatWiget, //border: '0.5px solid #000000' 
-  widgets:
-    [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
-});
+
+
+
 
 
 
@@ -2216,7 +2260,7 @@ var Box_Data= ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, index_T, indexSelectPlaceholder, runButton, Box_Data],
+    widgets: [closeButton, projectName, Box_Data, datePanel, index_T, indexSelectPlaceholder, runButton, Box_Data],
     style: {
         width: '400px',
         position: 'top-left',
