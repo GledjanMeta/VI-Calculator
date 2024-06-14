@@ -2129,36 +2129,60 @@ var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', 
 
 
 
+// Function to validate the date input
+function validateDate(inputDate, minDate) {
+  var input = ee.Date(inputDate);
+  var min = ee.Date(minDate);
+  return input.millis().gte(min.millis());
+}
+
+
 // Box that contains the date
 var Box_Data = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, // border: '0.5px solid #000000'
   widgets: [
-    ui.Label({ value: 'Start and End date', style: St.styleWiget })
+    ui.Label({ value: 'Select Period', style: St.styleWiget })
   ]
 });
 
-// Create a DatePicker for the start date
-var startDatePicker = ui.DatePicker({
-  value: '2024-06-14',
-  onChange: function(date) {
-    print('Selected start date: ', date);
+// Create a Textbox for the start date
+var startDateBox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  value: '2017-01-01',
+  onChange: function(value) {
+    if (validateDate(value, '2017-01-01').getInfo()) {
+      print('Selected start date: ', value);
+    } else {
+      ui.alert('Start date must be on or after 2017-01-01');
+      startDateBox.setValue('2017-01-01');
+    }
   },
   style: { width: '300px' }
 });
 
-// Create a DatePicker for the end date
-var endDatePicker = ui.DatePicker({
+// Create a Textbox for the end date
+var endDateBox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
   value: '2024-06-14',
-  onChange: function(date) {
-    print('Selected end date: ', date);
+  onChange: function(value) {
+    if (validateDate(value, '2017-01-01').getInfo()) {
+      print('Selected end date: ', value);
+    } else {
+      ui.alert('End date must be on or after 2017-01-01');
+      endDateBox.setValue('2017-01-01');
+    }
   },
   style: { width: '300px' }
 });
+
+
+var startDateLabel = ui.Label({value: 'Sta', style: { fontSize: '10px', fontWeight: 'bold' }});
+var endDateLabel = ui.Label({value: 'End date', style: { fontSize: '10px', fontWeight: 'bold' }});
 
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
-  widgets: [startDatePicker, endDatePicker],
+  widgets: [startDateLabel, startDateBox, endDateLabel, endDateBox],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
 });
