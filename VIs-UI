@@ -135,12 +135,13 @@ function getVectorFile (recorte){
                       filename: 'Polygons'});
     return downloadUrl;
 }
+
+
 // ===============================================================================***************************************************
 // Function for indices that require adjustment
 // ===============================================================================
 // Atmospherically Resistant Vegetation Index (ARVI)
-function ARVI (imagen)
-{
+function ARVI (imagen){
   var arvi = imagen.expression(
     'float(NIR-(R-Y*(B-R)))/(NIR+(R-Y*(B-R)))',{
     NIR : imagen.select('nir'),
@@ -152,8 +153,7 @@ function ARVI (imagen)
       ["system:time_start", "satelite", "sensor", "tile", ]);
     return arvi;
 }
-function EVI (imagen)
-{
+function EVI (imagen){
   var evi = imagen.expression(
     '2.5*float((NIR-RED)/(NIR+C1*RED-C2*BLUE+L))',{
     NIR : imagen.select('nir'),
@@ -167,8 +167,7 @@ function EVI (imagen)
       ["system:time_start", "satelite", "sensor", "tile"]);
     return evi;
 }
-function EVI2 (imagen)
-{
+function EVI2 (imagen){
   var evi2 = imagen.expression(
     '2.5*(NIR-RED)/(NIR+C1*RED+1)',{
     NIR : imagen.select('nir'),
@@ -179,8 +178,7 @@ function EVI2 (imagen)
       ["system:time_start", "satelite", "sensor", "tile"]);
     return evi2;
 }
-function OSAVI(imagen)
-{
+function OSAVI(imagen){
   var osavi = imagen.expression(
   '(1.16*(NIR - RED) / (NIR + RED + X))',
   {
@@ -192,8 +190,7 @@ function OSAVI(imagen)
     ["system:time_start", "satelite", "sensor", "tile"]);
   return osavi;
 }
-function SAVI (imagen)
-{
+function SAVI (imagen){
   var savi = imagen.expression(
   '((1+L) * (NIR - RED) / (L + NIR + RED))',
   {
@@ -205,8 +202,7 @@ function SAVI (imagen)
     ["system:time_start", "satelite", "sensor", "tile"]);
   return savi;
 }
-function ATSAVI (imagen)
-{
+function ATSAVI (imagen){
   var atsavi = imagen.expression(
   '(a*(NIR-a*R-b) / (R+a*NIR-a*b+X*(1+a**2)))',
   {
@@ -220,8 +216,7 @@ function ATSAVI (imagen)
     ["system:time_start", "satelite", "sensor", "tile"]);
   return atsavi;
 }
-function TSAVI (imagen)
-{
+function TSAVI (imagen){
   var tsavi = imagen.expression(
   '(a*(NIR-a*R-b) / (R+a*NIR-a*b))',
   {
@@ -234,8 +229,7 @@ function TSAVI (imagen)
     ["system:time_start", "satelite", "sensor", "tile"]);
   return tsavi;
 }
-function WDRVI (imagen)
-{
+function WDRVI (imagen){
   var wdrvi = imagen.expression(
   '((a*NIR - RED) / (a*NIR + RED))',
   {
@@ -268,9 +262,9 @@ function RegresionF (imagen){
 
 
 // ===============================================================================****************************************************
-// 4. PANEL DE NAVEGACION-TEXTO DE PRESENTACIÓN
+// 4. NAVIGATION PANEL - PRESENTATION TEXT
 // ===============================================================================
-// Crea panel de controles
+// Create control panel
 var panel = ui.Panel({style: {width: '360px'}});
 var sensor;
 var bordes;
@@ -290,6 +284,9 @@ var ImgButton2 = ui.Button({
 });
 Map.add(ImgButton2)
 ImgButton2.style().set('shown', false)
+
+
+//Buttone di minimizzazione |_|
 var ImgButton3 = ui.Button({
   label: 'minimize',
   imageUrl: St.IconName('minimize'),
@@ -297,12 +294,28 @@ var ImgButton3 = ui.Button({
   onClick: function(){panel.style().set('shown', false), ImgButton2.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
 });
 panel.add(ImgButton3)
+
+
+
 //Agrega texto de version y titulo de APP
 panel.add( ui.Label({value: 'Version 1.0 - last update: August 2022', style: St.version}));
-panel.add( ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR', style: St.titleAPP}));
+panel.add( ui.Label({value: 'VIs', style: St.titleAPP}));
 // Agrega dos botones de como usar y acerca de 
 var ButtonFAQ = ui.Button({label: 'How to use this tool?', style: St. ButtonPrincipal1, onClick: function(){Map.add(FAQ_PANEL)}});
-var ButtonAbout = ui.Button({label: 'About VICAL', style: St.ButtonAbout,  onClick: function(){Map.add(ABOUT_PANEL)}});
+
+
+
+
+var ButtonAbout = ui.Button({label: 'About VIs', style: St.ButtonAbout,  onClick: function(){Map.add(ABOUT_PANEL)}});
+
+
+
+
+
+
+
+
+
 var Panels_Button= ui.Panel({
    layout: ui.Panel.Layout.flow('horizontal'),
    widgets: [ButtonFAQ,ButtonAbout]
@@ -357,6 +370,12 @@ var FAQ_PANEL=ui.Panel({
     ],
     style: {position: 'top-center',  shown: true,  width: '40%', height: '50%',  padding: '5px', margin: '10px'}
   });
+  
+  
+  
+  
+  
+  
 //Cuadro de dialogo de acerca de
 var ABOUT_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
@@ -2009,6 +2028,9 @@ inifap_leyend.style().set('position', 'bottom-left');
 inifap_leyend.setUrl('https://www.gob.mx/inifap');
 var titulo = ui.Label({value:'Draw the polygons of the agricultural area using the drawing tools', style:{color:'red'}});
 titulo.style().set('position', 'bottom-center');
+
+
+
 //Creamos un botón de ubicacion 
 Map.add(ImgButton)
 Map.add(titulo);
