@@ -2176,7 +2176,7 @@ var endDateBox = ui.Textbox({
       print('Selected end date: ', value);
       errorMessage.setValue(''); // Clear any previous error message
     } else {
-      errorMessage.setValue('End date must be on or after 2017-01-01');
+      errorMessage.setValue('End date must be after 2017-02-01');
     }
   },
   style: { width: '300px', padding: '0px' }
