@@ -2137,7 +2137,7 @@ function validateDate(inputDate, minDate) {
 }
 
 
-// Box that contains the date
+// Box that indicates the Section of date selection
 var data_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, // border: '0.5px solid #000000'
@@ -2146,6 +2146,10 @@ var data_T = ui.Panel({
   ]
 });
 
+
+// Label to display error messages
+var errorMessage = ui.Label('', {color: 'red'});
+
 // Create a Textbox for the start date
 var startDateBox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2153,12 +2157,14 @@ var startDateBox = ui.Textbox({
   onChange: function(value) {
     if (validateDate(value, '2017-01-01').getInfo()) {
       print('Selected start date: ', value);
+      errorMessage.setValue(''); // Clear any previous error message
+
     } else {
-      ui.alert('Start date must be on or after 2017-01-01');
-      startDateBox.setValue('2017-01-01');
+      errorMessage.setValue('Start date must be on or after 2017-01-01');
+      //startDateBox.setValue('2017-01-01');
     }
   },
-  style: { width: '300px' }
+  style: { width: '300px' , padding: '0px'}
 });
 
 // Create a Textbox for the end date
@@ -2166,14 +2172,14 @@ var endDateBox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: '2024-06-14',
   onChange: function(value) {
-    if (validateDate(value, '2017-01-01').getInfo()) {
+      if (validateDate(value, '2017-01-01').getInfo()) {
       print('Selected end date: ', value);
+      errorMessage.setValue(''); // Clear any previous error message
     } else {
-      ui.alert('End date must be on or after 2017-01-01');
-      endDateBox.setValue('2017-01-01');
+      errorMessage.setValue('End date must be on or after 2017-01-01');
     }
   },
-  style: { width: '300px' }
+  style: { width: '300px', padding: '0px' }
 });
 
 
@@ -2182,7 +2188,7 @@ var endDateLabel = ui.Label({value: 'End date:', style: { fontSize: '14px', font
 
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
-  widgets: [startDateLabel, startDateBox, endDateLabel, endDateBox],
+  widgets: [startDateLabel, startDateBox, endDateLabel, endDateBox, errorMessage],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
 });
@@ -2190,15 +2196,7 @@ var datePanel = ui.Panel({
 
 
 
-
-
-
-
-
-
-
-
-
+//*****************************************************************************************************
 
 var index_T= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -2251,30 +2249,29 @@ var indexSelectPlaceholder= ui.Panel({
 
 // Create a button to run the code and add the layer
 var runButton = ui.Button({
-    label: 'Add Index Layer',
+    label: 'ADD MASK',
     onClick: function() {
       
         var selectedIndex = indexSelect.getValue();
-        var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
-        var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
+        //var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
+        //var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
+        //for (var i = 0; i < startDate.length; i++) {
+        var img = L2_A.filterBounds(ROI)
+                      .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                      .filterDate(startDate[i], endDate[i])
+                      .map(vegetationIndices)
+                      .mean()
+                      .clip(ROI);
 
-        for (var i = 0; i < startDate.length; i++) {
-            var img = L2_A.filterBounds(ROI)
-                          .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-                          .filterDate(startDate[i], endDate[i])
-                          .map(vegetationIndices)
-                          .mean()
-                          .clip(ROI);
+        var year = startDate[i].split('-')[0];
+        var legendProp = addIndexLayer(img, selectedIndex, year);
 
-            var year = startDate[i].split('-')[0];
-            var legendProp = addIndexLayer(img, selectedIndex, year);
-
-            if (legendProp) {
-                legendProp.forEach(function(value) {
-                    legend.add(value);
-                });
-            }
+        if (legendProp) {
+            legendProp.forEach(function(value) {
+                legend.add(value);
+            });
         }
+        //}
     }
 });
 
