@@ -2129,29 +2129,11 @@ var indexSelect = ui.Select({
 
 
 
-var SensorT= ui.Panel({
+var indexSelectPlaceholder= ui.Panel({
       layout: ui.Panel.Layout.flow("horizontal"),
       style: {position: 'top-center'},
       widgets: indexSelect 
   });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2209,13 +2191,6 @@ var openButton = ui.Button({
   }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
 });
 
-
-
-
-
-
-
-
 // Create a button to close the panel
 var closeButton = ui.Button({
   label: 'close Panel',
@@ -2237,20 +2212,15 @@ var closeButton = ui.Button({
 
 
 
+var projectName = ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR', style: St.titleAPP});
 
-var more1 = ui.Label({value: 'Version 1.0 - last update: August 2022'});
-var more2 =  ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR'});
-
+/*
 var Box_Data= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, //border: '0.5px solid #000000' 
   widgets:
     [ui.Label({ value:'Start and End date', style: St.styleWiget}),]
-});
-
-
-
-
+});*/
 var indiceT= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: St.styleDatWiget, //border: '0.5px solid #000000' 
@@ -2261,9 +2231,10 @@ var indiceT= ui.Panel({
 
 
 
+
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, Box_Data, more1, more2, indiceT, SensorT, runButton],
+    widgets: [closeButton, projectName, indiceT, indexSelectPlaceholder, runButton],
     style: {
         width: '400px',
         position: 'top-left',
@@ -2316,11 +2287,8 @@ ui.root.insert(0, controlPanel);
 var site_puglia = ui.Label('PUGLIA');
 site_puglia.style().set('position', 'bottom-right');
 site_puglia.setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
-
 var titulo = ui.Label({value:'Draw the polygons of the agricultural area using the drawing tools', style:{color:'red'}});
 titulo.style().set('position', 'bottom-center');
-
-
 
 //Creamos un botón de ubicacion 
 Map.add(ImgButton)
@@ -2330,6 +2298,10 @@ Map.add(titulo);
 Map.add(site_puglia);
 Map.centerObject(ROI, 9);
 Map.setOptions('Hybrid');
+
+
+
+
 drawingTools.setDrawModes(['polygon']);
 
 
