@@ -1809,6 +1809,36 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 // Center the map on the ROI
 Map.centerObject(ROI, 9);
 
+
+
+
+//=======================================================
+//Drawing Tools
+//=======================================================
+var drawingTools = Map.drawingTools();
+Map.drawingTools().setLinked(false);
+var debug = ui.url.get('debug', true);
+
+
+
+
+
+
+
+//=========================================================*******************************************************************
+// Import tools, styles and images
+//==========================================================
+//Se importa el documento donde se tienen todas las imagenes 
+var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
+var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
+var St = require('users/InifapCenidRaspa/VICAL:Style');
+
+
+
+
+
+
+
 /* Sentinel-2 Level-2A Bands:
 B1:  Coastal aerosol              (443 nm)
 B2:  Blue                         (490 nm)
@@ -2059,7 +2089,7 @@ var legend = ui.Panel({
 });
 
 
-
+//***********************************************************************************************
 
 
 
