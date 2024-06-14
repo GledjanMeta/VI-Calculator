@@ -2177,8 +2177,8 @@ var endDateBox = ui.Textbox({
 });
 
 
-var startDateLabel = ui.Label({value: 'Sta', style: { fontSize: '10px', fontWeight: 'bold' }});
-var endDateLabel = ui.Label({value: 'End date', style: { fontSize: '10px', fontWeight: 'bold' }});
+var startDateLabel = ui.Label({value: 'Start date:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
+var endDateLabel = ui.Label({value: 'End date:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px'}});
 
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
