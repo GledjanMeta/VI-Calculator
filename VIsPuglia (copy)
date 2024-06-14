@@ -2109,6 +2109,9 @@ var closeButton = ui.Button({
     }
 });
 
+
+
+
 // Create a button to open the panel
 var openButton = ui.Button({
     label: 'Open Panel',
@@ -2125,22 +2128,24 @@ var openButton = ui.Button({
 
 
 
+var more1 = ui.Label({value: 'Version 1.0 - last update: August 2022'});
+var more2 =  ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR'});
+
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, indexSelect, runButton],
+    widgets: [closeButton, more1, more2, indexSelect, runButton],
     style: {
-        width: '200px',
+        width: '400px',
         position: 'top-left',
         padding: '0px',
         shown: true,  // Initially shown
-        height: '200%'
+        height: '100%'
     }
 });
 
 
 
-controlPanel.add( ui.Label({value: 'Version 1.0 - last update: August 2022'}));
-controlPanel.add( ui.Label({value: 'VICAL: VEGETATION INDICES CALCULATOR'}));
+
 
 // Add the control panel to the map
 Map.add(controlPanel);
