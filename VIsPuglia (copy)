@@ -2265,11 +2265,18 @@ var ImgButton2 = ui.Button({
   label: 'Maximizar Panel',
   imageUrl: St.IconName('launch'),
   style: {position: 'top-left'},
-  onClick: function(){panel.style().set('shown', true),ImgButton2.style().set('shown', false)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+  onClick: function(){
+    controlPanel.style().set('shown', true),
+    ImgButton2.style().set('shown', false)
+    
+  }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
 });
 
 Map.add(ImgButton2)
 ImgButton2.style().set('shown', false)
+
+
+
 
 
 
@@ -2317,3 +2324,7 @@ Map.centerObject(ROI, 9);
 Map.setOptions('Hybrid');
 drawingTools.setDrawModes(['polygon']);
 ui.root.insert(0, controlPanel);
+
+
+
+
