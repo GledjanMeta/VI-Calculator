@@ -1836,86 +1836,69 @@ var St = require('users/InifapCenidRaspa/VICAL:Style');
 
 
 
+// ===============================================================================****************************************************
+// 1. COLECCIÓN DE IMAGENES LANDSAT Y SENTINEL
 // ===============================================================================
-// 1. COLLECTION OF LANDSAT AND SENTINEL IMAGES
-// ===============================================================================
-
-// Requests the server to estimate elevation
+//Pide al servidor para estimar elevación
 var elevation = ee.Image('CGIAR/SRTM90_V4');
-
-// Requests the server for Landsat 5, 7, 8, and 9 datasets
+// Pide al servidor conjunto de datos Landsat 5, 7, 8 y 9
 function ColeccionImagenSR(fecha, recorte, umbral){
   var L9sr = imp.ColeccionLandsatSR(fecha, 'LC09', recorte, umbral);
   var L5sr = imp.ColeccionLandsatSR(fecha, 'LT05', recorte, umbral);
   var L7sr = imp.ColeccionLandsatSR(fecha, 'LE07', recorte, umbral);
   var L8sr = imp.ColeccionLandsatSR(fecha, 'LC08', recorte, umbral);
-  
-  // Harmonizes the sensors to match OLI sensor specifications
+  // Armoniza los sensores a los del sensor OLI
   var L7a = L7sr.map(imp.TMaOLI);
   var L5a = L5sr.map(imp.TMaOLI);
-  
-  // Selects the same bands as the other datasets
+  // Selecciona las mismas bandas que los otros conjuntos de datos
   var L8a = L8sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
   var L9a = L9sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
-  
-  // Merges the image series
-  var serieT = L7a.merge(L5a).merge(L8a).merge(L9a).sort('system:time_start');
-  return serieT;
+  // Une las series de imágenes
+  var serieT =L7a.merge(L5a).merge(L8a).merge(L9a).sort('system:time_start');
+	return serieT;
 }
-
-// Requests the server for Landsat 8 and 9 datasets
-function ColeccionImagenSR_L89(fecha, recorte, umbral) {
+// Pide al servidor conjunto de datos Landsat 8 y 9
+function ColeccionImagenSR_L89(fecha, recorte, umbral)
+{
   var L9sr = imp.ColeccionLandsatSR(fecha, 'LC09', recorte, umbral);
   var L8sr = imp.ColeccionLandsatSR(fecha, 'LC08', recorte, umbral);
   var L8a = L8sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
   var L9a = L9sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
-  
-  // Merges the image series
-  var serieT = L8a.merge(L9a).sort('system:time_start');
-  return serieT;
+  // Une las series de imágenes
+  var serieT =(L8a).merge(L9a).sort('system:time_start');
+	return serieT;
 }
-
-// Requests the server for Landsat 5 and 7 datasets
-function ColeccionImagenSR_L7(fecha, recorte, umbral) {
+// Pide al servidor conjunto de datos Landsat 5 y 7
+function ColeccionImagenSR_L7(fecha, recorte, umbral) //pARA landsar 5 y 7
+{
   var L7sr = imp.ColeccionLandsatSR(fecha, 'LE07', recorte, umbral);
   var L5sr = imp.ColeccionLandsatSR(fecha, 'LT05', recorte, umbral);
-  
-  // Merges the image series
-  var serieT = L7sr.merge(L5sr).sort('system:time_start');
-  return serieT;
+   var serieT =(L7sr).merge(L5sr).sort('system:time_start');
+	return serieT;
 }
-
-// Requests the server for Landsat 4 and 5 datasets
-function ColeccionImagenSR_4(fecha, recorte, umbral) {
+function ColeccionImagenSR_4(fecha, recorte, umbral)
+{
   var L5sr = imp.ColeccionLandsatSR(fecha, 'LT05', recorte, umbral);
   var L4sr = imp.ColeccionLandsatSR(fecha, 'LT04', recorte, umbral);
   var L5a = L5sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
   var L4a = L4sr.select(['blue', 'green', 'red', 'nir', 'swir1', 'swir2']);
-  
-  // Merges the image series
-  var serieT = L4a.merge(L5a).sort('system:time_start');
-  return serieT;
+  var serieT =L4a.merge(L5a).sort('system:time_start');
+	return serieT;
 }
-
-// Requests the server for Sentinel datasets
-function ColeccionImagenSentinelSR(fecha, recorte, umbral) {
+// Pide al servidor conjunto de datos sentinel
+function ColeccionImagenSentinelSR(fecha, recorte, umbral)
+{
   var S2sr = imp.ColeccionImagenSentinelSR(fecha, recorte, umbral);
   return S2sr;
 }
-
-// Requests the server for both Landsat and Sentinel datasets
-function ColeccionImagenAMBOS(fecha, recorte, umbral) {
-  var L8Conjunto = ColeccionImagenSR(fecha, recorte, umbral);
+function ColeccionImagenAMBOS(fecha, recorte, umbral)
+{
+  var L8Conjunto=ColeccionImagenSR(fecha, recorte, umbral)
   var S2sr = imp.ColeccionImagenSentinelSR(fecha, recorte, umbral);
-  
-  // Harmonizes Sentinel-2 data to match OLI sensor specifications
   var S2a = S2sr.map(imp.MSIaOLI);
-  
-  // Merges the image series
   var serieT = S2a.merge(L8Conjunto).sort('system:time_start');
-  return serieT;
+	return serieT;
 }
-
 
 
 
@@ -2005,7 +1988,8 @@ function ARVI (imagen)
       ["system:time_start", "satelite", "sensor", "tile", ]);
     return arvi;
 }
-function EVI (imagen){
+function EVI (imagen)
+{
   var evi = imagen.expression(
     '2.5*float((NIR-RED)/(NIR+C1*RED-C2*BLUE+L))',{
     NIR : imagen.select('nir'),
@@ -2114,7 +2098,8 @@ function WDRVI (imagen)
 // ===============================================================================***************************************************
 // Function for regression
 // ===============================================================================
-function RegresionF (imagen){
+function RegresionF (imagen)
+{
   var arvi = imagen.expression(
     'a*VI+b',{
     VI : imagen.select(nombreInd),
@@ -2931,6 +2916,11 @@ var StatisticalT= ui.Panel({
   });
 //7. LinearRegresion (alpha)******************************************************************************************************
 var Regresion=ui.Checkbox({label:'regression map',value: false,style: {color: '#dc7a55', width: '117px'}})
+
+
+
+
+//CASELLA PER SELEZIONARE LA funzione di regressione
 var RegressionSelect = ui.Select({ 
   items: [ 
           { label:"1. Lineal (Y = a*VI + b)", value: 0 }, 
@@ -2942,6 +2932,13 @@ var RegressionSelect = ui.Select({
   value: 0,
   style: {width: '195px', border: '1px solid darkgray'},
 }); 
+
+
+
+
+
+
+
 var RegresionT= ui.Panel({
       layout: ui.Panel.Layout.flow("horizontal"),
       style: {position: 'top-center'},
@@ -3277,7 +3274,8 @@ var prodVis;
 var ivVis;
 var capa0;
 //=============================================================********************************************************
-function Nuevo(){
+function Nuevo()
+{
   Map.clear(); 
   Map.add(ImgButton)
    Map.add(ImgButton2)
@@ -3295,7 +3293,8 @@ titulo.style().set('position', 'bottom-center');
 Map.add(titulo);
  Map.style().set('cursor', 'hand');
 }
-function Edita(){
+function Edita()//****************************************************************************************************************
+{
   Map.clear(); 
    Map.add(ImgButton2)
   //Map.setControlVisibility(true, true, true, true, true, true, true);
@@ -3314,11 +3313,6 @@ titulo.style().set('position', 'bottom-center');
 Map.add(titulo);
  Map.style().set('cursor', 'hand');
 }
-
-
-
-
-
 
 
 
