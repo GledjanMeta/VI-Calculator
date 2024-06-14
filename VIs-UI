@@ -374,14 +374,7 @@ var FAQ_PANEL=ui.Panel({
   });
   
   
-  
-  
-  
-  
-  
-  
-  
-  
+
 //Cuadro de dialogo de acerca de
 var ABOUT_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
@@ -394,6 +387,8 @@ var ABOUT_PANEL=ui.Panel({
         ui.Label({ value:'Sergio Iván Jiménez-Jiménez; Mariana de Jesús Marcial-Pablo; Waldo Ojeda-Bustamante; Ernesto Sifuentes-Ibarra; Marco Antonio Inzunza-Ibarra, Ignacio Sánchez-Cohen*', style: {fontWeight: 'normal', color:'#949494', textAlign: 'center',padding: '5px',  margin: 'auto'}})
     ],
     style: { position: 'top-center',shown: true,width: '30%',height: '50%',padding: '0%',margin: '0%',}});  
+    
+    
 // CUADRO DE DIALOGO DE SATELITE
 var SAT_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
@@ -424,6 +419,10 @@ var SAT_PANEL=ui.Panel({
     ],
     style: {position: 'top-center',  shown: true,  width: '40%', height: '60%',  padding: '5px', margin: '10px'}
   });
+  
+  
+  
+  
 var PR_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
     widgets:[
@@ -435,6 +434,9 @@ var PR_PANEL=ui.Panel({
     ],
     style: {position: 'top-center',  shown: true,  width: '30%', height: '40%',  padding: '5px', margin: '10px'}
   });
+  
+  
+  
 //Cuadro de Dialogo de Etapas de Ceval 
 var ST_PANEL=ui.Panel({
     layout: ui.Panel.Layout.flow('vertical'),
@@ -562,6 +564,10 @@ INDICE_PANEL.add(CloseButtonINDICE);
 SAT_PANEL.add(CloseButtonSAT);
 ST_PANEL.add(CloseButtonST);
 PR_PANEL.add(CloseButtonPR);
+
+
+
+
 // ===============================================================================************************************************
 // 5. PANEL DE NAVEGACION-SELECCION DE OPCIONES
 // ===============================================================================
