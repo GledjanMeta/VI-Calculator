@@ -2153,7 +2153,7 @@ var errorMessage = ui.Label('', {color: 'red'});
 // Create a Textbox for the start date
 var startDateBox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
-  value: '2017-01-01',
+  value: '2017-01-02',
   onChange: function(value) {
     if (validateDate(value, '2017-01-01').getInfo()) {
       print('Selected start date: ', value);
@@ -2214,17 +2214,17 @@ var indexSelect = ui.Select({
         { label:"2.NDVI", value: 'NDVI' }, 
         { label:"3.GNDVI", value: 'GNDVI' }, 
         { label:"4.NDGRI", value: 'NDGRI' }, 
-        { label:"TVI", value: 'TVI' }, 
-        { label:"MTVI", value: 'MTVI' }, 
-        { label:"SAVI", value: 'SAVI' }, 
-        { label:"OSAVI", value: 'OSAVI' }, 
-        { label:"SAVI2", value: 'SAVI2' }, 
-        { label:"MSAVI", value: 'MSAVI' }, 
-        { label:"EVI", value: 'EVI' }, 
-        { label:"EVI2", value: 'EVI2' }, 
-        { label:"GDVI", value: 'GDVI' }, 
-        { label:"LSWI", value: 'LSWI' }, 
-        { label:"NDWI", value: 'NDWI' }
+        { label:"5.TVI", value: 'TVI' }, 
+        { label:"6.MTVI", value: 'MTVI' }, 
+        { label:"7.SAVI", value: 'SAVI' }, 
+        { label:"8.OSAVI", value: 'OSAVI' }, 
+        { label:"9.SAVI2", value: 'SAVI2' }, 
+        { label:"10.MSAVI", value: 'MSAVI' }, 
+        { label:"11.EVI", value: 'EVI' }, 
+        { label:"12.EVI2", value: 'EVI2' }, 
+        { label:"13.GDVI", value: 'GDVI' }, 
+        { label:"14.LSWI", value: 'LSWI' }, 
+        { label:"15.NDWI", value: 'NDWI' }
     ],
     placeholder: 'Select an index',
     value: 'RVI',
