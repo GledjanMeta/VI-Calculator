@@ -2458,7 +2458,7 @@ var checkboxPanel = ui.Panel({
 //******************************************************************************************
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton,checkboxPanel, editSelection],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, runButton, editSelection],
     style: {
         width: '400px',
         position: 'top-left',
