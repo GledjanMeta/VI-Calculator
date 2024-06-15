@@ -1822,6 +1822,53 @@ var drawingTools = Map.drawingTools();
 Map.drawingTools().setLinked(false);
 var debug = ui.url.get('debug', true);
 
+// Set the draw modes to include both points and polygons
+drawingTools.setDrawModes(['point', 'polygon']);
+
+// Handle drawn geometries and check if points are within the region
+function handleDrawnGeometries() {
+  var layers = drawingTools.layers();
+  var points = [];
+  var polygons = [];
+  
+  layers.forEach(function(layer) {
+    var geom = layer.getEeObject();
+    if (geom.type().getInfo() === 'Point') {
+      var coords = geom.coordinates().getInfo();
+      points.push(coords);
+      
+      // Check if point is within the region
+      var point = ee.Geometry.Point(coords);
+      var isWithinRegion = region.contains(point, ee.ErrorMargin(1)).getInfo();
+      if (isWithinRegion) {
+        print('Point', coords, 'is within the region.');
+      } else {
+        print('Point', coords, 'is outside the region.');
+      }
+      
+    } else if (geom.type().getInfo() === 'Polygon') {
+      var coords2 = geom.coordinates().getInfo();
+      polygons.push(coords2);
+    }
+  });
+  print('Selected points:', points);
+  print('Selected polygons:', polygons);
+}
+
+
+
+// Button to trigger the handleDrawnGeometries function
+var getGeometriesButton = ui.Button({
+  label: 'Get Selected Geometries',
+  onClick: handleDrawnGeometries
+});
+
+
+
+
+
+
+
 
 
 
@@ -2311,7 +2358,7 @@ var valC1 = ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton, editSelection],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton, editSelection, getGeometriesButton],
     style: {
         width: '400px',
         position: 'top-left',
@@ -2378,8 +2425,6 @@ Map.setOptions('Hybrid');
 
 
 
-
-drawingTools.setDrawModes(['polygon']);
 
 
 
