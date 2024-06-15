@@ -2264,7 +2264,7 @@ var runButton = ui.Button({
                       .filterDate(startDate, endDate)
                       .map(vegetationIndices)
                       .mean()
-                      .clip(ROI);
+                      .clip(ulivetiPuglia);
 
         var year = startDate.split('-')[0];
         var legendProp = addIndexLayer(img, selectedIndex, year);
