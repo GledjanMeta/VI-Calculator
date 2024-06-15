@@ -2210,24 +2210,24 @@ var index_T= ui.Panel({
 // Create the dropdown for selecting indices
 var indexSelect = ui.Select({
     items: [ 
-        { label:"RVI", value: '1. RVI' }, 
-        { label:"NDVI", value: '2. NDVI' }, 
-        { label:"GNDVI", value: '3. GNDVI' }, 
-        { label:"NDGRI", value: '4. NDGRI' }, 
-        { label:"TVI", value: '5. TVI' }, 
-        { label:"MTVI", value: '6. MTVI' }, 
-        { label:"SAVI", value: '7. SAVI' }, 
-        { label:"OSAVI", value: '8. OSAVI' }, 
-        { label:"SAVI2", value: '9. SAVI2' }, 
-        { label:"MSAVI", value: '10. MSAVI' }, 
-        { label:"EVI", value: '11. EVI' }, 
-        { label:"EVI2", value: '12. EVI2' }, 
-        { label:"GDVI", value: '13. GDVI' }, 
-        { label:"LSWI", value: '14. LSWI' }, 
-        { label:"NDWI", value: '15. NDWI' }
+        { label:"1.RVI", value: 'RVI' }, 
+        { label:"2.NDVI", value: 'NDVI' }, 
+        { label:"3.GNDVI", value: 'GNDVI' }, 
+        { label:"4.NDGRI", value: 'NDGRI' }, 
+        { label:"TVI", value: 'TVI' }, 
+        { label:"MTVI", value: 'MTVI' }, 
+        { label:"SAVI", value: 'SAVI' }, 
+        { label:"OSAVI", value: 'OSAVI' }, 
+        { label:"SAVI2", value: 'SAVI2' }, 
+        { label:"MSAVI", value: 'MSAVI' }, 
+        { label:"EVI", value: 'EVI' }, 
+        { label:"EVI2", value: 'EVI2' }, 
+        { label:"GDVI", value: 'GDVI' }, 
+        { label:"LSWI", value: 'LSWI' }, 
+        { label:"NDWI", value: 'NDWI' }
     ],
     placeholder: 'Select an index',
-    value: '1. RVI',
+    value: 'RVI',
     style: {width: '350px', padding: '40px 20px', border: '3px solid darkgray'},
     onChange: function(selectedIndex) {
         print('Selected index: ', selectedIndex);
@@ -2251,19 +2251,20 @@ var indexSelectPlaceholder= ui.Panel({
 var runButton = ui.Button({
     label: 'ADD MASK',
     onClick: function() {
-      
         var selectedIndex = indexSelect.getValue();
+        var startDate = startDateBox.getValue();
+        var endDate = endDateBox.getValue();
         //var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
         //var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
         //for (var i = 0; i < startDate.length; i++) {
         var img = L2_A.filterBounds(ROI)
                       .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-                      .filterDate(startDate[i], endDate[i])
+                      .filterDate(startDate, endDate)
                       .map(vegetationIndices)
                       .mean()
                       .clip(ROI);
 
-        var year = startDate[i].split('-')[0];
+        var year = startDate.split('-')[0];
         var legendProp = addIndexLayer(img, selectedIndex, year);
 
         if (legendProp) {
