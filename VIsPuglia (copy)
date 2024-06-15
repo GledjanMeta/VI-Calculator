@@ -1804,7 +1804,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ulivetiPuglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_All_NCS"),
     ulivetiNord = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Nord"),
     ulivetiCentrale = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_Central"),
-    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South");
+    ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South"),
+    imageVisParam = {"opacity":1,"bands":["RVI"],"min":0.4,"max":15,"palette":["f5f5f5","f0fff0","90ee90","8fbc8f","66cdaa","5f9ea0","008080","2f4f4f","191970","000080"]};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 // Center the map on the ROI
