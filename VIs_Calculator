@@ -1821,47 +1821,88 @@ Map.centerObject(region, 9);
 var drawingTools = Map.drawingTools();
 Map.drawingTools().setLinked(false);
 var debug = ui.url.get('debug', true);
-
+drawingTools.setShown(true);
 // Set the draw modes to include both points and polygons
 drawingTools.setDrawModes(['point', 'polygon']);
 
-// Handle drawn geometries and check if points are within the region
-function handleDrawnGeometries() {
-  var layers = drawingTools.layers();
-  var points = [];
-  var polygons = [];
-  
-  layers.forEach(function(layer) {
-    var geom = layer.getEeObject();
+
+
+
+// Initialize lists to store points and polygons
+var points = [];
+var polygons = [];
+
+// Initialize variables to store running sums of latitudes and longitudes
+var sumLat = 0;
+var sumLon = 0;
+
+// Function to handle drawn geometries
+function handleDrawnGeometries(geom) {
+  if (geom) {  // Check if geometry is defined
+
     if (geom.type().getInfo() === 'Point') {
       var coords = geom.coordinates().getInfo();
       points.push(coords);
       
-      // Check if point is within the region
-      var point = ee.Geometry.Point(coords);
-      var isWithinRegion = region.contains(point, ee.ErrorMargin(1)).getInfo();
-      if (isWithinRegion) {
-        print('Point', coords, 'is within the region.');
+      // Update running sums
+      sumLat += coords[1];
+      sumLon += coords[0];
+
+      // Calculate the mean of all points
+      var meanLat = sumLat / points.length;
+      var meanLon = sumLon / points.length;
+      var meanPoint = [meanLon, meanLat];
+
+      // Check if the mean point is within the region
+      var meanPointGeometry = ee.Geometry.Point(meanPoint);
+      var isMeanWithinRegion = region.contains(meanPointGeometry, ee.ErrorMargin(1)).getInfo();
+      if (isMeanWithinRegion) {
+        print('Mean point', meanPoint, 'is within the region.');
       } else {
-        print('Point', coords, 'is outside the region.');
+        print('Mean point', meanPoint, 'is outside the region.');
       }
-      
+
     } else if (geom.type().getInfo() === 'Polygon') {
       var coords2 = geom.coordinates().getInfo();
       polygons.push(coords2);
     }
-  });
-  print('Selected points:', points);
-  print('Selected polygons:', polygons);
+
+    print('Selected points:', points);
+    print('Selected polygons:', polygons);
+  } else {
+    print('No geometry drawn.');
+  }
 }
 
 
 
-// Button to trigger the handleDrawnGeometries function
-var getGeometriesButton = ui.Button({
-  label: 'Get Selected Geometries',
-  onClick: handleDrawnGeometries
+
+// Add a listener for when new geometries are drawn
+drawingTools.onDraw(function(event) {
+  handleDrawnGeometries(event);
+  // Continue drawing without stopping the drawing tools
 });
+
+
+// Start drawing in point mode by default
+drawingTools.setShape('point');
+drawingTools.draw();
+
+// Optionally, add a button to clear all drawn geometries
+var clearButton = ui.Button({
+  label: 'Clear Geometries',
+  onClick: function() {
+    drawingTools.layers().forEach(function(layer) {
+      drawingTools.layers().remove(layer);
+    });
+    points = [];
+    polygons = [];
+    print('Selected points:', points);
+    print('Selected polygons:', polygons);
+  }
+});
+
+
 
 
 
@@ -2358,7 +2399,7 @@ var valC1 = ui.Panel({
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton, editSelection, getGeometriesButton],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton, editSelection, clearButton],
     style: {
         width: '400px',
         position: 'top-left',
@@ -2371,39 +2412,11 @@ var controlPanel = ui.Panel({
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Add the control panel to the map
 
 
 
 ui.root.insert(0, controlPanel);
-
-
-
-
-
-
 
 
 
