@@ -2279,12 +2279,39 @@ var runButton = ui.Button({
 });
 
 
+//********************************************************************************* GESTISCE POlygon creation
+var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
+var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '110px', fontSize: '15px' });
+function Edit(){
+  Map.clear();
+  Map.add(openButton);
+  valC1.style().set('shown', false);
+  Map.drawingTools().layers().forEach(function (layer) {
+    layer.setShown(true);
+  });
+  Map.style().set('cursor', 'hand');
+}
+var valC1 = ui.Panel({
+  layout: ui.Panel.Layout.flow("horizontal"),
+  style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
+  widgets: [ui.Label('VI map display', { backgroundColor: "#eceaea", color: '#000000' }), 
+  ui.Label(' min:', { backgroundColor: "#eceaea", color: '#615b58' }), 
+  minBox_C1, ui.Label('max:', { backgroundColor: "#eceaea", color: '#615b58' }), 
+  maxBox_C1]
+});
+//************************************************************************************************************
+
+
+
+
+
 
 
 
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton, editSelection],
     style: {
         width: '400px',
         position: 'top-left',
