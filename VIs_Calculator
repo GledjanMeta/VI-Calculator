@@ -1809,6 +1809,9 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     imageVisParam = {"opacity":1,"bands":["RVI"],"min":0.4,"max":15,"palette":["f5f5f5","f0fff0","90ee90","8fbc8f","66cdaa","5f9ea0","008080","2f4f4f","191970","000080"]};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
+var geometry11 = ee.Geometry.Polygon([[[16.512672441721566, 41.21419075192395],[16.512672441721566, 40.886929492856765],[17.166358965159066, 40.886929492856765],[17.166358965159066, 41.21419075192395]]], null, false);
+          
+          
 // Center the map on the ROI
 Map.centerObject(region, 9);
 
@@ -1825,6 +1828,7 @@ drawingTools.setShown(true);
 // Set the draw modes to include both points and polygons
 drawingTools.setDrawModes(['point', 'polygon']);
 
+/*
 
 
 
@@ -1855,7 +1859,7 @@ function handleDrawnGeometries(geom) {
 
       // Check if the mean point is within the region
       var meanPointGeometry = ee.Geometry.Point(meanPoint);
-      var isMeanWithinRegion = region.contains(meanPointGeometry, ee.ErrorMargin(1)).getInfo();
+      var isMeanWithinRegion = geometry11.contains(meanPointGeometry, ee.ErrorMargin(1)).getInfo();
       if (isMeanWithinRegion) {
         print('Mean point', meanPoint, 'is within the region.');
       } else {
@@ -1903,7 +1907,7 @@ var clearButton = ui.Button({
 });
 
 
-
+*/
 
 
 
@@ -2392,14 +2396,69 @@ var valC1 = ui.Panel({
 
 
 
+// Create checkboxes
+var checkboxNord = ui.Checkbox({ label: 'Uliveti Nord', value: false, style: { color: '#dc7a55'}});
+var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Centrale', value: false, style: { color: '#dc7a55'}});
+var checkboxSud = ui.Checkbox({ label: 'Uliveti Sud', value: false, style: { color: '#dc7a55'}});
+
+// Function to ensure only one checkbox is selected at a time
+function updateCheckboxes(selectedCheckbox) {
+  checkboxNord.setValue(selectedCheckbox === 'Nord');
+  checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
+  checkboxSud.setValue(selectedCheckbox === 'Sud');
+}
+
+var regionPuglia ;
+// Add event listeners to the checkboxes
+checkboxNord.onChange(function(checked) {
+  if (checked) {
+    updateCheckboxes('Nord');
+    regionPuglia = ulivetiNord;
+    print('Uliveti Nord')
+
+  } else {
+    updateCheckboxes('');
+  }
+});
+
+checkboxCentrale.onChange(function(checked) {
+  if (checked) {
+    updateCheckboxes('Centrale');
+    regionPuglia = ulivetiCentrale;
+    print('Uliveti centrale')
+  } else {
+    updateCheckboxes('');
+  }
+});
+
+checkboxSud.onChange(function(checked) {
+  if (checked) {
+    updateCheckboxes('Sud');
+    print('Uliveti Lecce')
+  } else {
+    updateCheckboxes('');
+  }
+});
 
 
 
 
 
+
+
+// Create a horizontal panel for checkboxes
+var checkboxPanel = ui.Panel({
+  widgets: [checkboxNord, checkboxCentrale,checkboxSud],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: {stretch: 'horizontal'}
+});
+
+
+
+//******************************************************************************************
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton, editSelection, clearButton],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, runButton,checkboxPanel, editSelection],
     style: {
         width: '400px',
         position: 'top-left',
