@@ -2230,7 +2230,7 @@ var openButton = ui.Button({
 var closeButton = ui.Button({
   label: 'close Panel',
   imageUrl: St.IconName('minimize'),
-  style: {textAlign: 'top-right'},
+  style: {textAlign: 'top-center'},
   onClick: function(){
     controlPanel.style().set('shown', false), 
     openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
