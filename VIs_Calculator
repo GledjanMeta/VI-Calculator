@@ -2412,7 +2412,6 @@ var runButton = ui.Button({
     label: 'ADD MASK',
     onClick: function() {
       
-      
         var selectedIndex = indexSelect.getValue();
         var year = yearSelect.getValue();
         var startDate = year + '-01-01';
@@ -2435,10 +2434,10 @@ var runButton = ui.Button({
             });
         }
         
-       errorMessage.setValue(''); // Clear any previous error message
+         errorMessage.setValue(''); // Clear any previous error message
         
       }else{
-         errorMessage.setValue('You must select the year,place,vi');
+         errorMessage.setValue('You must select');
       }
     }
 });
