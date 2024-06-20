@@ -2363,7 +2363,7 @@ function addGraphs(year, selectedRegion) {
     imageCollection: img.select(['RVI','NDVI','GNDVI', 'NDGRI','NDWI']),
     region: ROI,
     reducer: ee.Reducer.mean(),
-    scale: 1000,        // Adjust scale as needed
+    scale: 3000,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   })
 
@@ -2410,7 +2410,7 @@ function addGraphs(year, selectedRegion) {
     imageCollection: img.select([ 'TVI','MTVI', 'SAVI','OSAVI','SAVI2','MSAVI', 'EVI', 'EVI2', 'GDVI','LSWI']),
     region: ROI,
     reducer: ee.Reducer.mean(),
-    scale: 1000,        // Adjust scale as needed
+    scale: 3000,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
   
