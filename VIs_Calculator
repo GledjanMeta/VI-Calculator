@@ -2280,16 +2280,12 @@ var yearSelect = ui.Select({
   value: '2023',
   onChange: function(value) {
     var year = parseInt(value, 10);
-    if (year >= 2017 && year < 2024) {
-      var startDate = year + '-01-01';
-      var endDate = year + '-12-31';
-      errorMessage.setValue('');    // Clear any previous error message
-      print('Start date: ', startDate);
-      print('End date:',endDate);
+    var startDate = year + '-01-01';
+    var endDate = year + '-12-31';
+    errorMessage.setValue('');    // Clear any previous error message
+    print('Start date: ', startDate);
+    print('End date:',endDate);
       
-    } else {
-      errorMessage.setValue('Year must be between 2017 and 2023');
-    }
   },
   style: { width: '300px', padding: '0px' }
 });
@@ -2416,8 +2412,11 @@ var runButton = ui.Button({
     label: 'ADD MASK',
     onClick: function() {
         var selectedIndex = indexSelect.getValue();
-        var startDate = startDateBox.getValue();
-        var endDate = endDateBox.getValue();
+
+        var year = yearSelect.getValue();
+        var startDate = year + '-01-01';
+        var endDate = year + '-12-31';
+        print(startDate);
         
         var img = L2_A.filterBounds(region)
                       .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
@@ -2426,7 +2425,6 @@ var runButton = ui.Button({
                       .mean()
                       .clip(regionPuglia);
 
-        var year = startDate.split('-')[0];
         
         var legendProp = addIndexLayer(img, selectedIndex, year);
 
