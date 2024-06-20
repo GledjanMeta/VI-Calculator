@@ -2,15 +2,11 @@
  exports.logo={width:'80%', padding: '10px 10px 10px 10px', aling:'center ',margin: 'auto'};
 
 //button styles
- exports.styleButton ={color: '#ccc', fontWeight: 'bold', textAlign: 'center', border: '0.5px solid #dcdcdc', backgroundColor: '#f3f3f3', padding: '0px',
-                margin: 'auto', fontSize: '15px', width: '60px', height: '30px'};
+exports.styleButton ={color: '#ccc', fontWeight: 'bold', textAlign: 'center', border: '0.5px solid #dcdcdc', backgroundColor: '#f3f3f3', padding: '0px', margin: 'auto', fontSize: '15px', width: '60px', height: '30px'};
 exports.ButtonPrincipal1 =  { fontSize: '20px', textAlign: 'top-center', color: '#000000',padding: '10px', margin: 'auto', width: '185px'};
 exports.ButtonAbout= { fontSize: '20px', textAlign: 'top-center', color: '#000000',padding: '10px', margin: 'auto', width: '150px'};
-exports.HelpGeneral={color: '#000000', fontWeight: 'bold', textAlign: 'top-center', border: '0.5px solid #dcdcdc', padding: '0px',
-                margin: 'auto', fontSize: '15px', width: '45px', height: '30px'};
+exports.HelpGeneral={color: '#000000', fontWeight: 'bold', textAlign: 'top-center', border: '0.5px solid #dcdcdc', padding: '0px', margin: 'auto', fontSize: '15px', width: '45px', height: '30px'};
 exports.closeButton= { fontSize: '26px', position: 'top-left', color: '#000000',padding: '5px', margin: '5px', width: '80px'};
-
-
 
 
 //Widget style
@@ -18,14 +14,12 @@ exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", ba
 exports.styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};//USED
 
 
-
-
 //Textbox style
 exports.styleTexbox1= {color: '#000000', width: '97px'};
 
 
 //label style
-exports.titleWebApp={ fontSize: '20px', fontWeight: 'bold', color:'#3b5703', textAlign: 'center',  margin: 'auto', padding: '0px 30px'}; //USED
+exports.titleWebApp={ fontSize: '20px', fontWeight: 'bold', color:'#3b5703', textAlign: 'center',  margin: 'auto', padding: '80px 30px'}; //USED
 
 
 
