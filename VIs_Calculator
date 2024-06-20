@@ -2130,42 +2130,57 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
   checkboxSud.setValue(selectedCheckbox === 'Sud');
 }
+
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Nord');
     selectedRegion = ulivetiNord;
     print("Nord");
-  }else{
-    updateCheckboxes('');
+  } else {
+    // Only clear if currently selected
+    if (selectedRegion === ulivetiNord) {
+      updateCheckboxes('');
+      selectedRegion = null;
+    }
   }
-  
 });
+
 checkboxCentrale.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Centrale');
-    selectedRegion = ulivetiCentrale; //assegno la mappa da calcolare
+    selectedRegion = ulivetiCentrale;
     print("Centrale");
-
   } else {
-    updateCheckboxes('');
+    // Only clear if currently selected
+    if (selectedRegion === ulivetiCentrale) {
+      updateCheckboxes('');
+      selectedRegion = null;
+    }
   }
 });
+
 checkboxSud.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Sud');
-    selectedRegion = ulivetiLecce; 
+    selectedRegion = ulivetiLecce;
     print('Sud');
   } else {
-    updateCheckboxes('');
+    // Only clear if currently selected
+    if (selectedRegion === ulivetiLecce) {
+      updateCheckboxes('');
+      selectedRegion = null;
+    }
   }
 });
+
 // Create a horizontal panel for checkboxes
 var checkboxPanel = ui.Panel({
   widgets: [checkboxNord, checkboxCentrale, checkboxSud],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: {stretch: 'horizontal'}
 });
+
 
 
 
@@ -2217,7 +2232,7 @@ function handlePoint(pointGeometry) {
   
 
   uliveti.forEach(function(region) {
-    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
+    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1000));
   });
 
   // Evaluate all containment results in a single pass
@@ -2251,20 +2266,17 @@ drawingTools.onDraw(function(event) {
 // Function to remove all markers and layers
 function clearAllMarkers() {
   // Clear any drawn geometries using the drawing tools
-  drawingTools.layers().forEach(function(layer) {
-    drawingTools.layers().remove(layer);
-  });
+  while (drawingTools.layers().length() > 0) {
+    drawingTools.layers().remove(drawingTools.layers().get(0));
+  }
 
   // Remove all layers from the map
-  Map.layers().forEach(function(layer) {
-  Map.layers().remove(layer);
-  });
+  while (Map.layers().length() > 0) {
+    Map.layers().remove(Map.layers().get(0));
+  }
 
-  // Optionally, reset drawing tools
-  drawingTools.setDrawModes(['point']);
-  drawingTools.stop();
-  drawingTools.clear();
 }
+
 
 
 
