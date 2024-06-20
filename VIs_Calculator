@@ -2174,6 +2174,7 @@ var latitude;
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   var geomType = geom.type();
+  print(geomType);
   var pointGeometry;
 
   pointGeometry = ee.Algorithm.If(
@@ -2233,7 +2234,7 @@ function handlePoint(pointGeometry) {
 
 drawingTools.onDraw(function(event) {
   // Continue drawing without stopping the drawing tools
-  handleDrawnGeometries(event.geometry);
+  handleDrawnGeometries(event);
 });
 
 
