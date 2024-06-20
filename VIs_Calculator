@@ -2106,7 +2106,6 @@ var visParams = {
 function addIndexLayer(img, chosenIndex, year) {
     
     var index= visParams[chosenIndex];
-  
     var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);
     Map.add(layer);
     
@@ -2187,8 +2186,7 @@ var openButton = ui.Button({
   style: {position: 'top-left'},
   onClick: function(){
     controlPanel.style().set('shown', true),
-    openButton.style().set('shown', false)
-    
+    openButton.style().set('shown', false);
   }
 });
 
@@ -2204,30 +2202,15 @@ var closeButton = ui.Button({
   style: {textAlign: 'top-center'},
   onClick: function(){
     controlPanel.style().set('shown', false), 
-    openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+    openButton.style().set('shown', true)}
 });
 
 var projectName = ui.Label({value: ' VEGETATION INDICES ', style: style_.titleWebApp});
 
 
+// Label to display error messages
+var errorMessage = ui.Label('', {color: 'red'});
 
-
-
-
-
-
-
-
-
-
-//***************************************************************************************************
-// Function to validate the date input
-function validateDate(inputDate, minDate, maxDate) {
-  var input = ee.Date(inputDate);
-  var min = ee.Date(minDate);
-  var max = ee.Date(maxDate);
-  return input.millis().gte(min.millis()).and(input.millis().lte(max.millis()));
-}
 
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
@@ -2238,14 +2221,13 @@ var data_T = ui.Panel({
   ]
 });
 
-// Label to display error messages
-var errorMessage = ui.Label('', {color: 'red'});
+
 
 // Create a dropdown for the year
 var yearSelect = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
   placeholder: 'Select Year',
-  value: '2023',
+  value: '2017',
   onChange: function(value) {
     var year = parseInt(value, 10);
     var startDate = year + '-01-01';
@@ -2324,10 +2306,6 @@ var indexSelectPlaceholder= ui.Panel({
 
 
 
-
-
-
-
 //************************************************************************************************************
 
 var selectedRegion;  // Variable which contains the selected region
@@ -2373,10 +2351,17 @@ checkboxSud.onChange(function(checked) {
 });
 
 
+//******************************************************************************************
 
 // Variables to store the previously added legend and layer(s)
 var previousLegend = null;
 var previousLayers = [];
+
+
+
+
+
+
 
 // Create a button to run the code and add the layer
 var runButton = ui.Button({
@@ -2388,6 +2373,9 @@ var runButton = ui.Button({
         var endDate = year + '-12-31';
 
         if (selectedIndex && year && selectedRegion) {
+            
+            //Calculate 
+            
             var img = L2_A.filterBounds(region)
                           .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                           .filterDate(startDate, endDate)
