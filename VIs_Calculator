@@ -2187,10 +2187,10 @@ function handleDrawnGeometries(geom) {
         drawingTools.setDrawModes(['point']);
         // Get coordinates of the point
         var coords = geom.coordinates().getInfo();
-        //print('Point Coordinates:', coords);
+        print('Point Coordinates:', coords);
         // Create a point geometry
         pointGeometry = ee.Geometry.Point(coords);
-        //print(pointGeometry);
+        print(pointGeometry);
         //Call handler
         handlePoint(pointGeometry);
         break;
@@ -2203,7 +2203,7 @@ function handleDrawnGeometries(geom) {
         //print('Polygon Coordinates:', coords2);
         // Reduce the polygon to its centroid point
         pointGeometry = geom.centroid();
-        //print(pointGeometry);
+        print(pointGeometry);
         
         //Call handler
         handlePoint(pointGeometry);
@@ -2225,7 +2225,7 @@ function handlePoint(pointGeometry) {
 
   // Define the feature collections and their names
   var uliveti = [
-    {name: 'Nord', collection: ulivetiNord},
+    {name: 'Nord', collection: ulivetiNord2},
     {name: 'Centrale', collection: ulivetiCentrale},
     {name: 'Sud', collection: ulivetiLecce}
   ];
