@@ -1814,14 +1814,6 @@ Map.centerObject(region, 9);
 
 
 
-
-
-
-
-
-
-
-
 //  Imports of other files
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
@@ -2189,65 +2181,59 @@ drawingTools.onDraw(function(event) {
 });
 
 
+
+
+
+var uliveti = [
+  {name: 'Uliveti Nord', collection: ulivetiNord},
+  {name: 'Uliveti Centrale', collection: ulivetiCentrale},
+  {name: 'Uliveti Sud', collection: ulivetiSud}
+];
+
+// Dissolve features within each region
+var dissolvedRegions = uliveti.map(function(region) {
+  return {
+    name: region.name,
+    geometry: region.collection.geometry().dissolve()
+  };
+});
+
+// Set up the drawing tools
+var drawingTools = Map.drawingTools();
+drawingTools.setDrawModes(['point']);
+drawingTools.onDraw(function(event) {
+  handleDrawnGeometries(event.geometry);
+});
+
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
-  if (geom) {  // Check if geometry is defined
-    var geomType = geom.type().getInfo();
+  if (!geom || geom.type().getInfo() !== 'Point') {
+    print('No valid point geometry drawn.');
+    return;
+  }
 
-    if (geomType === 'Point') {
-      // Set the draw modes to include only points
-      drawingTools.setDrawModes(['point']);
-      
-      // Get coordinates of the point
-      var coords = geom.coordinates().getInfo();
-      print('Point Coordinates:', coords);
-      
-      // Create a point geometry
-      var pointGeometry = ee.Geometry.Point(coords);
-      
-      // Define the feature collections and their names
-      var uliveti = [
-        {name: 'Uliveti Nord', collection: ulivetiNord},
-        {name: 'Uliveti Centrale', collection: ulivetiCentrale},
-        {name: 'Uliveti Sud', collection: ulivetiSud}
-      ];
-      
-      // Dissolve features within each region
-      var dissolvedRegions = uliveti.map(function(region) {
-        return {
-          name: region.name,
-          geometry: region.collection.geometry().dissolve()
-        };
-      });
-      
-      // Check if the point is within any of the dissolved regions
-      var isPointWithinAnyRegion = false;
-      dissolvedRegions.forEach(function(region) {
-        var isWithinRegion = region.geometry.contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
-        if (isWithinRegion) {
-          print('Point', coords, 'is within the region:', region.name);
-          isPointWithinAnyRegion = true;
-        }
-      });
-      
-      if (!isPointWithinAnyRegion) {
-        print('Point', coords, 'is outside all regions.');
-      }
+  // Get coordinates of the point
+  var coords = geom.coordinates().getInfo();
+  print('Point Coordinates:', coords);
 
-    } else if (geomType === 'Polygon') {
-      // Get coordinates of the polygon
-      var coords2 = geom.coordinates().getInfo();
-      print('Polygon Coordinates:', coords2);
-      
-      // You can add further processing for polygon geometry here
-      
-    } else {
-      print('Unsupported geometry type:', geomType);
+  // Create a point geometry
+  var pointGeometry = ee.Geometry.Point(coords);
+
+  // Check if the point is within any of the dissolved regions
+  var isPointWithinAnyRegion = false;
+  dissolvedRegions.forEach(function(region) {
+    var isWithinRegion = region.geometry.contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+    if (isWithinRegion) {
+      print('Point', coords, 'is within the region:', region.name);
+      isPointWithinAnyRegion = true;
     }
-  } else {
-    print('No geometry drawn.');
+  });
+
+  if (!isPointWithinAnyRegion) {
+    print('Point', coords, 'is outside all regions.');
   }
 }
+
 
 
 
