@@ -2415,6 +2415,7 @@ var controlPanel = ui.Panel({
     widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, runButton, editSelection],
     style: {
         width: '400px',
+        margin: 'auto',
         position: 'top-left',
         padding: '5px',
         shown: true,    // Initially shown
