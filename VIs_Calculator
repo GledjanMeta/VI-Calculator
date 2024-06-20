@@ -2389,7 +2389,7 @@ function addGraphs(year, selectedRegion) {
 
   //*************************************************** CHART 2 **********************************
   var chart2 = ui.Chart.image.series({
-    imageCollection: img.select([ 'TVI','MTVI', 'SAVI','OSAVI','SAVI2','MSAVI' 'EVI', 'EVI2', 'GDVI','LSWI']),
+    imageCollection: img.select([ 'TVI','MTVI', 'SAVI','OSAVI','SAVI2','MSAVI', 'EVI', 'EVI2', 'GDVI','LSWI']),
     region: ROI,
     reducer: ee.Reducer.mean(),
     scale: 1000,        // Adjust scale as needed
