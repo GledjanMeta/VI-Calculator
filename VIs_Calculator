@@ -1808,11 +1808,31 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ulivetiLecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia_South"),
     imageVisParam = {"opacity":1,"bands":["RVI"],"min":0.4,"max":15,"palette":["f5f5f5","f0fff0","90ee90","8fbc8f","66cdaa","5f9ea0","008080","2f4f4f","191970","000080"]};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-
-
-          
 // Center the map on the ROI
 Map.centerObject(region, 9);
+//  Imports of other files
+var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
+var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
+var St = require('users/InifapCenidRaspa/VICAL:Style');
+var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
+
+
+/* Sentinel-2 Level-2A Bands:
+B1:  Coastal aerosol              (443 nm)
+B2:  Blue                         (490 nm)
+B3:  Green                        (560 nm)
+B4:  Red                          (665 nm)
+B5:  Vegetation red edge 1        (705 nm)
+B6:  Vegetation red edge 2        (740 nm)
+B7:  Vegetation red edge 3        (783 nm)
+B8:  Near infrared (NIR)          (842 nm)
+B8A: Vegetation red edge 4        (865 nm)
+B9:  Water vapor                  (945 nm)
+B10: Cirrus                       (1375 nm)
+B11: Shortwave infrared (SWIR) 1  (1610 nm)
+B12: Shortwave infrared (SWIR) 2  (2190 nm)
+*/
+
 
 
 //=======================================================
@@ -1824,6 +1844,7 @@ var debug = ui.url.get('debug', true);
 drawingTools.setShown(true);
 // Set the draw modes to include both points and polygons
 drawingTools.setDrawModes(['point', 'polygon']);
+
 
 /*
 
@@ -1921,11 +1942,6 @@ var clearButton = ui.Button({
 // Import tools, styles and images
 //==========================================================
 //Se importa el documento donde se tienen todas las imagenes 
-var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
-var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
-var St = require('users/InifapCenidRaspa/VICAL:Style');
-
-var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 
 
 
@@ -1933,21 +1949,7 @@ var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 
 
 
-/* Sentinel-2 Level-2A Bands:
-B1:  Coastal aerosol              (443 nm)
-B2:  Blue                         (490 nm)
-B3:  Green                        (560 nm)
-B4:  Red                          (665 nm)
-B5:  Vegetation red edge 1        (705 nm)
-B6:  Vegetation red edge 2        (740 nm)
-B7:  Vegetation red edge 3        (783 nm)
-B8:  Near infrared (NIR)          (842 nm)
-B8A: Vegetation red edge 4        (865 nm)
-B9:  Water vapor                  (945 nm)
-B10: Cirrus                       (1375 nm)
-B11: Shortwave infrared (SWIR) 1  (1610 nm)
-B12: Shortwave infrared (SWIR) 2  (2190 nm)
-*/
+
 
 
 
