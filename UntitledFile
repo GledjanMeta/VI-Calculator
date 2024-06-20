@@ -52,7 +52,12 @@ var longitude;
 var latitude;
 
 
-// Initialize the drawing tools
+var drawingTools = Map.drawingTools();
+Map.drawingTools().setLinked(false);
+var debug = ui.url.get('debug', true);
+drawingTools.setShown(true);
+
+// Set the draw modes to include both points and polygons in the MAP
 drawingTools.setDrawModes(['point', 'polygon']);
 
 // Function to handle drawn geometries
@@ -92,7 +97,7 @@ function handleDrawnGeometries(geom) {
 function handlePoint(pointGeometry) {
   // Check if the point is within the uliveti region
   var coords = pointGeometry.coordinates().getInfo();
-  var isWithinRegion = ulivetiCollection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+  var isWithinRegion = predefinedGeometry.contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
   
   if (isWithinRegion) {
     longitude = coords[0];
@@ -105,7 +110,7 @@ function handlePoint(pointGeometry) {
 
 // Listen for drawing events
 drawingTools.onDraw(function (event) {
-  handleDrawnGeometries(event.geometry);
+  handleDrawnGeometries(event);
 });
 
 // Function to check if a point is within the predefined rectangle
