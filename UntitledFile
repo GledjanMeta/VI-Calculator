@@ -17,6 +17,7 @@ var latitude;
 
 
 // Initialize the drawing tools
+drawingTools.setDrawModes(['point', 'polygon']);
 
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
