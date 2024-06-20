@@ -1817,24 +1817,6 @@ var St = require('users/InifapCenidRaspa/VICAL:Style');
 var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 
 
-/* Sentinel-2 Level-2A Bands:
-B1:  Coastal aerosol              (443 nm)
-B2:  Blue                         (490 nm)
-B3:  Green                        (560 nm)
-B4:  Red                          (665 nm)
-B5:  Vegetation red edge 1        (705 nm)
-B6:  Vegetation red edge 2        (740 nm)
-B7:  Vegetation red edge 3        (783 nm)
-B8:  Near infrared (NIR)          (842 nm)
-B8A: Vegetation red edge 4        (865 nm)
-B9:  Water vapor                  (945 nm)
-B10: Cirrus                       (1375 nm)
-B11: Shortwave infrared (SWIR) 1  (1610 nm)
-B12: Shortwave infrared (SWIR) 2  (2190 nm)
-*/
-
-
-
 //=======================================================
 //Drawing Tools
 //=======================================================
@@ -1842,111 +1824,9 @@ var drawingTools = Map.drawingTools();
 Map.drawingTools().setLinked(false);
 var debug = ui.url.get('debug', true);
 drawingTools.setShown(true);
-// Set the draw modes to include both points and polygons
+
+// Set the draw modes to include both points and polygons in the MAP
 drawingTools.setDrawModes(['point', 'polygon']);
-
-
-/*
-
-
-
-// Initialize lists to store points and polygons
-var points = [];
-var polygons = [];
-
-// Initialize variables to store running sums of latitudes and longitudes
-var sumLat = 0;
-var sumLon = 0;
-
-// Function to handle drawn geometries
-function handleDrawnGeometries(geom) {
-  if (geom) {  // Check if geometry is defined
-
-    if (geom.type().getInfo() === 'Point') {
-      var coords = geom.coordinates().getInfo();
-      points.push(coords);
-      
-      // Update running sums
-      sumLat += coords[1];
-      sumLon += coords[0];
-
-      // Calculate the mean of all points
-      var meanLat = sumLat / points.length;
-      var meanLon = sumLon / points.length;
-      var meanPoint = [meanLon, meanLat];
-
-      // Check if the mean point is within the region
-      var meanPointGeometry = ee.Geometry.Point(meanPoint);
-      var isMeanWithinRegion = geometry11.contains(meanPointGeometry, ee.ErrorMargin(1)).getInfo();
-      if (isMeanWithinRegion) {
-        print('Mean point', meanPoint, 'is within the region.');
-      } else {
-        print('Mean point', meanPoint, 'is outside the region.');
-      }
-
-    } else if (geom.type().getInfo() === 'Polygon') {
-      var coords2 = geom.coordinates().getInfo();
-      polygons.push(coords2);
-    }
-
-    print('Selected points:', points);
-    print('Selected polygons:', polygons);
-  } else {
-    print('No geometry drawn.');
-  }
-}
-
-
-
-
-// Add a listener for when new geometries are drawn
-drawingTools.onDraw(function(event) {
-  handleDrawnGeometries(event);
-  // Continue drawing without stopping the drawing tools
-});
-
-
-// Start drawing in point mode by default
-drawingTools.setShape('point');
-drawingTools.draw();
-
-// Optionally, add a button to clear all drawn geometries
-var clearButton = ui.Button({
-  label: 'Clear Geometries',
-  onClick: function() {
-    drawingTools.layers().forEach(function(layer) {
-      drawingTools.layers().remove(layer);
-    });
-    points = [];
-    polygons = [];
-    print('Selected points:', points);
-    print('Selected polygons:', polygons);
-  }
-});
-
-
-*/
-
-
-
-
-
-
-
-
-
-
-
-
-//=========================================================*******************************************************************
-// Import tools, styles and images
-//==========================================================
-//Se importa el documento donde se tienen todas las imagenes 
-
-
-
-
-
 
 
 
@@ -2102,61 +1982,6 @@ var visParams = {
 
 
 
-// Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(img, chosenIndex, year) {
-    
-    var index= visParams[chosenIndex];
-    var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);
-    Map.add(layer);
-    
-    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
-
-    // Variable which conatins the title of the Legend
-    var legendTitle = ui.Label({
-      value: "Legend " + chosenIndex,
-      style: {fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0',padding: '10px'}
-    });
-    var colorBar = ui.Thumbnail({
-      image: ee.Image.pixelLonLat().select(0),
-      params: {
-        bbox: [0, 0, 1, 0.1],
-        dimensions: '300x10',
-        format: 'png',
-        min: 0,
-        max: 1,
-        palette: index.palette
-      },
-      style: {stretch: 'horizontal', margin: '0 8px'}
-    });
-    var legendLabels = ui.Panel({
-      widgets: [
-        ui.Label(index.min.toString(), {margin: '4px 8px'}),
-        ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-        ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-        ui.Label(((index.min + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-        ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-        ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
-        ui.Label(index.max.toString(), {margin: '4px 8px'})
-      ],
-      layout: ui.Panel.Layout.flow('horizontal')
-    });
-
-    //returns the properties of the legend
-    return [legendTitle, colorBar, legendLabels];
-}
-
-
-
-
-
-
-// Create a panel to hold the legend.
-var legend = ui.Panel({
-  style: {
-    position: 'bottom-right',
-    padding: '18px 50px'
-  }
-});
 
 
 
@@ -2200,13 +2025,12 @@ var closeButton = ui.Button({
     controlPanel.style().set('shown', false), 
     openButton.style().set('shown', true)}
 });
-
 var projectName = ui.Label({value: ' VEGETATION INDICES ', style: style_.titleWebApp});
 
+//***********************************************************************************************
 
 // Label to display error messages
 var errorMessage = ui.Label('', {color: 'red'});
-
 
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
@@ -2216,9 +2040,6 @@ var data_T = ui.Panel({
     ui.Label({ value: 'Select Period', style: style_.styleWiget })
   ]
 });
-
-
-
 // Create a dropdown for the year
 var yearSelect = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
@@ -2235,11 +2056,8 @@ var yearSelect = ui.Select({
   },
   style: { width: '300px', padding: '0px' }
 });
-
-
 //year label
 var yearLabel = ui.Label({value: 'Year:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
-
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
   widgets: [yearLabel, yearSelect, errorMessage],
@@ -2258,9 +2076,6 @@ var index_T= ui.Panel({
   widgets:
     [ui.Label({ value:'Select Vegetation Index to Calculate', style: style_.styleWiget}),]
 });
-
-
-
 // Create the dropdown for selecting indices
 var indexSelect = ui.Select({
     items: [ 
@@ -2288,17 +2103,12 @@ var indexSelect = ui.Select({
     style: {width: '300px', padding: '0px'}
 
 }); 
-
 var VIsLabel = ui.Label({value: 'VI Index:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
-
 var indexSelectPlaceholder= ui.Panel({
       widgets: [VIsLabel, indexSelect],
       layout: ui.Panel.Layout.flow('vertical'),
       style: {position: 'top-center', padding: '10px'},
   });
-
-
-
 
 
 
@@ -2317,7 +2127,6 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
   checkboxSud.setValue(selectedCheckbox === 'Sud');
 }
-
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function(checked) {
   if (checked) {
@@ -2345,39 +2154,84 @@ checkboxSud.onChange(function(checked) {
     updateCheckboxes('');
   }
 });
+// Create a horizontal panel for checkboxes
+var checkboxPanel = ui.Panel({
+  widgets: [checkboxNord, checkboxCentrale, checkboxSud],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: {stretch: 'horizontal'}
+});
+
 
 
 //******************************************************************************************
 
-// Variables to store the previously added legend and layer(s)
-var previousLegend = null;
-var previousLayers = [];
+
+// Create a panel to hold the legend.
+var legend = ui.Panel({
+  style: {
+    position: 'bottom-right',
+    padding: '18px 50px'
+  }
+});
 
 
+// Function to add a specific layer to the map based on the chosen index
+function addIndexLayer(chosenIndex, year, selectedRegion) {
+    
+    var index= visParams[chosenIndex];
+    var startDate = year + '-01-01';
+    var endDate = year + '-12-31';
+    
+    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
 
-
-
-
-
-// Create a button to run the code and add the layer
-var runButton = ui.Button({
-    label: 'ADD MASK',
-    onClick: function() {
-        var selectedIndex = indexSelect.getValue();
-        var year = yearSelect.getValue();
-        var startDate = year + '-01-01';
-        var endDate = year + '-12-31';
-
-        if (selectedIndex && year && selectedRegion) {
-            
-            //Calculate 
-            
-            var img = L2_A.filterBounds(region)
+   
+    
+    var img = L2_A.filterBounds(region)
                           .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                           .filterDate(startDate, endDate)
                           .map(vegetationIndices)
                           .mean()
                           .clip(selectedRegion);
+
+
+             // Variable which conatins the title of the Legend
+    var legendTitle = ui.Label({
+      value: "Legend " + chosenIndex,
+      style: {fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0',padding: '10px'}
+    });
+    var colorBar = ui.Thumbnail({
+      image: ee.Image.pixelLonLat().select(0),
+      params: {
+        bbox: [0, 0, 1, 0.1],
+        dimensions: '300x10',
+        format: 'png',
+        min: 0,
+        max: 1,
+        palette: index.palette
+      },
+      style: {stretch: 'horizontal', margin: '0 8px'}
+    });
+    var legendLabels = ui.Panel({
+      widgets: [
+        ui.Label(index.min.toString(), {margin: '4px 8px'}),
+        ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+        ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+        ui.Label(((index.min + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+        ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+        ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), {margin: '4px 8px', textAlign: 'center', stretch: 'horizontal'}),
+        ui.Label(index.max.toString(), {margin: '4px 8px'})
+      ],
+      layout: ui.Panel.Layout.flow('horizontal')
+    });
+            
+            
+    legend.add(legendTitle);legend.add(colorBar);legend.add(legendLabels);
+   var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);
+    Map.add(layer);
+
+
+
+
 
             // Remove the previous legend and layers if they exist
             if (previousLegend) {
@@ -2402,6 +2256,39 @@ var runButton = ui.Button({
             // Store the current legend and layers as the previous ones
             previousLegend = legend;
             previousLayers.push(ui.Map.Layer(img, visParams[selectedIndex], selectedIndex + ' ' + year));
+    
+}
+
+
+
+
+
+
+
+
+
+
+// Variables to store the previously added legend and layer(s)
+var previousLegend = null;
+var previousLayers = [];
+
+
+
+
+
+
+// Create a button to run the code and add the layer
+var runButton = ui.Button({
+    label: 'ADD MASK',
+    onClick: function() {
+        var selectedIndex = indexSelect.getValue();
+        var year = yearSelect.getValue();
+
+        if (selectedIndex && year && selectedRegion) {
+            
+            //Calculate function
+            addIndexLayer(selectedIndex, year, selectedRegion);
+            
 
             errorMessage.setValue(''); // Clear any previous error message
 
@@ -2423,12 +2310,7 @@ var runButton = ui.Button({
 
 
 
-// Create a horizontal panel for checkboxes
-var checkboxPanel = ui.Panel({
-  widgets: [checkboxNord, checkboxCentrale,checkboxSud],
-  layout: ui.Panel.Layout.flow('horizontal'),
-  style: {stretch: 'horizontal'}
-});
+
 
 
 
@@ -2523,10 +2405,104 @@ Map.centerObject(region, 9);
 Map.setOptions('Hybrid');
 
 
+/* Sentinel-2 Level-2A Bands:
+B1:  Coastal aerosol              (443 nm)
+B2:  Blue                         (490 nm)
+B3:  Green                        (560 nm)
+B4:  Red                          (665 nm)
+B5:  Vegetation red edge 1        (705 nm)
+B6:  Vegetation red edge 2        (740 nm)
+B7:  Vegetation red edge 3        (783 nm)
+B8:  Near infrared (NIR)          (842 nm)
+B8A: Vegetation red edge 4        (865 nm)
+B9:  Water vapor                  (945 nm)
+B10: Cirrus                       (1375 nm)
+B11: Shortwave infrared (SWIR) 1  (1610 nm)
+B12: Shortwave infrared (SWIR) 2  (2190 nm)
+*/
 
 
 
 
+/*
 
+
+
+// Initialize lists to store points and polygons
+var points = [];
+var polygons = [];
+
+// Initialize variables to store running sums of latitudes and longitudes
+var sumLat = 0;
+var sumLon = 0;
+
+// Function to handle drawn geometries
+function handleDrawnGeometries(geom) {
+  if (geom) {  // Check if geometry is defined
+
+    if (geom.type().getInfo() === 'Point') {
+      var coords = geom.coordinates().getInfo();
+      points.push(coords);
+      
+      // Update running sums
+      sumLat += coords[1];
+      sumLon += coords[0];
+
+      // Calculate the mean of all points
+      var meanLat = sumLat / points.length;
+      var meanLon = sumLon / points.length;
+      var meanPoint = [meanLon, meanLat];
+
+      // Check if the mean point is within the region
+      var meanPointGeometry = ee.Geometry.Point(meanPoint);
+      var isMeanWithinRegion = geometry11.contains(meanPointGeometry, ee.ErrorMargin(1)).getInfo();
+      if (isMeanWithinRegion) {
+        print('Mean point', meanPoint, 'is within the region.');
+      } else {
+        print('Mean point', meanPoint, 'is outside the region.');
+      }
+
+    } else if (geom.type().getInfo() === 'Polygon') {
+      var coords2 = geom.coordinates().getInfo();
+      polygons.push(coords2);
+    }
+
+    print('Selected points:', points);
+    print('Selected polygons:', polygons);
+  } else {
+    print('No geometry drawn.');
+  }
+}
+
+
+
+
+// Add a listener for when new geometries are drawn
+drawingTools.onDraw(function(event) {
+  handleDrawnGeometries(event);
+  // Continue drawing without stopping the drawing tools
+});
+
+
+// Start drawing in point mode by default
+drawingTools.setShape('point');
+drawingTools.draw();
+
+// Optionally, add a button to clear all drawn geometries
+var clearButton = ui.Button({
+  label: 'Clear Geometries',
+  onClick: function() {
+    drawingTools.layers().forEach(function(layer) {
+      drawingTools.layers().remove(layer);
+    });
+    points = [];
+    polygons = [];
+    print('Selected points:', points);
+    print('Selected polygons:', polygons);
+  }
+});
+
+
+*/
 
 
