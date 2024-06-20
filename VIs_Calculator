@@ -2382,8 +2382,8 @@ function addGraphs(year, selectedRegion) {
                 .map(vegetationIndices);
 
 
-  var simplifiedROI = selectedRegion.geometry().simplify(1000); // Adjust tolerance as needed
-  /*var chart = ui.Chart.image.series({
+  /*var simplifiedROI = selectedRegion.geometry().simplify(1000); // Adjust tolerance as needed
+  var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
     reducer: ee.Reducer.mean(),
@@ -2394,11 +2394,11 @@ function addGraphs(year, selectedRegion) {
    // Create a chart using ui.Chart.image.regions
   var chart = ui.Chart.image.regions({
     image: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
-    regions: regions,                // Use the defined regions
-    reducer: ee.Reducer.mean(),      // Use mean reducer
+    regions: selectedRegion,                // Use the defined regions
+    reducer: ee.Reducer.mean(),      // Use mean reducer  //ee.Reducer.first()
     scale: 100,                      // Adjust the scale to your needs
     seriesProperty: 'label',         // Property to label different series
-    xProperty: 'system:time_start'   // Property to use for x-axis (time)
+    xLabels: 'system:time_start'   // Property to use for x-axis (time)
   }).setChartType('LineChart'); 
 
 
