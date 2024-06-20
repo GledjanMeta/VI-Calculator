@@ -2362,7 +2362,7 @@ var indexSelectPlaceholder= ui.Panel({
 
 //************************************************************************************************************
 
-var regionPuglia;  // Variable which contains the selected region
+var selectedRegion;  // Variable which contains the selected region
 
 // Create checkboxes
 var checkboxNord = ui.Checkbox({ label: 'Uliveti Nord', value: false, style: { color: '#1a791a', fontWeight: 'bold'}});
@@ -2380,7 +2380,7 @@ function updateCheckboxes(selectedCheckbox) {
 checkboxNord.onChange(function(checked) {
   if (checked) {
   updateCheckboxes('Nord');
-  regionPuglia = ulivetiNord;
+  selectedRegion = ulivetiNord;
   print("Nord");
   }else {
   updateCheckboxes('');
@@ -2390,7 +2390,7 @@ checkboxNord.onChange(function(checked) {
 checkboxCentrale.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Centrale');
-    regionPuglia = ulivetiCentrale; //assegno la mappa da calcolare
+    selectedRegion = ulivetiCentrale; //assegno la mappa da calcolare
   } else {
     updateCheckboxes('');
   }
@@ -2398,7 +2398,7 @@ checkboxCentrale.onChange(function(checked) {
 checkboxSud.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Sud');
-    regionPuglia = ulivetiLecce; 
+    selectedRegion = ulivetiLecce; 
   } else {
     updateCheckboxes('');
   }
@@ -2411,19 +2411,20 @@ checkboxSud.onChange(function(checked) {
 var runButton = ui.Button({
     label: 'ADD MASK',
     onClick: function() {
+      
+      
         var selectedIndex = indexSelect.getValue();
-
         var year = yearSelect.getValue();
         var startDate = year + '-01-01';
         var endDate = year + '-12-31';
         print(startDate);
-        
+        if(selectedIndex && year && selectedRegion){
         var img = L2_A.filterBounds(region)
                       .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                       .filterDate(startDate, endDate)
                       .map(vegetationIndices)
                       .mean()
-                      .clip(regionPuglia);
+                      .clip(selectedRegion);
 
         
         var legendProp = addIndexLayer(img, selectedIndex, year);
@@ -2433,6 +2434,12 @@ var runButton = ui.Button({
                 legend.add(value);
             });
         }
+        
+       errorMessage.setValue(''); // Clear any previous error message
+        
+      }else{
+         errorMessage.setValue('You must select the year,place,vi');
+      }
     }
 });
 
