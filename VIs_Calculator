@@ -2454,7 +2454,7 @@ function addGraphs(year, selectedRegion) {
   
   chartPanel.add(chart);
   chartPanel.add(chart2)
-  ui.root.insert(0, chartPanel);
+  ui.root.insert(5, chartPanel);
  isFirstExecutionChart = false;
 }
 
