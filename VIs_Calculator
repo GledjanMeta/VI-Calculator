@@ -2209,7 +2209,7 @@ function handleDrawnGeometries(geom) {
 function handlePoint(pointGeometry) {
   // Define the feature collections and their names
   var uliveti = [
-    {name: 'Nord', collection: ulivetiNord2},
+    {name: 'Nord', collection: ulivetiNord},
     {name: 'Centrale', collection: ulivetiCentrale},
     {name: 'Sud', collection: ulivetiLecce}
   ];
