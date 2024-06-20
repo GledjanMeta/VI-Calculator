@@ -1810,6 +1810,21 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
           
 // Center the map on the ROI
 Map.centerObject(region, 9);
@@ -1925,7 +1940,7 @@ var clearButton = ui.Button({
 //Se importa el documento donde se tienen todas las imagenes 
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
-var St = require('users/InifapCenidRaspa/VICAL:Style');
+var St = require('users/GlediMMeta/ImageprocessingProject:Style');
 
 
 
@@ -2025,6 +2040,18 @@ var vegetationIndices = function(img) {
         .addBands(LSWI)
         .addBands(NDWI);
 };
+
+
+
+
+
+
+
+
+
+
+
+
 
 // Define visualization parameters for each index
 var visParams = {
