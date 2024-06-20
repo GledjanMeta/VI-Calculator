@@ -2222,7 +2222,7 @@ function handlePoint(pointGeometry) {
   
 
   uliveti.forEach(function(region) {
-    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(10000));
+    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry); //ee.ErrorMargin(0.1)
   });
 
   // Evaluate all containment results in a single pass
