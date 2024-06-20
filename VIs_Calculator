@@ -2196,17 +2196,22 @@ var legend = ui.Panel({
 
 
 
+
+
+
 // ===============================================================================
 // 4. Panel Section
 // ===============================================================================
 
-var ImgButton = ui.Button({ //boton para ubicación del usuario
+//Button that gets our position in real time 
+var positionButton = ui.Button({ 
   label: 'Get Current Position',
   imageUrl: St.IconName('my_location'),
   onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
 });
 
 
+//Button that opens the panel
 var openButton = ui.Button({
   label: 'Open Panel',
   imageUrl: St.IconName('launch'),
@@ -2215,14 +2220,17 @@ var openButton = ui.Button({
     controlPanel.style().set('shown', true),
     openButton.style().set('shown', false)
     
-  }//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+  }
 });
+
+
+
 
 // Create a button to close the panel
 var closeButton = ui.Button({
   label: 'close Panel',
   imageUrl: St.IconName('minimize'),
-  style: {textAlign: 'top-center'},
+  style: {textAlign: 'top-right'},
   onClick: function(){
     controlPanel.style().set('shown', false), 
     openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
@@ -2481,6 +2489,11 @@ var controlPanel = ui.Panel({
 
 
 
+
+
+
+
+
 // Add the control panel to the map
 
 
@@ -2497,7 +2510,7 @@ var titulo = ui.Label({value:'Draw the polygons of the agricultural area using t
 titulo.style().set('position', 'bottom-center');
 
 //Creamos un botón de ubicacion 
-Map.add(ImgButton)
+Map.add(positionButton)
 Map.add(openButton)
 openButton.style().set('shown', false)
 Map.add(titulo);
