@@ -2211,31 +2211,34 @@ function handlePoint(pointGeometry) {
     {name: 'Sud', collection: ulivetiLecce}
   ];
 
-  // Get the coordinates of the point
-  var coords = pointGeometry.coordinates();
-
-  // Check if the point is within any of the uliveti regions
-  var checkRegions = uliveti.map(function(region) {
-    return region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+  // Combine all uliveti collections into a single multi-region geometry
+  var combinedGeometry = ee.Geometry.MultiPolygon([]);
+  uliveti.forEach(function(region) {
+    combinedGeometry = combinedGeometry.union(region.collection.geometry());
   });
 
-  // Evaluate the results
-  var isPointWithinAnyRegion = false;
-  var coordsList = coords.getInfo();
+  // Check if the point is within the combined geometry
+  var isWithinCombined = combinedGeometry.contains(pointGeometry, ee.ErrorMargin(1));
 
-  checkRegions.forEach(function(isWithinRegion, index) {
-    if (isWithinRegion) {
-      isPointWithinAnyRegion = true;
-      longitude = coordsList[0];
-      latitude = coordsList[1];
-      print('Point', [longitude, latitude], 'is within the region:', uliveti[index].name);
-      updateCheckboxes(uliveti[index].name);
+  isWithinCombined.evaluate(function(withinCombined) {
+    var coords = pointGeometry.coordinates().getInfo();
+    longitude = coords[0];
+    latitude = coords[1];
+
+    if (withinCombined) {
+      uliveti.forEach(function(region) {
+        var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
+        isWithinRegion.evaluate(function(result) {
+          if (result) {
+            print('Point', coords, 'is within the region:', region.name);
+            updateCheckboxes(region.name);
+          }
+        });
+      });
+    } else {
+      print('Point', coords, 'is outside all regions.');
     }
   });
-
-  if (!isPointWithinAnyRegion) {
-    print('Point', coordsList, 'is outside all regions.');
-  }
 }
 
 drawingTools.onDraw(function(event) {
