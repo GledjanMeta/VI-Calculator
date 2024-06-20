@@ -19,7 +19,7 @@ exports.styleTexbox1= {color: '#000000', width: '97px'};
 
 
 //label style
-exports.titleWebApp={ fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5703", color: "#ffffff", textAlign: 'center',  margin: 'auto', padding: '10px 30px 30px 1px'}; //USED
+exports.titleWebApp={ fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5703", color: "#ffffff", textAlign: 'center',  margin: 'auto'}; //USED
 
 
 
