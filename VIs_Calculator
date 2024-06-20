@@ -1830,7 +1830,7 @@ var debug = ui.url.get('debug', true);
 drawingTools.setShown(true);
 
 // Set the draw modes to include both points and polygons in the MAP
-drawingTools.setDrawModes(['point', 'polygon']);
+drawingTools.setDrawModes(['point', 'polygon', 'rectangle']);
 
 
 
