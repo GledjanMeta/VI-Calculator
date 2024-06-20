@@ -2181,9 +2181,8 @@ function handleDrawnGeometries(geom) {
     case 'Point':
       // Set the draw modes to include only points
       drawingTools.setDrawModes(['point']);
-      // Create a point geometry
+      // Use the point geometry directly
       pointGeometry = geom;
-      print('Point Geometry:', pointGeometry);
       // Call handler
       handlePoint(pointGeometry);
       break;
@@ -2193,7 +2192,6 @@ function handleDrawnGeometries(geom) {
       drawingTools.setDrawModes(['polygon']);
       // Reduce the polygon to its centroid point
       pointGeometry = geom.centroid();
-      print('Centroid Geometry:', pointGeometry);
       // Call handler
       handlePoint(pointGeometry);
       break;
@@ -2211,31 +2209,30 @@ function handlePoint(pointGeometry) {
     {name: 'Sud', collection: ulivetiLecce}
   ];
 
-  // Combine all uliveti collections into a single multi-region geometry
-  var combinedGeometry = ee.Geometry.MultiPolygon([]);
+  // Get the coordinates of the point
+  var coords = pointGeometry.coordinates().getInfo();
+
+  // Create a dictionary to hold the region names and their containment results
+  var containmentResults = {};
+
   uliveti.forEach(function(region) {
-    combinedGeometry = combinedGeometry.union(region.collection.geometry());
+    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
   });
 
-  // Check if the point is within the combined geometry
-  var isWithinCombined = combinedGeometry.contains(pointGeometry, ee.ErrorMargin(1));
-
-  isWithinCombined.evaluate(function(withinCombined) {
-    var coords = pointGeometry.coordinates().getInfo();
-    longitude = coords[0];
-    latitude = coords[1];
-
-    if (withinCombined) {
-      uliveti.forEach(function(region) {
-        var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
-        isWithinRegion.evaluate(function(result) {
-          if (result) {
-            print('Point', coords, 'is within the region:', region.name);
-            updateCheckboxes(region.name);
-          }
-        });
-      });
-    } else {
+  // Evaluate all containment results in a single pass
+  ee.Dictionary(containmentResults).evaluate(function(results) {
+    var isPointWithinAnyRegion = false;
+    for (var regionName in results) {
+      if (results[regionName]) {
+        isPointWithinAnyRegion = true;
+        longitude = coords[0];
+        latitude = coords[1];
+        print('Point', [longitude, latitude], 'is within the region:', regionName);
+        updateCheckboxes(regionName);
+        break;
+      }
+    }
+    if (!isPointWithinAnyRegion) {
       print('Point', coords, 'is outside all regions.');
     }
   });
@@ -2243,7 +2240,7 @@ function handlePoint(pointGeometry) {
 
 drawingTools.onDraw(function(event) {
   // Continue drawing without stopping the drawing tools
-  handleDrawnGeometries(event);
+  handleDrawnGeometries(event.geometry);
 });
 
 
