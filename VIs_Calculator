@@ -1811,10 +1811,6 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     containmentResults = {};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
-
-
-
-
 //  Imports of other files
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
@@ -1997,13 +1993,25 @@ var openButton = ui.Button({
 var closeButton = ui.Button({
   label: 'close Panel',
   imageUrl: St.IconName('minimize'),
-  style: { textAlign: 'top-center' },
+  style: { textAlign: 'top-left' },
   onClick: function () {
     controlPanel.style().set('shown', false),
-      openButton.style().set('shown', true);
+    openButton.style().set('shown', true);
   }
 });
 var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: style_.titleWebApp });
+
+
+
+// Create a horizontal panel for minimize and Title
+var minTitle_placeholder = ui.Panel({
+  widgets: [closeButton, projectName],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal' }
+});
+
+
+
 
 //***********************************************************************************************
 
@@ -2622,19 +2630,10 @@ var valC1 = ui.Panel({
 
 
 
-
-
-
-
-
-
-
-
-
 //******************************************************************************************
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, buttonsPanel, editSelection],
+  widgets: [minTitle_placeholder, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, buttonsPanel, editSelection],
   style: {
     width: '400px',
     margin: 'auto',
