@@ -2418,7 +2418,8 @@ var controlPanel = ui.Panel({
         position: 'top-left',
         padding: '5px',
         shown: true,    // Initially shown
-        height: '100%'
+        height: '100%',
+        border: '4px solid #3b5703',
     }
 });
 
