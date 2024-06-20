@@ -1830,7 +1830,7 @@ var debug = ui.url.get('debug', true);
 drawingTools.setShown(true);
 
 // Set the draw modes to include both points and polygons in the MAP
-drawingTools.setDrawModes(['point', 'polygon']);
+drawingTools.setDrawModes(['point', 'rectangle']);
 
 
 
@@ -2185,7 +2185,7 @@ function handleDrawnGeometries(geom) {
     switch (geomType) {
       case 'Point':
         // Set the draw modes to include only points
-        drawingTools.setDrawModes(['']);
+        drawingTools.setDrawModes(['point']);
         // Get coordinates of the point
         var coords = geom.coordinates().getInfo();
         print('Point Coordinates:', coords);
@@ -2197,12 +2197,12 @@ function handleDrawnGeometries(geom) {
         handlePoint(pointGeometry);
         break;
       
-      case 'Polygon':
+      case 'Rectangle':
         // Set the draw modes to include only polygons
-        drawingTools.setDrawModes(['polygon']);
+        drawingTools.setDrawModes(['rectangle']);
         // Get coordinates of the polygon
         var coords2 = geom.coordinates().getInfo();
-        print('Polygon Coordinates:', coords2);
+        print('Rectangle Coordinates:', coords2);
         // Reduce the polygon to its centroid point
         pointGeometry = geom.centroid();
         print(pointGeometry);
