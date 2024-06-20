@@ -2655,5 +2655,5 @@ Map.add(titulo);
 Map.add(site_puglia);
 //Map.centerObject(region, 9);
 //Map.centerObject(region, 9); // Center the map on the ROI
-//Map.setOptions('Hybrid');   //Makes the Map Satellite mode
+Map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
