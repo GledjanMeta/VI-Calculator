@@ -2248,6 +2248,8 @@ function handlePoint(pointGeometry) {
   
   // Check if the point is within any of the uliveti regions
   var isPointWithinAnyRegion = false;
+  var coords = pointGeometry.coordinates().getInfo();
+
   uliveti.forEach(function(region) {
     var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
     if (isWithinRegion) {
@@ -2261,7 +2263,7 @@ function handlePoint(pointGeometry) {
   });
   
   if (!isPointWithinAnyRegion) {
-    print('Point', coords, 'is outside all regions.');
+    print('Point',coords, 'is outside all regions.');
   }
 }
 
