@@ -2261,7 +2261,7 @@ var chartPanel = ui.Panel({
     position: 'top-right',
     padding: '10px',
     backgroundColor: 'lightgray',
-    shown: false,    // Initially shown
+    shown: false,    // Initially closed
     height: '100%',
     border: '3px solid #3b5703',
   }
