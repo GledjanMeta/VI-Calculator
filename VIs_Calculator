@@ -2432,6 +2432,9 @@ function addGraphs(year, selectedRegion) {
   
     chartArea: {backgroundColor: 'EBEBEB'}   
   });
+  
+  
+  return [chart, chart2]
  
 }
 
@@ -2476,7 +2479,9 @@ var graphButton = ui.Button({
 
         if (year && selectedRegion) {
             //Calculate function
-            addGraphs(year, selectedRegion);
+            [chart, chart2] = addGraphs(year, selectedRegion);
+            print(chart);
+            print(chart2);
             errorMessage.setValue(''); // Clear any previous error message
 
         } else {
