@@ -2178,11 +2178,10 @@ var legend = ui.Panel({
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(chosenIndex, year, selectedRegion) {
     
-    var index= visParams[chosenIndex];
+    var index = visParams[chosenIndex];
     var startDate = year + '-01-01';
     var endDate = year + '-12-31';
     
-    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
 
    
     
@@ -2223,10 +2222,12 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
       ],
       layout: ui.Panel.Layout.flow('horizontal')
     });
-            
-            
+    
+    // Add the properties in the legend panel called legend
     legend.add(legendTitle);legend.add(colorBar);legend.add(legendLabels);
-   var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);
+   
+    //Add
+    var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
     Map.add(layer);
 
 
