@@ -2171,58 +2171,26 @@ var checkboxPanel = ui.Panel({
 var longitude;
 var latitude;
 
-drawingTools.onDraw(function(event) {
-  // Continue drawing without stopping the drawing tools
-  handleDrawnGeometries(event);
-});
-
-
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
-    var geomType = geom.type().getInfo();
-    var pointGeometry;
-    switch (geomType) {
-      case 'Point':
-        // Set the draw modes to include only points
-        drawingTools.setDrawModes(['point']);
-        // Get coordinates of the point
-        var coords = geom.coordinates().getInfo();
-        print('Point Coordinates:', coords);
-        // Create a point geometry
-        pointGeometry = ee.Geometry.Point(coords);
-        print(pointGeometry);
-        //Call handler
-        handlePoint(pointGeometry);
-        break;
-      
-      case 'Polygon':
-        // Set the draw modes to include only polygons
-        drawingTools.setDrawModes(['polygon']);
-        // Get coordinates of the polygon
-        //var coords2 = geom.coordinates().getInfo();
-        //print('Polygon Coordinates:', coords2);
-        // Reduce the polygon to its centroid point
-        pointGeometry = geom.centroid();
-        print(pointGeometry);
-        
-        //Call handler
-        handlePoint(pointGeometry);
-        break;
-      
-      default:
-        print('Unsupported geometry type:', geomType);
-    }
+  var geomType = geom.type();
+  var pointGeometry;
 
+  pointGeometry = ee.Algorithm.If(
+    geomType.equals('Point'),
+    // If the geometry is a point, handle it directly
+    handlePoint(geom),
+    ee.Algorithm.If(
+      geomType.equals('Polygon'),
+      // If the geometry is a polygon, handle its centroid
+      handlePoint(geom.centroid()),
+      // If the geometry type is unsupported, print a message
+      print('Unsupported geometry type:', geomType)
+    )
+  );
 }
 
-
-
-
-
-
-
 function handlePoint(pointGeometry) {
-
   // Define the feature collections and their names
   var uliveti = [
     {name: 'Nord', collection: ulivetiNord2},
@@ -2230,28 +2198,43 @@ function handlePoint(pointGeometry) {
     {name: 'Sud', collection: ulivetiLecce}
   ];
   
+  // Get the coordinates of the point
+  var coords = ee.List(pointGeometry.coordinates());
+  
   // Check if the point is within any of the uliveti regions
   var isPointWithinAnyRegion = false;
-  var coords = pointGeometry.coordinates().getInfo();
-
+  
   uliveti.forEach(function(region) {
-    var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
-    if (isWithinRegion) {
-      updateCheckboxes(region.name);
-      longitude = coords[0];
-      latitude = coords[1];
-      print('Point', coords, 'is within the region:', region.name);
-      
-      isPointWithinAnyRegion = true;
-    }
+    var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
+    isPointWithinAnyRegion = ee.Algorithm.If(
+      isWithinRegion,
+      true,
+      isPointWithinAnyRegion
+    );
+
+    isPointWithinAnyRegion.evaluate(function(result) {
+      if (result) {
+        coords.evaluate(function(c) {
+          longitude = c.get(0);
+          latitude = c.get(1);
+          print('Point', c, 'is within the region:', region.name);
+          updateCheckboxes(region.name);
+        });
+      }
+    });
   });
   
   if (!isPointWithinAnyRegion) {
-    print('Point',coords, 'is outside all regions.');
+    coords.evaluate(function(c) {
+      print('Point', c, 'is outside all regions.');
+    });
   }
 }
 
-
+drawingTools.onDraw(function(event) {
+  // Continue drawing without stopping the drawing tools
+  handleDrawnGeometries(event.geometry);
+});
 
 
 
