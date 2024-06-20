@@ -2193,6 +2193,8 @@ function handleDrawnGeometries(geom) {
   
   if (geom) {  // Check if geometry is defined
     if (geom.type().getInfo() === 'Point') {
+      // Set the draw modes to include both points and polygons in the MAP
+      drawingTools.setDrawModes(['point']);
       var coords = geom.coordinates().getInfo();
       print(coords)
       
