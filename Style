@@ -14,7 +14,7 @@ exports.closeButton= { fontSize: '26px', position: 'top-left', color: '#000000',
 
 
 //Widget style
-exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#969c96",  margin: '8px 8px 8px 8px'};
+exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#1a791a",  margin: '8px 8px 8px 8px'};
 exports.styleDatWiget= {backgroundColor: "#1a791a", color: "#ffffff", margin: '2px 5px'};
 
 
