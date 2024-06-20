@@ -2126,9 +2126,10 @@ var checkboxSud = ui.Checkbox({ label: 'Uliveti Sud', value: false, style: { col
 
 // Function to ensure only one checkbox is selected at a time
 function updateCheckboxes(selectedCheckbox) {
-  checkboxNord.setValue(selectedCheckbox === 'Nord');
-  checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
-  checkboxSud.setValue(selectedCheckbox === 'Sud');
+  // Avoid triggering change events again
+  checkboxNord.setValue(selectedCheckbox === 'Nord', false);
+  checkboxCentrale.setValue(selectedCheckbox === 'Centrale', false);
+  checkboxSud.setValue(selectedCheckbox === 'Sud', false);
 }
 
 // Add event listeners to the checkboxes
@@ -2138,11 +2139,8 @@ checkboxNord.onChange(function(checked) {
     selectedRegion = ulivetiNord;
     print("Nord");
   } else {
-    // Only clear if currently selected
-    if (selectedRegion === ulivetiNord) {
-      updateCheckboxes('');
-      selectedRegion = null;
-    }
+    updateCheckboxes('');
+    selectedRegion = null;
   }
 });
 
@@ -2152,11 +2150,8 @@ checkboxCentrale.onChange(function(checked) {
     selectedRegion = ulivetiCentrale;
     print("Centrale");
   } else {
-    // Only clear if currently selected
-    if (selectedRegion === ulivetiCentrale) {
-      updateCheckboxes('');
-      selectedRegion = null;
-    }
+    updateCheckboxes('');
+    selectedRegion = null;
   }
 });
 
@@ -2166,11 +2161,8 @@ checkboxSud.onChange(function(checked) {
     selectedRegion = ulivetiLecce;
     print('Sud');
   } else {
-    // Only clear if currently selected
-    if (selectedRegion === ulivetiLecce) {
-      updateCheckboxes('');
-      selectedRegion = null;
-    }
+    updateCheckboxes('');
+    selectedRegion = null;
   }
 });
 
