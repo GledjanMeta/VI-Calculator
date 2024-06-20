@@ -2185,7 +2185,7 @@ function handleDrawnGeometries(geom) {
     switch (geomType) {
       case 'Point':
         // Set the draw modes to include only points
-        //drawingTools.setDrawModes(['point']);
+        drawingTools.setDrawModes(['point']);
         // Get coordinates of the point
         var coords = geom.coordinates().getInfo();
         print('Point Coordinates:', coords);
@@ -2198,7 +2198,7 @@ function handleDrawnGeometries(geom) {
       
       case 'Polygon':
         // Set the draw modes to include only polygons
-        //drawingTools.setDrawModes(['polygon']);
+        drawingTools.setDrawModes(['polygon', 'rectangle']);
         // Get coordinates of the polygon
         var coords2 = geom.coordinates().getInfo();
         print('Polygon Coordinates:', coords2);
