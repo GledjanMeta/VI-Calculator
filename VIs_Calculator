@@ -1961,38 +1961,6 @@ var vegetationIndices = function(img) {
 
 
 
-
-
-
-
-
-// Define visualization parameters for each index
-var visParams = {
-    RVI: {min: 0.4, max: 15, palette: ['WhiteSmoke', 'Honeydew', 'LightGreen', 'DarkSeaGreen', 'MediumAquamarine', 'CadetBlue', 'Teal', 'DarkSlateGray', 'MidnightBlue', 'Navy']},
-    NDVI: {min: -1, max: 1, palette: ['FFFFFF', 'CE7E45', 'DF923D', 'F1B555', 'FCD163', '99B718', '74A901', '66A000', '529400', '3E8601','023B01', '012E01', '011D01', '011301']},
-    GNDVI: {min: 0, max: 1, palette: ['red', 'chartreuse', 'green']},
-    NDGRI: {min: -1, max: 1, palette: ['red', 'brown','chartreuse', 'green']},
-    TVI: {palette: ['blue', 'white', 'green']},
-    MTVI: {min: 0, max: 0.002, palette: ['red', 'yellow','green']},
-    SAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    OSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    SAVI2: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    MSAVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    EVI: {min: 0, max: 1, palette: ['red', 'brown','orange','chartreuse', 'green']},
-    EVI2: {min: -1, max: 1, palette: ['blue', 'brown', 'orange','chartreuse', 'green']},
-    GDVI: {min: -1, max: 1, palette: ['blue', 'white', 'green']},
-    LSWI: {min: -1, max: 1, palette: ['green','yellow', 'black']},
-    NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']}
-};
-
-
-
-
-
-
-
-
-
 // ===============================================================================
 // Map Section
 // ===============================================================================
@@ -2292,7 +2260,7 @@ var layer;
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(chosenIndex, year, selectedRegion) {
    
-    var index = visParams[chosenIndex];
+    var index = style_.visParams[chosenIndex];
     var startDate = year + '-01-01';
     var endDate = year + '-12-31';
     
