@@ -2179,7 +2179,6 @@ drawingTools.onDraw(function(event) {
 
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
-  if (geom) {  // Check if geometry is defined
     var geomType = geom.type().getInfo();
     var pointGeometry;
     switch (geomType) {
@@ -2188,10 +2187,10 @@ function handleDrawnGeometries(geom) {
         drawingTools.setDrawModes(['point']);
         // Get coordinates of the point
         var coords = geom.coordinates().getInfo();
-        print('Point Coordinates:', coords);
+        //print('Point Coordinates:', coords);
         // Create a point geometry
         pointGeometry = ee.Geometry.Point(coords);
-        print(pointGeometry);
+        //print(pointGeometry);
         //Call handler
         handlePoint(pointGeometry);
         break;
@@ -2200,11 +2199,11 @@ function handleDrawnGeometries(geom) {
         // Set the draw modes to include only polygons
         drawingTools.setDrawModes(['polygon', 'rectangle']);
         // Get coordinates of the polygon
-        var coords2 = geom.coordinates().getInfo();
-        print('Polygon Coordinates:', coords2);
+        //var coords2 = geom.coordinates().getInfo();
+        //print('Polygon Coordinates:', coords2);
         // Reduce the polygon to its centroid point
         pointGeometry = geom.centroid();
-        print(pointGeometry);
+        //print(pointGeometry);
         
         //Call handler
         handlePoint(pointGeometry);
@@ -2213,9 +2212,7 @@ function handleDrawnGeometries(geom) {
       default:
         print('Unsupported geometry type:', geomType);
     }
-  } else {
-    print('No geometry drawn.');
-  }
+
 }
 
 
@@ -2225,20 +2222,7 @@ function handleDrawnGeometries(geom) {
 
 
 function handlePoint(pointGeometry) {
-  /*
-  // Set the draw modes to include only points
-  drawingTools.setDrawModes(['']);
-  
-  // Get coordinates of the point
-  var coords = pointGeom.coordinates().getInfo();
-  print('Point Coordinates:', coords);
-  
-  // Create a point geometry
-  var pointGeometry = ee.Geometry.Point(coords);
-  */
-  
-  
-  
+
   // Define the feature collections and their names
   var uliveti = [
     {name: 'Nord', collection: ulivetiNord},
