@@ -2309,11 +2309,11 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
   }
 
   var img = L2_A.filterBounds(region)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-    .filterDate(startDate, endDate)
-    .map(vegetationIndices)
-    .mean()
-    .clip(selectedRegion);
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate, endDate)
+                .map(vegetationIndices)
+                .mean()
+                .clip(selectedRegion);
 
 
   // Variable which conatins the title of the Legend
@@ -2386,7 +2386,7 @@ function addGraphs(year, selectedRegion) {
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
-    reducer: ee.Reducer.first(),
+    reducer: ee.Reducer.mean(),
     scale: 1000,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
@@ -2458,7 +2458,7 @@ function addGraphs(year, selectedRegion) {
 
 
   //*************************************************** CHART 2 **********************************
-  var chart2 = ui.Chart.image.series({
+  /*var chart2 = ui.Chart.image.series({
     imageCollection: img.select(['RVI','TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
     region: simplifiedROI,
     reducer: ee.Reducer.mean(),
@@ -2501,7 +2501,7 @@ function addGraphs(year, selectedRegion) {
     backgroundColor: '#f0f8ff', // Change background color
     height: 600,
     chartArea: { backgroundColor: '#969c96' }
-  });
+  });*/
 
   chartPanel.add(chart);
   //chartPanel.add(chart2)
