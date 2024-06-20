@@ -2207,7 +2207,7 @@ var closeButton = ui.Button({
     openButton.style().set('shown', true)}//function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
 });
 
-var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', style: style_.titleWebApp});
+var projectName = ui.Label({value: ' VEGETATION INDICES ', style: style_.titleWebApp});
 
 
 
