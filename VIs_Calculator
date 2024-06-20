@@ -1830,7 +1830,7 @@ var debug = ui.url.get('debug', true);
 drawingTools.setShown(true);
 
 // Set the draw modes to include both points and polygons in the MAP
-drawingTools.setDrawModes(['point', 'polygon', 'rectangle']);
+drawingTools.setDrawModes(['point', 'polygon']);
 
 
 
@@ -2197,7 +2197,7 @@ function handleDrawnGeometries(geom) {
       
       case 'Polygon':
         // Set the draw modes to include only polygons
-        drawingTools.setDrawModes(['polygon', 'rectangle']);
+        drawingTools.setDrawModes(['polygon']);
         // Get coordinates of the polygon
         //var coords2 = geom.coordinates().getInfo();
         //print('Polygon Coordinates:', coords2);
