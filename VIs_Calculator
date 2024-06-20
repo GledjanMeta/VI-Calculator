@@ -2175,68 +2175,76 @@ var latitude;
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   var geomType = geom.type().getInfo();
-  print(geomType);
+  var pointGeometry;
 
-  var pointGeometry = ee.Algorithm.If(
-    geomType.equals('Point'),
-    // If the geometry is a point, handle it directly
-    handlePoint(geom),
-    ee.Algorithm.If(
-      geomType.equals('Polygon'),
-      // If the geometry is a polygon, handle its centroid
-      handlePoint(geom.centroid()),
-      // If the geometry type is unsupported, print a message
-      print('Unsupported geometry type:', geomType)
-    )
-  );
+  switch (geomType) {
+    case 'Point':
+      // Set the draw modes to include only points
+      drawingTools.setDrawModes(['point']);
+      // Get coordinates of the point
+      var coords = geom.coordinates().getInfo();
+      print('Point Coordinates:', coords);
+      // Create a point geometry
+      pointGeometry = ee.Geometry.Point(coords);
+      print(pointGeometry);
+      // Call handler
+      handlePoint(pointGeometry);
+      break;
+
+    case 'Polygon':
+      // Set the draw modes to include only polygons
+      drawingTools.setDrawModes(['polygon']);
+      // Reduce the polygon to its centroid point
+      pointGeometry = geom.centroid();
+      print(pointGeometry);
+      // Call handler
+      handlePoint(pointGeometry);
+      break;
+
+    default:
+      print('Unsupported geometry type:', geomType);
+  }
 }
 
 function handlePoint(pointGeometry) {
   // Define the feature collections and their names
   var uliveti = [
-    {name: 'Nord', collection: ulivetiNord},
+    {name: 'Nord', collection: ulivetiNord2},
     {name: 'Centrale', collection: ulivetiCentrale},
     {name: 'Sud', collection: ulivetiLecce}
   ];
-  
+
   // Get the coordinates of the point
   var coords = ee.List(pointGeometry.coordinates());
-  
-  print(coords);
-  
+
   // Check if the point is within any of the uliveti regions
   var isPointWithinAnyRegion = false;
-  
+
   uliveti.forEach(function(region) {
     var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
-    isPointWithinAnyRegion = ee.Algorithm.If(
-      isWithinRegion,
-      true,
-      isPointWithinAnyRegion
-    );
-
-    isPointWithinAnyRegion.evaluate(function(result) {
+    isWithinRegion.evaluate(function(result) {
       if (result) {
         coords.evaluate(function(c) {
-          longitude = c.get(0);
-          latitude = c.get(1);
+          longitude = coords[0];
+          latitude = coords[1];
           print('Point', c, 'is within the region:', region.name);
           updateCheckboxes(region.name);
         });
+        isPointWithinAnyRegion = true;
       }
     });
   });
-  
-  if (!isPointWithinAnyRegion) {
-    coords.evaluate(function(c) {
+
+  coords.evaluate(function(c) {
+    if (!isPointWithinAnyRegion) {
       print('Point', c, 'is outside all regions.');
-    });
-  }
+    }
+  });
 }
 
 drawingTools.onDraw(function(event) {
   // Continue drawing without stopping the drawing tools
-  handleDrawnGeometries(event);
+  handleDrawnGeometries(event.geometry);
 });
 
 
