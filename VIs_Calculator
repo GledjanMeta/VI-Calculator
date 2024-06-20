@@ -2257,8 +2257,8 @@ var legend = ui.Panel({
 // Create a panel to hold the charts
 var chartPanel = ui.Panel({
   style: {
-    width: '800px',
-    position: 'top-left',
+    width: '600px',
+    position: 'top-right',
     padding: '10px',
     backgroundColor: 'lightgray'
   }
@@ -2454,7 +2454,7 @@ function addGraphs(year, selectedRegion) {
   
   chartPanel.add(chart);
   chartPanel.add(chart2)
-  ui.root.insert(5, chartPanel);
+  ui.root.insert(0, chartPanel);
  isFirstExecutionChart = false;
 }
 
