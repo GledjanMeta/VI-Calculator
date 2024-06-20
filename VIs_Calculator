@@ -2002,7 +2002,11 @@ var visParams = {
 var positionButton = ui.Button({ 
   label: 'Get Current Position',
   imageUrl: St.IconName('my_location'),
-  onClick: function(){ui.util.getCurrentPosition(imp.current_position,imp.Error)}
+  onClick: function(){ 
+    //ui.util.getCurrentPosition(imp.current_position,imp.Error)
+    Map.centerObject(region, 9);
+    
+  }
 });
 
 
