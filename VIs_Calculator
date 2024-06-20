@@ -2260,7 +2260,7 @@ var chartPanel = ui.Panel({
   style: {
     width: '600px',
     position: 'top-right',
-    padding: '10px',
+    padding: '0px',
     shown: false,    // Initially closed
     height: '100%',
     border: '3px solid #3b5703',
@@ -2387,8 +2387,10 @@ function addGraphs(year, selectedRegion) {
 
   // Add options to customize the chart
   chart.setOptions({
-    title: 'Vegetation Indices Over Time in '+ year, // Add a chart title
+    title: 'Vegetation Indices Over Time in ' + year, // Add a chart title
     titleTextStyle: {
+      color: 'white',
+      fontWeight: 'bold',
       fontSize: 18,      // Set the font size for the title
       bold: true,        // Make the title bold
       textAlign: 'center' // Center-align the title
@@ -2416,10 +2418,14 @@ function addGraphs(year, selectedRegion) {
       position: 'right'     // Position of the legend
     },
     curveType: 'function',    // Smoothing option for lines
-    backgroundColor: '#969c96', // Change background color
+    backgroundColor: '#3b5703', // Change background color
     height: 300,
-    chartArea: { backgroundColor: '#f0f8ff' }
+    chartArea: { backgroundColor: '#3b5703' }
   });
+
+
+
+
 
 
   //*************************************************** CHART 2 **********************************
