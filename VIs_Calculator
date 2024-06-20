@@ -2206,7 +2206,6 @@ function handleDrawnGeometries(geom) {
       uliveti.forEach(function(region) {
         var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
         if (isWithinRegion) {
-          checkboxNord.setValue(selectedCheckbox === 'Nord')
           updateCheckboxes(region.name);
           print('Point', coords, 'is within the region:', region.name);
           
