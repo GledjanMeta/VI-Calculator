@@ -48,7 +48,7 @@ var predefinedGeometry =
       "coordinates": []
     });
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-var longitude;
+/*var longitude;
 var latitude;
 
 var drawingTools = Map.drawingTools();
@@ -127,3 +127,4 @@ function checkPointInPredefinedRectangle(point) {
 // Example usage with predefined geometry
 var examplePoint = ee.Geometry.Point([16.5, 41]);
 checkPointInPredefinedRectangle(examplePoint);
+*/
