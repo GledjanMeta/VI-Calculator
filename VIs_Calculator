@@ -2196,9 +2196,9 @@ function handleDrawnGeometries(geom) {
       
       // Define the feature collections and their names
       var uliveti = [
-        {name: 'Uliveti Nord', collection: ulivetiNord},
-        {name: 'Uliveti Centrale', collection: ulivetiCentrale},
-        {name: 'Uliveti Sud', collection: ulivetiLecce}
+        {name: 'Nord', collection: ulivetiNord},
+        {name: 'Centrale', collection: ulivetiCentrale},
+        {name: 'Sud', collection: ulivetiLecce}
       ];
       
       // Check if the point is within any of the uliveti regions
@@ -2206,7 +2206,10 @@ function handleDrawnGeometries(geom) {
       uliveti.forEach(function(region) {
         var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
         if (isWithinRegion) {
+          checkboxNord.setValue(selectedCheckbox === 'Nord')
+          updateCheckboxes(region.name);
           print('Point', coords, 'is within the region:', region.name);
+          
           isPointWithinAnyRegion = true;
         }
       });
