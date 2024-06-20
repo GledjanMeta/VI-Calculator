@@ -2252,9 +2252,9 @@ function validateDate(inputDate, minDate) {
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: St.styleDatWiget, // border: '0.5px solid #000000'
+  style: style_.styleDatWiget, // border: '0.5px solid #000000'
   widgets: [
-    ui.Label({ value: 'Select Period', style: St.styleWiget })
+    ui.Label({ value: 'Select Period', style: style_.styleWiget })
   ]
 });
 
@@ -2314,7 +2314,7 @@ var index_T= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: style_.styleDatWiget, //border: '0.5px solid #000000' 
   widgets:
-    [ui.Label({ value:'Select Vegetation Index to Calculate', style: St.styleWiget}),]
+    [ui.Label({ value:'Select Vegetation Index to Calculate', style: style_.styleWiget}),]
 });
 
 
