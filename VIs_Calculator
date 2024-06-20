@@ -2102,9 +2102,6 @@ var visParams = {
 
 
 
-
-
-
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
     
@@ -2158,32 +2155,6 @@ function addIndexLayer(img, chosenIndex, year) {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Create a panel to hold the legend.
 var legend = ui.Panel({
   style: {
@@ -2198,7 +2169,7 @@ var legend = ui.Panel({
 
 
 // ===============================================================================
-// 4. Panel Section
+// Map Section
 // ===============================================================================
 
 //Button that gets our position in real time 
@@ -2222,7 +2193,9 @@ var openButton = ui.Button({
 });
 
 
-
+// ===============================================================================
+// Panel Section
+// ===============================================================================
 
 // Create a button to close the panel
 var closeButton = ui.Button({
