@@ -14,17 +14,8 @@ exports.closeButton= { fontSize: '26px', position: 'top-left', color: '#000000',
 
 
 //Widget style
-exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#3b5703",  margin: '8px 8px 8px 8px'};
-exports.styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};
-
-
-
-
-
-
-
-
-
+exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#3b5703",  margin: '8px 8px 8px 8px'};//USED
+exports.styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};//USED
 
 
 
