@@ -2189,7 +2189,6 @@ drawingTools.onDraw(function(event) {
 });
 
 
-
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   if (geom) {  // Check if geometry is defined
@@ -2209,13 +2208,22 @@ function handleDrawnGeometries(geom) {
       // Define the feature collections and their names
       var uliveti = [
         {name: 'Uliveti Nord', collection: ulivetiNord},
-        {name: 'Uliveti Centrale', collection: ulivetiCentrale}
+        {name: 'Uliveti Centrale', collection: ulivetiCentrale},
+        {name: 'Uliveti Sud', collection: ulivetiSud}
       ];
       
-      // Check if the point is within any of the uliveti regions
+      // Dissolve features within each region
+      var dissolvedRegions = uliveti.map(function(region) {
+        return {
+          name: region.name,
+          geometry: region.collection.geometry().dissolve()
+        };
+      });
+      
+      // Check if the point is within any of the dissolved regions
       var isPointWithinAnyRegion = false;
-      uliveti.forEach(function(region) {
-        var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+      dissolvedRegions.forEach(function(region) {
+        var isWithinRegion = region.geometry.contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
         if (isWithinRegion) {
           print('Point', coords, 'is within the region:', region.name);
           isPointWithinAnyRegion = true;
@@ -2240,6 +2248,7 @@ function handleDrawnGeometries(geom) {
     print('No geometry drawn.');
   }
 }
+
 
 
 
