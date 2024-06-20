@@ -2176,9 +2176,6 @@ drawingTools.onDraw(function(event) {
   handleDrawnGeometries(event);
 });
 
-
-var lon;
-var lat;
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   if (geom) {  // Check if geometry is defined
@@ -2208,8 +2205,8 @@ function handleDrawnGeometries(geom) {
         var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
         if (isWithinRegion) {
           updateCheckboxes(region.name);
-          lon = coords[0];
-          lat = coords[1];
+          longitude = coords[0];
+          latitude = coords[1];
           print('Point', coords, 'is within the region:', region.name);
           
           isPointWithinAnyRegion = true;
@@ -2349,9 +2346,9 @@ var runButton = ui.Button({
         var year = yearSelect.getValue();
 
         if (selectedIndex && year && selectedRegion) {
-            if(lon){
+            if(longitude){
             clearAllMarkers();
-            Map.setCenter(lon, lat, 9);           // Center the map on the extracted coordinates
+            Map.setCenter(longitude, latitude, 9);           // Center the map on the extracted coordinates
             }
             //Calculate function
             addIndexLayer(selectedIndex, year, selectedRegion);
