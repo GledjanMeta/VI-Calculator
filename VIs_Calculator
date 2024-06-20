@@ -2113,12 +2113,7 @@ function addIndexLayer(img, chosenIndex, year) {
 
     var legendTitle = ui.Label({
       value: "Legend " + chosenIndex,
-      style: {
-        fontWeight: 'bold',
-        fontSize: '18px',
-        margin: '0 0 4px 0',
-        padding: '10px'
-      }
+      style: {fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0',padding: '10px'}
     });
     var colorBar = ui.Thumbnail({
       image: ee.Image.pixelLonLat().select(0),
