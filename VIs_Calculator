@@ -2174,11 +2174,10 @@ var latitude;
 
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
-  var geomType = geom.type();
-  print(geom);
-  var pointGeometry;
+  var geomType = geom.type().getInfo();
+  print(geomType);
 
-  pointGeometry = ee.Algorithm.If(
+  var pointGeometry = ee.Algorithm.If(
     geomType.equals('Point'),
     // If the geometry is a point, handle it directly
     handlePoint(geom),
@@ -2202,6 +2201,8 @@ function handlePoint(pointGeometry) {
   
   // Get the coordinates of the point
   var coords = ee.List(pointGeometry.coordinates());
+  
+  print(coords);
   
   // Check if the point is within any of the uliveti regions
   var isPointWithinAnyRegion = false;
