@@ -2551,7 +2551,7 @@ var valC1 = ui.Panel({
 //******************************************************************************************
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, runButton, editSelection],
+    widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, buttonsPanel, editSelection],
     style: {
         width: '400px',
         margin: 'auto',
