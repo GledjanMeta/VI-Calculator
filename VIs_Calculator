@@ -2405,8 +2405,13 @@ function updateCheckboxes(selectedCheckbox) {
 
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function(checked) {
+    if (checked) {
     updateCheckboxes('Nord');
     regionPuglia = ulivetiNord;
+    print("Nord");
+    else {
+    updateCheckboxes('');
+  }
   
 });
 
