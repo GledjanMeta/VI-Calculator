@@ -2124,54 +2124,41 @@ var checkboxNord = ui.Checkbox({ label: 'Uliveti Nord', value: false, style: { c
 var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Centrale', value: false, style: { color: '#1a791a', fontWeight: 'bold'}});
 var checkboxSud = ui.Checkbox({ label: 'Uliveti Sud', value: false, style: { color: '#1a791a', fontWeight: 'bold'}});
 
-// Flag to prevent recursive calls
-var updating = false;
-
 // Function to ensure only one checkbox is selected at a time
 function updateCheckboxes(selectedCheckbox) {
-  if (!updating) {
-    updating = true;
-    checkboxNord.setValue(selectedCheckbox === 'Nord');
-    checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
-    checkboxSud.setValue(selectedCheckbox === 'Sud');
-    updating = false;
-  }
+  checkboxNord.setValue(selectedCheckbox === 'Nord');
+  checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
+  checkboxSud.setValue(selectedCheckbox === 'Sud');
 }
 
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function(checked) {
-  if (!updating) {
-    if (checked) {
-      updateCheckboxes('Nord');
-      selectedRegion = ulivetiNord;
-    } else {
-      updateCheckboxes('');
-      selectedRegion = null;
-    }
+  if (checked) {
+    updateCheckboxes('Nord');
+    selectedRegion = ulivetiNord;
+    print("Nord");
+  } else {
+    selectedRegion = null;
   }
 });
 
 checkboxCentrale.onChange(function(checked) {
-  if (!updating) {
-    if (checked) {
-      updateCheckboxes('Centrale');
-      selectedRegion = ulivetiCentrale;
-    } else {
-      updateCheckboxes('');
-      selectedRegion = null;
-    }
+  if (checked) {
+    updateCheckboxes('Centrale');
+    selectedRegion = ulivetiCentrale;
+    print("Centrale");
+  } else {
+    selectedRegion = null;
   }
 });
 
 checkboxSud.onChange(function(checked) {
-  if (!updating) {
-    if (checked) {
-      updateCheckboxes('Sud');
-      selectedRegion = ulivetiLecce;
-    } else {
-      updateCheckboxes('');
-      selectedRegion = null;
-    }
+  if (checked) {
+    updateCheckboxes('Sud');
+    selectedRegion = ulivetiLecce;
+    print('Sud');
+  } else {
+    selectedRegion = null;
   }
 });
 
@@ -2181,6 +2168,9 @@ var checkboxPanel = ui.Panel({
   layout: ui.Panel.Layout.flow('horizontal'),
   style: {stretch: 'horizontal'}
 });
+
+
+
 
 
 
