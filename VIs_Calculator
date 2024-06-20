@@ -1810,6 +1810,18 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 // Center the map on the ROI
 Map.centerObject(region, 9);
+
+
+
+
+
+
+
+
+
+
+
+
 //  Imports of other files
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
@@ -2142,6 +2154,8 @@ checkboxCentrale.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Centrale');
     selectedRegion = ulivetiCentrale; //assegno la mappa da calcolare
+    print("Centrale");
+
   } else {
     updateCheckboxes('');
   }
@@ -2150,6 +2164,7 @@ checkboxSud.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Sud');
     selectedRegion = ulivetiLecce; 
+    print('Sud');
   } else {
     updateCheckboxes('');
   }
@@ -2166,6 +2181,32 @@ var checkboxPanel = ui.Panel({
 //******************************************************************************************
 
 
+drawingTools.onDraw(function(event) {
+  handleDrawnGeometries(event);
+  // Continue drawing without stopping the drawing tools
+});
+
+
+
+// Function to handle drawn geometries
+function handleDrawnGeometries(geom) {
+  
+  if (geom) {  // Check if geometry is defined
+    if (geom.type().getInfo() === 'Point') {
+      var coords = geom.coordinates().getInfo();
+      print(coords)
+      
+    } else if (geom.type().getInfo() === 'Polygon') {
+      var coords2 = geom.coordinates().getInfo();
+      
+    } else {
+    print('No geometry drawn.');
+    }
+  }
+}
+
+
+//**********************************************************************************
 // Create a panel to hold the legend.
 var legend = ui.Panel({
   style: {
@@ -2175,15 +2216,24 @@ var legend = ui.Panel({
 });
 
 
+// Define the flag outside the function
+var isFirstExecution = true;
+var layer;
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(chosenIndex, year, selectedRegion) {
-    
+   
     var index = visParams[chosenIndex];
     var startDate = year + '-01-01';
     var endDate = year + '-12-31';
     
-
-   
+    if(!isFirstExecution){
+      // Clear all widgets from the control panel 
+      print('Clear');
+      legend.clear();
+      Map.remove(layer);
+      Map.remove(legend);
+      
+    }
     
     var img = L2_A.filterBounds(region)
                           .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
@@ -2224,57 +2274,17 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
     });
     
     // Add the properties in the legend panel called legend
-    legend.add(legendTitle);legend.add(colorBar);legend.add(legendLabels);
+    legend.add(legendTitle);
+    legend.add(colorBar);
+    legend.add(legendLabels);
    
     //Add
-    var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
+    layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
     Map.add(layer);
-
-
-
-
-
-            // Remove the previous legend and layers if they exist
-            if (previousLegend) {
-                previousLegend.clear();
-                Map.remove(previousLegend);
-            }
-            if (previousLayers.length > 0) {
-                previousLayers.forEach(function(layer) {
-                    Map.remove(layer);
-                });
-                previousLayers = [];
-            }
-
-            var legendProp = addIndexLayer(img, selectedIndex, year);
-
-            // Add the properties to the new legend
-            legendProp.forEach(function(value) {
-                legend.add(value);
-            });
-            Map.add(legend);
-
-            // Store the current legend and layers as the previous ones
-            previousLegend = legend;
-            previousLayers.push(ui.Map.Layer(img, visParams[selectedIndex], selectedIndex + ' ' + year));
-    
+    Map.add(legend);
+    isFirstExecution = false;
+ 
 }
-
-
-
-
-
-
-
-
-
-
-// Variables to store the previously added legend and layer(s)
-var previousLegend = null;
-var previousLayers = [];
-
-
-
 
 
 
@@ -2289,8 +2299,6 @@ var runButton = ui.Button({
             
             //Calculate function
             addIndexLayer(selectedIndex, year, selectedRegion);
-            
-
             errorMessage.setValue(''); // Clear any previous error message
 
         } else {
@@ -2403,7 +2411,7 @@ openButton.style().set('shown', false)
 Map.add(titulo);
 Map.add(site_puglia);
 Map.centerObject(region, 9);
-Map.setOptions('Hybrid');
+//Map.setOptions('Hybrid');
 
 
 /* Sentinel-2 Level-2A Bands:
@@ -2506,4 +2514,7 @@ var clearButton = ui.Button({
 
 */
 
+
+
+// Add a listener for when new geometries are drawn
 
