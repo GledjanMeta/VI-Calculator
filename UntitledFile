@@ -4,13 +4,49 @@ var predefinedGeometry =
     /* displayProperties: [
       {
         "type": "rectangle"
+      },
+      {
+        "type": "marker"
       }
     ] */
-    ee.Geometry.Polygon(
-        [[[16.238017591357835, 41.16955152826511],
-          [16.238017591357835, 40.85661099742621],
-          [16.836772474170335, 40.85661099742621],
-          [16.836772474170335, 41.16955152826511]]], null, false);
+    ee.Geometry({
+      "type": "GeometryCollection",
+      "geometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                16.238017591357835,
+                41.16955152826511
+              ],
+              [
+                16.238017591357835,
+                40.85661099742621
+              ],
+              [
+                16.836772474170335,
+                40.85661099742621
+              ],
+              [
+                16.836772474170335,
+                41.16955152826511
+              ]
+            ]
+          ],
+          "geodesic": false,
+          "evenOdd": true
+        },
+        {
+          "type": "Point",
+          "coordinates": [
+            16.460490735889085,
+            41.04020771064782
+          ]
+        }
+      ],
+      "coordinates": []
+    });
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 var longitude;
 var latitude;
