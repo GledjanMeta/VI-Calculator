@@ -2416,9 +2416,9 @@ function addGraphs(year, selectedRegion) {
       position: 'right'     // Position of the legend
     },
     curveType: 'function',    // Smoothing option for lines
-    backgroundColor: '#f0f8ff', // Change background color
-    height: 400,
-    chartArea: { backgroundColor: '#969c96' }
+    backgroundColor: '#969c96', // Change background color
+    height: 300,
+    chartArea: { backgroundColor: '#f0f8ff' }
   });
 
 
