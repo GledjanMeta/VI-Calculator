@@ -2056,6 +2056,8 @@ var visParams = {
     NDWI: {min: -1, max: 1, palette: ['gray', 'white', 'blue']}
 };
 
+
+
 // Function to add a specific layer to the map based on the chosen index
 function addIndexLayer(img, chosenIndex, year) {
     var index;
@@ -2252,7 +2254,7 @@ function validateDate(inputDate, minDate) {
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget, // border: '0.5px solid #000000'
+  style: style_.styleDatWiget, 
   widgets: [
     ui.Label({ value: 'Select Period', style: style_.styleWiget })
   ]
@@ -2404,18 +2406,16 @@ checkboxNord.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Nord');
     regionPuglia = ulivetiNord;
-    print('Uliveti Nord')
-
   } else {
     updateCheckboxes('');
   }
 });
 
+
 checkboxCentrale.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Centrale');
-    regionPuglia = ulivetiCentrale;
-    print('Uliveti centrale')
+    regionPuglia = ulivetiCentrale; //assegno la mappa da calcolare
   } else {
     updateCheckboxes('');
   }
@@ -2424,7 +2424,6 @@ checkboxCentrale.onChange(function(checked) {
 checkboxSud.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Sud');
-    print('Uliveti Lecce')
   } else {
     updateCheckboxes('');
   }
@@ -2440,9 +2439,7 @@ var runButton = ui.Button({
         var selectedIndex = indexSelect.getValue();
         var startDate = startDateBox.getValue();
         var endDate = endDateBox.getValue();
-        //var startDate = ['2017-01-01', '2018-01-01', '2019-01-01', '2020-01-01', '2021-01-01', '2022-01-01', '2023-01-01']; 
-        //var endDate = ['2017-12-31', '2018-12-31', '2019-12-31', '2020-12-31', '2021-12-31', '2022-12-31', '2023-12-31'];
-        //for (var i = 0; i < startDate.length; i++) {
+        
         var img = L2_A.filterBounds(region)
                       .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                       .filterDate(startDate, endDate)
@@ -2451,6 +2448,7 @@ var runButton = ui.Button({
                       .clip(regionPuglia);
 
         var year = startDate.split('-')[0];
+        
         var legendProp = addIndexLayer(img, selectedIndex, year);
 
         if (legendProp) {
@@ -2458,7 +2456,6 @@ var runButton = ui.Button({
                 legend.add(value);
             });
         }
-        //}
     }
 });
 
@@ -2471,6 +2468,9 @@ var checkboxPanel = ui.Panel({
   layout: ui.Panel.Layout.flow('horizontal'),
   style: {stretch: 'horizontal'}
 });
+
+
+
 
 
 
