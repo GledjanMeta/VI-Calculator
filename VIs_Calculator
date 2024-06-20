@@ -2120,9 +2120,9 @@ var indexSelectPlaceholder= ui.Panel({
 var selectedRegion;  // Variable which contains the selected region
 
 // Create checkboxes
-var checkboxNord = ui.Checkbox({ label: 'Uliveti Nord', value: false, style: { color: '#1a791a', fontWeight: 'bold'}});
-var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Centrale', value: false, style: { color: '#1a791a', fontWeight: 'bold'}});
-var checkboxSud = ui.Checkbox({ label: 'Uliveti Sud', value: false, style: { color: '#1a791a', fontWeight: 'bold'}});
+var checkboxNord = ui.Checkbox({ label: 'Uliveti Nord', value: false, style: { color: '#3b5703', fontWeight: 'bold'}});
+var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Centrale', value: false, style: { color: '#3b5703', fontWeight: 'bold'}});
+var checkboxSud = ui.Checkbox({ label: 'Uliveti Sud', value: false, style: { color: '#3b5703', fontWeight: 'bold'}});
 
 // Function to ensure only one checkbox is selected at a time
 function updateCheckboxes(selectedCheckbox) {
