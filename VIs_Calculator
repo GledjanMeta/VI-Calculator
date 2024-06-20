@@ -2362,17 +2362,17 @@ function addGraphs(year, selectedRegion) {
                           .map(vegetationIndices)
 
 
- var chart = ui.Chart.image.series({
-    imageCollection: img.select(['RVI','NDVI','GNDVI', 'NDGRI','NDWI']),
-    region: ROI,
-    reducer: ee.Reducer.mean(),
-    scale: 3000,        // Adjust scale as needed
-    xProperty: 'system:time_start', // gets the image at a specific time 
-  })
+     var chart = ui.Chart.image.series({
+        imageCollection: img.select(['RVI','NDVI','GNDVI', 'NDGRI','NDWI']),
+        region: ROI,
+        reducer: ee.Reducer.mean(),
+        scale: 3000,        // Adjust scale as needed
+        xProperty: 'system:time_start', // gets the image at a specific time 
+      })
 
 
-// Add options to customize the chart
-  chart.setOptions({
+    // Add options to customize the chart
+    chart.setOptions({
     title: 'Vegetation Indices Over Time in '+ selectedRegion + " "+year, // Add a chart title
     titleTextStyle: {
       fontSize: 18,      // Set the font size for the title
