@@ -1813,7 +1813,9 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           
 // Center the map on the ROI
 Map.centerObject(region, 9);
-
+// Variables to store the previously added legend and layer(s)
+var previousLegend = null;
+var previousLayers = [];
 
 //=======================================================
 //Drawing Tools
@@ -2132,6 +2134,9 @@ function addIndexLayer(img, chosenIndex, year) {
             break;
     }
 
+
+    var layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);
+    Map.add(layer);
     var legendTitle = ui.Label({
       value: "Legend " + chosenIndex,
       style: {
@@ -2394,32 +2399,60 @@ checkboxSud.onChange(function(checked) {
 var runButton = ui.Button({
     label: 'ADD MASK',
     onClick: function() {
-     
         var selectedIndex = indexSelect.getValue();
         var year = yearSelect.getValue();
         var startDate = year + '-01-01';
         var endDate = year + '-12-31';
-        
-        if(selectedIndex && year && selectedRegion){
+
+        if (selectedIndex && year && selectedRegion) {
             var img = L2_A.filterBounds(region)
                           .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                           .filterDate(startDate, endDate)
                           .map(vegetationIndices)
                           .mean()
                           .clip(selectedRegion);
-        
+
+            // Remove the previous legend and layers if they exist
+            if (previousLegend) {
+                previousLegend.clear();
+                Map.remove(previousLegend);
+            }
+            if (previousLayers.length > 0) {
+                previousLayers.forEach(function(layer) {
+                    Map.remove(layer);
+                });
+            }
+
             var legendProp = addIndexLayer(img, selectedIndex, year);
-            //Adds the properties to the legend
-            legendProp.forEach(function(value) {legend.add(value);});
-            errorMessage.setValue(''); // Clear any previous error message
+
+            // Add the properties to the new legend
+            legendProp.forEach(function(value) {
+                legend.add(value);
+            });
             Map.add(legend);
 
-            
-        }else{
+            // Store the current legend and layers as the previous ones
+            previousLegend = legend;
+            previousLayers.push(ui.Map.Layer(img, visParams[selectedIndex], selectedIndex + ' ' + year));
+
+            errorMessage.setValue(''); // Clear any previous error message
+
+        } else {
           errorMessage.setValue('You must select');
         }
     }
 });
+
+
+
+
+
+
+
+
+
+
+
 
 
 // Create a horizontal panel for checkboxes
