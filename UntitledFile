@@ -51,7 +51,6 @@ var predefinedGeometry =
 var longitude;
 var latitude;
 
-
 var drawingTools = Map.drawingTools();
 Map.drawingTools().setLinked(false);
 var debug = ui.url.get('debug', true);
@@ -69,11 +68,9 @@ function handleDrawnGeometries(geom) {
       // Set the draw modes to include only points
       drawingTools.setDrawModes(['point']);
       // Get coordinates of the point
-      var coords = geom.coordinates().getInfo();
-      print('Point Coordinates:', coords);
+      var coords = geom.coordinates();
       // Create a point geometry
       pointGeometry = ee.Geometry.Point(coords);
-      print(pointGeometry);
       // Call handler
       handlePoint(pointGeometry);
       break;
@@ -83,7 +80,6 @@ function handleDrawnGeometries(geom) {
       drawingTools.setDrawModes(['polygon']);
       // Reduce the polygon to its centroid point
       pointGeometry = geom.centroid();
-      print(pointGeometry);
       // Call handler
       handlePoint(pointGeometry);
       break;
@@ -96,16 +92,18 @@ function handleDrawnGeometries(geom) {
 // Function to handle point geometry
 function handlePoint(pointGeometry) {
   // Check if the point is within the uliveti region
-  var coords = pointGeometry.coordinates().getInfo();
-  var isWithinRegion = predefinedGeometry.contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
-  
-  if (isWithinRegion) {
-    longitude = coords[0];
-    latitude = coords[1];
-    print('Point', coords, 'is within the uliveti region.');
-  } else {
-    print('Point', coords, 'is outside the uliveti region.');
-  }
+  var coords = pointGeometry.coordinates();
+  var isWithinRegion = predefinedGeometry.contains(pointGeometry, ee.ErrorMargin(1));
+
+  isWithinRegion.evaluate(function(result) {
+    if (result) {
+      longitude = coords.get(0).getInfo();
+      latitude = coords.get(1).getInfo();
+      print('Point', coords.getInfo(), 'is within the uliveti region.');
+    } else {
+      print('Point', coords.getInfo(), 'is outside the uliveti region.');
+    }
+  });
 }
 
 // Listen for drawing events
@@ -115,12 +113,15 @@ drawingTools.onDraw(function (event) {
 
 // Function to check if a point is within the predefined rectangle
 function checkPointInPredefinedRectangle(point) {
-  var isWithinRectangle = predefinedGeometry.contains(point, ee.ErrorMargin(1)).getInfo();
-  if (isWithinRectangle) {
-    print('Point', point.coordinates().getInfo(), 'is within the predefined rectangle.');
-  } else {
-    print('Point', point.coordinates().getInfo(), 'is outside the predefined rectangle.');
-  }
+  var isWithinRectangle = predefinedGeometry.contains(point, ee.ErrorMargin(1));
+
+  isWithinRectangle.evaluate(function(result) {
+    if (result) {
+      print('Point', point.coordinates().getInfo(), 'is within the predefined rectangle.');
+    } else {
+      print('Point', point.coordinates().getInfo(), 'is outside the predefined rectangle.');
+    }
+  });
 }
 
 // Example usage with predefined geometry
