@@ -2255,17 +2255,37 @@ var legend = ui.Panel({
 });
 
 
+
+
+
+// Box that indicates the Section of graph
+var graph_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: style_.styleDatWiget,
+  widgets: [
+    ui.Label({ value: 'Graphs', style: style_.styleWiget })
+  ]
+});
+
+
 // Create a panel to hold the charts
 var chartPanel = ui.Panel({
+  widgets:[graph_T],
   style: {
     width: '600px',
     position: 'top-right',
     padding: '0px',
     shown: false,    // Initially closed
     height: '100%',
-    border: '3px solid #3b5703',
+    //border: '3px solid #3b5703',
   }
 });
+
+
+
+
+
+
 
 
 // Define the flag outside the function
@@ -2357,32 +2377,29 @@ function addGraphs(year, selectedRegion) {
 
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
   var img = L2_A.filterBounds(selectedRegion)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-    .filterDate(startDate, endDate)
-    .map(vegetationIndices);
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate, endDate)
+                .map(vegetationIndices);
 
 
   var simplifiedROI = selectedRegion.geometry().simplify(1000); // Adjust tolerance as needed
-  var chart = ui.Chart.image.series({
+  /*var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
     reducer: ee.Reducer.mean(),
-    scale: 10,        // Adjust scale as needed
+    scale: 100,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
-  });
+  });*/
 
- /*var curve = ui.Chart.image.regions({
-    image: img.select(['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'NDWI']),, 
-    regions: point, 
-    reducer: ee.Reducer.first(), 
-    seriesProperty: 'label',
-    scale: 1,
-    xLabels: wavelengths
-  }).setChartType('LineChart')*/
-
-
-
-
+   // Create a chart using ui.Chart.image.regions
+  var chart = ui.Chart.image.regions({
+    image: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
+    regions: regions,                // Use the defined regions
+    reducer: ee.Reducer.mean(),      // Use mean reducer
+    scale: 100,                      // Adjust the scale to your needs
+    seriesProperty: 'label',         // Property to label different series
+    xProperty: 'system:time_start'   // Property to use for x-axis (time)
+  }).setChartType('LineChart'); 
 
 
   // Add options to customize the chart
@@ -2426,7 +2443,8 @@ function addGraphs(year, selectedRegion) {
 
     },
     legend: {
-      position: 'right'     // Position of the legend
+      position: 'right',     // Position of the legend
+      backgroundColor: '#F5F5F5' 
     },
     curveType: 'function',    // Smoothing option for lines
     backgroundColor: '#3b5703', // Change background color
@@ -2487,12 +2505,12 @@ function addGraphs(year, selectedRegion) {
 
   chartPanel.add(chart);
   //chartPanel.add(chart2)
-  ui.root.insert(5, chartPanel);
+  
   //isFirstExecutionChart = false;
 }
 
 
-
+ui.root.insert(5, chartPanel);
 
 
 
