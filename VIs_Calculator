@@ -2180,10 +2180,12 @@ var checkboxPanel = ui.Panel({
 
 //******************************************************************************************
 
+var longitude;
+var latitude;
 
 drawingTools.onDraw(function(event) {
-  handleDrawnGeometries(event);
   // Continue drawing without stopping the drawing tools
+  handleDrawnGeometries(event);
 });
 
 
@@ -2197,6 +2199,15 @@ function handleDrawnGeometries(geom) {
       drawingTools.setDrawModes(['point']);
       var coords = geom.coordinates().getInfo();
       print(coords)
+      
+      // Check if the mean point is within the region
+      var pointGeometry = ee.Geometry.Point(coords);
+      var isMeanWithinRegion = geometry.contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+      if (isMeanWithinRegion) {
+        print('Mean point', meanPoint, 'is within the region.');
+      } else {
+        print('Mean point', meanPoint, 'is outside the region.');
+      }
       
     } else if (geom.type().getInfo() === 'Polygon') {
       var coords2 = geom.coordinates().getInfo();
