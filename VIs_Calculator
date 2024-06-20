@@ -1810,8 +1810,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     geometry = /* color: #0b4a8b */ee.Geometry.MultiPoint(),
     containmentResults = {};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-// Center the map on the ROI
-//Map.centerObject(region, 9);
+
 
 
 
@@ -2484,7 +2483,8 @@ Map.add(openButton);
 openButton.style().set('shown', false)
 Map.add(titulo);
 Map.add(site_puglia);
-Map.centerObject(region, 9);
+//Map.centerObject(region, 9);
+//Map.centerObject(region, 9); // Center the map on the ROI
 //Map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
