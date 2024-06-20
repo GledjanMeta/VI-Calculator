@@ -2183,7 +2183,7 @@ function handleDrawnGeometries(geom) {
 
     if (geomType === 'Point') {
       // Set the draw modes to include only points
-      drawingTools.setDrawModes(['point']);
+      drawingTools.setDrawModes(['']);
       
       // Get coordinates of the point
       var coords = geom.coordinates().getInfo();
@@ -2218,12 +2218,17 @@ function handleDrawnGeometries(geom) {
       }
 
     } else if (geomType === 'Polygon') {
+       drawingTools.setDrawModes(['polygon']);
       // Get coordinates of the polygon
       var coords2 = geom.coordinates().getInfo();
       print('Polygon Coordinates:', coords2);
       
-      // You can add further processing for polygon geometry here
+      // Reduce the polygon to its centroid
+      var centroid = polygon.centroid();
+      print(centroid);
       
+      
+      // You can add further processing for polygon geometry here
     } else {
       print('Unsupported geometry type:', geomType);
     }
