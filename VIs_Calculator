@@ -2243,13 +2243,23 @@ var projectName = ui.Label({value: '______VEGETATION INDICES______ CALCULATOR', 
 
 
 
+
+
+
+
+
+
+
+
+
+//***************************************************************************************************
 // Function to validate the date input
-function validateDate(inputDate, minDate) {
+function validateDate(inputDate, minDate, maxDate) {
   var input = ee.Date(inputDate);
   var min = ee.Date(minDate);
-  return input.millis().gte(min.millis());
+  var max = ee.Date(maxDate);
+  return input.millis().gte(min.millis()).and(input.millis().lte(max.millis()));
 }
-
 
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
@@ -2260,49 +2270,37 @@ var data_T = ui.Panel({
   ]
 });
 
-
 // Label to display error messages
 var errorMessage = ui.Label('', {color: 'red'});
 
-// Create a Textbox for the start date
-var startDateBox = ui.Textbox({
-  placeholder: 'YYYY-MM-DD',
-  value: '2017-01-02',
+// Create a dropdown for the year
+var yearSelect = ui.Select({
+  items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+  placeholder: 'Select Year',
+  value: '2023',
   onChange: function(value) {
-    if (validateDate(value, '2017-01-01').getInfo()) {
-      print('Selected start date: ', value);
-      errorMessage.setValue(''); // Clear any previous error message
-
+    var year = parseInt(value, 10);
+    if (year >= 2017 && year < 2024) {
+      var startDate = year + '-01-01';
+      var endDate = year + '-12-31';
+      errorMessage.setValue('');    // Clear any previous error message
+      print('Start date: ', startDate);
+      print('End date:',endDate);
+      
     } else {
-      errorMessage.setValue('Start date must be on or after 2017-01-01');
-      //startDateBox.setValue('2017-01-01');
-    }
-  },
-  style: { width: '300px' , padding: '0px'}
-});
-
-// Create a Textbox for the end date
-var endDateBox = ui.Textbox({
-  placeholder: 'YYYY-MM-DD',
-  value: '2024-06-14',
-  onChange: function(value) {
-      if (validateDate(value, '2017-01-01').getInfo()) {
-      print('Selected end date: ', value);
-      errorMessage.setValue(''); // Clear any previous error message
-    } else {
-      errorMessage.setValue('End date must be after 2017-02-01');
+      errorMessage.setValue('Year must be between 2017 and 2023');
     }
   },
   style: { width: '300px', padding: '0px' }
 });
 
 
-var startDateLabel = ui.Label({value: 'Start date:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
-var endDateLabel = ui.Label({value: 'End date:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px'}});
+//year label
+var yearLabel = ui.Label({value: 'Year:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
 
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
-  widgets: [startDateLabel, startDateBox, endDateLabel, endDateBox, errorMessage],
+  widgets: [yearLabel, yearSelect, errorMessage],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
 });
@@ -2342,17 +2340,19 @@ var indexSelect = ui.Select({
     ],
     placeholder: 'Select an index',
     value: 'RVI',
-    style: {width: '350px', padding: '40px 20px', border: '3px solid darkgray'},
     onChange: function(selectedIndex) {
         print('Selected index: ', selectedIndex);
-    }
+    },
+    style: {width: '300px', padding: '0px'}
+
 }); 
 
+var VIsLabel = ui.Label({value: 'VI Index:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
 
 var indexSelectPlaceholder= ui.Panel({
-      layout: ui.Panel.Layout.flow("horizontal"),
-      style: {position: 'top-center'},
-      widgets: [indexSelect] 
+      widgets: [VIsLabel, indexSelect],
+      layout: ui.Panel.Layout.flow('vertical'),
+      style: {position: 'top-center', padding: '10px'},
   });
 
 
@@ -2363,27 +2363,7 @@ var indexSelectPlaceholder= ui.Panel({
 
 
 
-//********************************************************************************* GESTISCE POlygon creation
-var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
-var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '110px', fontSize: '15px' });
-function Edit(){
-  Map.clear();
-  Map.add(openButton);
-  valC1.style().set('shown', false);
-  Map.drawingTools().layers().forEach(function (layer) {
-    layer.setShown(true);
-  });
-  Map.style().set('cursor', 'hand');
-}
-var valC1 = ui.Panel({
-  layout: ui.Panel.Layout.flow("horizontal"),
-  style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
-  widgets: [ui.Label('VI map display', { backgroundColor: "#eceaea", color: '#000000' }), 
-  ui.Label(' min:', { backgroundColor: "#eceaea", color: '#615b58' }), 
-  minBox_C1, ui.Label('max:', { backgroundColor: "#eceaea", color: '#615b58' }), 
-  maxBox_C1]
-});
+
 //************************************************************************************************************
 
 var regionPuglia;  // Variable which contains the selected region
@@ -2400,22 +2380,17 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxSud.setValue(selectedCheckbox === 'Sud');
 }
 
-
-
-
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function(checked) {
-    if (checked) {
-    updateCheckboxes('Nord');
-    regionPuglia = ulivetiNord;
-    print("Nord");
-    else {
-    updateCheckboxes('');
+  if (checked) {
+  updateCheckboxes('Nord');
+  regionPuglia = ulivetiNord;
+  print("Nord");
+  }else {
+  updateCheckboxes('');
   }
   
 });
-
-
 checkboxCentrale.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Centrale');
@@ -2424,10 +2399,10 @@ checkboxCentrale.onChange(function(checked) {
     updateCheckboxes('');
   }
 });
-
 checkboxSud.onChange(function(checked) {
   if (checked) {
     updateCheckboxes('Sud');
+    regionPuglia = ulivetiLecce; 
   } else {
     updateCheckboxes('');
   }
@@ -2464,14 +2439,54 @@ var runButton = ui.Button({
 });
 
 
-
-
 // Create a horizontal panel for checkboxes
 var checkboxPanel = ui.Panel({
   widgets: [checkboxNord, checkboxCentrale,checkboxSud],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: {stretch: 'horizontal'}
 });
+
+
+
+
+
+//********************************************************************************* GESTISCE POlygon creation
+var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
+var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '110px', fontSize: '15px' });
+function Edit(){
+  Map.clear();
+  Map.add(openButton);
+  valC1.style().set('shown', false);
+  Map.drawingTools().layers().forEach(function (layer) {
+    layer.setShown(true);
+  });
+  Map.style().set('cursor', 'hand');
+}
+var valC1 = ui.Panel({
+  layout: ui.Panel.Layout.flow("horizontal"),
+  style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
+  widgets: [ui.Label('VI map display', { backgroundColor: "#eceaea", color: '#000000' }), 
+  ui.Label(' min:', { backgroundColor: "#eceaea", color: '#615b58' }), 
+  minBox_C1, ui.Label('max:', { backgroundColor: "#eceaea", color: '#615b58' }), 
+  maxBox_C1]
+});
+
+//*********************************************************************************************************
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
