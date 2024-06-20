@@ -2435,7 +2435,7 @@ function addGraphs(year, selectedRegion) {
   });
   
   
-  return [chart, chart2]
+  return [chart, chart2];
  
 }
 
@@ -2480,7 +2480,7 @@ var graphButton = ui.Button({
 
         if (year && selectedRegion) {
             //Calculate function
-            [chart, chart2] = addGraphs(year, selectedRegion);
+            var [chart, chart2] = addGraphs(year, selectedRegion);
             print(chart);
             print(chart2);
             errorMessage.setValue(''); // Clear any previous error message
