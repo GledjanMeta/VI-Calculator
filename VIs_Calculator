@@ -2002,17 +2002,6 @@ var closeButton = ui.Button({
 var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: style_.titleWebApp });
 
 
-
-// Create a horizontal panel for minimize and Title
-var minTitle_placeholder = ui.Panel({
-  widgets: [closeButton, projectName],
-  layout: ui.Panel.Layout.flow('horizontal'),
-  style: { stretch: 'horizontal' }
-});
-
-
-
-
 //***********************************************************************************************
 
 // Label to display error messages
@@ -2633,7 +2622,7 @@ var valC1 = ui.Panel({
 //******************************************************************************************
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [minTitle_placeholder, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, buttonsPanel, editSelection],
+  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, buttonsPanel, editSelection],
   style: {
     width: '400px',
     margin: 'auto',
