@@ -222,6 +222,7 @@ var closeButton = ui.Button({
     controlPanel.style().set('shown', false), 
     openButton.style().set('shown', true)}
 });
+
 var projectName = ui.Label({value: ' VEGETATION INDICES ', style: style_.titleWebApp});
 
 //***********************************************************************************************
