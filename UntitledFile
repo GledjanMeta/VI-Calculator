@@ -1,0 +1,86 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var predefinedGeometry = 
+    /* color: #98ff00 */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Geometry.Polygon(
+        [[[16.238017591357835, 41.16955152826511],
+          [16.238017591357835, 40.85661099742621],
+          [16.836772474170335, 40.85661099742621],
+          [16.836772474170335, 41.16955152826511]]], null, false);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
+var longitude;
+var latitude;
+
+
+// Initialize the drawing tools
+
+// Function to handle drawn geometries
+function handleDrawnGeometries(geom) {
+  var geomType = geom.type().getInfo();
+  var pointGeometry;
+  switch (geomType) {
+    case 'Point':
+      // Set the draw modes to include only points
+      drawingTools.setDrawModes(['point']);
+      // Get coordinates of the point
+      var coords = geom.coordinates().getInfo();
+      print('Point Coordinates:', coords);
+      // Create a point geometry
+      pointGeometry = ee.Geometry.Point(coords);
+      print(pointGeometry);
+      // Call handler
+      handlePoint(pointGeometry);
+      break;
+
+    case 'Polygon':
+      // Set the draw modes to include only polygons
+      drawingTools.setDrawModes(['polygon']);
+      // Reduce the polygon to its centroid point
+      pointGeometry = geom.centroid();
+      print(pointGeometry);
+      // Call handler
+      handlePoint(pointGeometry);
+      break;
+
+    default:
+      print('Unsupported geometry type:', geomType);
+  }
+}
+
+// Function to handle point geometry
+function handlePoint(pointGeometry) {
+  // Check if the point is within the uliveti region
+  var coords = pointGeometry.coordinates().getInfo();
+  var isWithinRegion = ulivetiCollection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+  
+  if (isWithinRegion) {
+    longitude = coords[0];
+    latitude = coords[1];
+    print('Point', coords, 'is within the uliveti region.');
+  } else {
+    print('Point', coords, 'is outside the uliveti region.');
+  }
+}
+
+// Listen for drawing events
+drawingTools.onDraw(function (event) {
+  handleDrawnGeometries(event.geometry);
+});
+
+// Function to check if a point is within the predefined rectangle
+function checkPointInPredefinedRectangle(point) {
+  var isWithinRectangle = predefinedGeometry.contains(point, ee.ErrorMargin(1)).getInfo();
+  if (isWithinRectangle) {
+    print('Point', point.coordinates().getInfo(), 'is within the predefined rectangle.');
+  } else {
+    print('Point', point.coordinates().getInfo(), 'is outside the predefined rectangle.');
+  }
+}
+
+// Example usage with predefined geometry
+var examplePoint = ee.Geometry.Point([16.5, 41]);
+checkPointInPredefinedRectangle(examplePoint);
