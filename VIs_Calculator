@@ -2260,7 +2260,10 @@ var chartPanel = ui.Panel({
     width: '600px',
     position: 'top-right',
     padding: '10px',
-    backgroundColor: 'lightgray'
+    backgroundColor: 'lightgray',
+    shown: false,    // Initially shown
+    height: '100%',
+    border: '3px solid #3b5703',
   }
 });
 
@@ -2457,13 +2460,6 @@ function addGraphs(year, selectedRegion) {
   ui.root.insert(5, chartPanel);
  isFirstExecutionChart = false;
 }
-
-
-
-
-
-
-
 
 
 
