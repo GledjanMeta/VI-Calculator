@@ -2181,12 +2181,9 @@ function handleDrawnGeometries(geom) {
     case 'Point':
       // Set the draw modes to include only points
       drawingTools.setDrawModes(['point']);
-      // Get coordinates of the point
-      var coords = geom.coordinates().getInfo();
-      print('Point Coordinates:', coords);
       // Create a point geometry
-      pointGeometry = ee.Geometry.Point(coords);
-      print(pointGeometry);
+      pointGeometry = geom;
+      print('Point Geometry:', pointGeometry);
       // Call handler
       handlePoint(pointGeometry);
       break;
@@ -2196,7 +2193,7 @@ function handleDrawnGeometries(geom) {
       drawingTools.setDrawModes(['polygon']);
       // Reduce the polygon to its centroid point
       pointGeometry = geom.centroid();
-      print(pointGeometry);
+      print('Centroid Geometry:', pointGeometry);
       // Call handler
       handlePoint(pointGeometry);
       break;
@@ -2215,29 +2212,34 @@ function handlePoint(pointGeometry) {
   ];
 
   // Get the coordinates of the point
-  var coords = ee.List(pointGeometry.coordinates());
+  var coords = pointGeometry.coordinates();
 
-  // Check if the point is within any of the uliveti regions
-  var isPointWithinAnyRegion = false;
-
-  uliveti.forEach(function(region) {
-    var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1));
-    isWithinRegion.evaluate(function(result) {
-      if (result) {
-        coords.evaluate(function(c) {
-          longitude = c[0];
-          latitude = c[1];
-          print('Point', c, 'is within the region:', region.name);
-          updateCheckboxes(region.name);
-        });
-        isPointWithinAnyRegion = true;
-      }
+  // Initialize the region check
+  var checkRegions = uliveti.map(function(region) {
+    return region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).map(function(contained) {
+      return ee.Dictionary({name: region.name, contained: contained});
     });
   });
 
-  coords.evaluate(function(c) {
+  // Evaluate the results
+  ee.List(checkRegions).evaluate(function(results) {
+    var isPointWithinAnyRegion = false;
+    results.forEach(function(result) {
+      if (result.contained) {
+        isPointWithinAnyRegion = true;
+        coords.evaluate(function(c) {
+          longitude = c[0];
+          latitude = c[1];
+          print('Point', c, 'is within the region:', result.name);
+          updateCheckboxes(result.name);
+        });
+      }
+    });
+
     if (!isPointWithinAnyRegion) {
-      print('Point', c, 'is outside all regions.');
+      coords.evaluate(function(c) {
+        print('Point', c, 'is outside all regions.');
+      });
     }
   });
 }
