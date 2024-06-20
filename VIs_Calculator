@@ -2176,66 +2176,98 @@ drawingTools.onDraw(function(event) {
   handleDrawnGeometries(event);
 });
 
+
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   if (geom) {  // Check if geometry is defined
     var geomType = geom.type().getInfo();
-
-    if (geomType === 'Point') {
-      // Set the draw modes to include only points
-      drawingTools.setDrawModes(['']);
+    var pointGeometry;
+    switch (geomType) {
+      case 'Point':
+        // Set the draw modes to include only points
+        drawingTools.setDrawModes(['']);
+        // Get coordinates of the point
+        var coords = geom.coordinates().getInfo();
+        print('Point Coordinates:', coords);
+        // Create a point geometry
+        pointGeometry = ee.Geometry.Point(coords);
+        
+        //Call handler
+        handlePoint(pointGeometry);
+        break;
       
-      // Get coordinates of the point
-      var coords = geom.coordinates().getInfo();
-      print('Point Coordinates:', coords);
+      case 'Polygon':
+        // Set the draw modes to include only polygons
+        drawingTools.setDrawModes(['polygon']);
+        // Get coordinates of the polygon
+        var coords2 = geom.coordinates().getInfo();
+        print('Polygon Coordinates:', coords2);
+        // Reduce the polygon to its centroid point
+        pointGeometry = geom.centroid();
+        print(centroid);
+        
+        //Call handler
+        handlePoint(pointGeometry);
+        break;
       
-      // Create a point geometry
-      var pointGeometry = ee.Geometry.Point(coords);
-      
-      // Define the feature collections and their names
-      var uliveti = [
-        {name: 'Nord', collection: ulivetiNord},
-        {name: 'Centrale', collection: ulivetiCentrale},
-        {name: 'Sud', collection: ulivetiLecce}
-      ];
-      
-      // Check if the point is within any of the uliveti regions
-      var isPointWithinAnyRegion = false;
-      uliveti.forEach(function(region) {
-        var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
-        if (isWithinRegion) {
-          updateCheckboxes(region.name);
-          longitude = coords[0];
-          latitude = coords[1];
-          print('Point', coords, 'is within the region:', region.name);
-          
-          isPointWithinAnyRegion = true;
-        }
-      });
-      
-      if (!isPointWithinAnyRegion) {
-        print('Point', coords, 'is outside all regions.');
-      }
-
-    } else if (geomType === 'Polygon') {
-       drawingTools.setDrawModes(['polygon']);
-      // Get coordinates of the polygon
-      var coords2 = geom.coordinates().getInfo();
-      print('Polygon Coordinates:', coords2);
-      
-      // Reduce the polygon to its centroid
-      var centroid = polygon.centroid();
-      print(centroid);
-      
-      
-      // You can add further processing for polygon geometry here
-    } else {
-      print('Unsupported geometry type:', geomType);
+      default:
+        print('Unsupported geometry type:', geomType);
     }
   } else {
     print('No geometry drawn.');
   }
 }
+
+
+
+
+
+
+
+function handlePoint(pointGeometry) {
+  /*
+  // Set the draw modes to include only points
+  drawingTools.setDrawModes(['']);
+  
+  // Get coordinates of the point
+  var coords = pointGeom.coordinates().getInfo();
+  print('Point Coordinates:', coords);
+  
+  // Create a point geometry
+  var pointGeometry = ee.Geometry.Point(coords);
+  */
+  
+  
+  
+  // Define the feature collections and their names
+  var uliveti = [
+    {name: 'Nord', collection: ulivetiNord},
+    {name: 'Centrale', collection: ulivetiCentrale},
+    {name: 'Sud', collection: ulivetiLecce}
+  ];
+  
+  // Check if the point is within any of the uliveti regions
+  var isPointWithinAnyRegion = false;
+  uliveti.forEach(function(region) {
+    var isWithinRegion = region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
+    if (isWithinRegion) {
+      updateCheckboxes(region.name);
+      longitude = coords[0];
+      latitude = coords[1];
+      print('Point', coords, 'is within the region:', region.name);
+      
+      isPointWithinAnyRegion = true;
+    }
+  });
+  
+  if (!isPointWithinAnyRegion) {
+    print('Point', coords, 'is outside all regions.');
+  }
+}
+
+
+
+
 
 
 // Function to remove all markers and layers
