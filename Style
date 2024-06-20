@@ -14,8 +14,8 @@ exports.closeButton= { fontSize: '26px', position: 'top-left', color: '#000000',
 
 
 //Widget style
-exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#1a791a",  margin: '8px 8px 8px 8px'};
-exports.styleDatWiget= {backgroundColor: "#1a791a", color: "#ffffff", margin: '2px 5px'};
+exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#3b5703",  margin: '8px 8px 8px 8px'};
+exports.styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};
 
 
 
@@ -34,7 +34,7 @@ exports.styleTexbox1= {color: '#000000', width: '97px'};
 
 
 //label style
-exports.titleWebApp={ fontSize: '18px', fontWeight: 'bold',color:'#1a791a', textAlign: 'center',  margin: 'auto', padding: '0px 30px'};
+exports.titleWebApp={ fontSize: '20px', fontWeight: 'bold', color:'#3b5703', textAlign: 'center',  margin: 'auto', padding: '0px 30px'}; //USED
 
 
 
