@@ -2382,11 +2382,11 @@ function addGraphs(year, selectedRegion) {
                 .map(vegetationIndices);
 
 
-  var simplifiedROI = selectedRegion.geometry().simplify(1000); // Adjust tolerance as needed
+  var simplifiedROI = selectedRegion.geometry().simplify(10000); // Adjust tolerance as needed
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
-    reducer: ee.Reducer.mean(),
+    reducer: ee.Reducer.first(),
     scale: 1000,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
