@@ -2420,8 +2420,8 @@ var controlPanel = ui.Panel({
         padding: '5px',
         shown: true,    // Initially shown
         height: '100%',
-        border: '4px solid #3b5703',
-        backgroundColor: '#d3d3d3',
+        border: '3px solid #3b5703',
+        //backgroundColor: '#d3d3d3',
     }
 });
 
