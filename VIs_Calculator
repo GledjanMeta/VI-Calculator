@@ -2233,6 +2233,24 @@ function handleDrawnGeometries(geom) {
 }
 
 
+// Function to remove all markers and layers
+function clearAllMarkers() {
+  // Clear any drawn geometries using the drawing tools
+  drawingTools.layers().forEach(function(layer) {
+    drawingTools.layers().remove(layer);
+  });
+
+  // Remove all layers from the map
+  Map.layers().forEach(function(layer) {
+    Map.layers().remove(layer);
+  });
+
+  // Optionally, reset drawing tools
+  drawingTools.setDrawModes(['point']);
+  drawingTools.stop();
+  drawingTools.clear();
+}
+
 
 
 
@@ -2328,7 +2346,7 @@ var runButton = ui.Button({
         var year = yearSelect.getValue();
 
         if (selectedIndex && year && selectedRegion) {
-            
+            clearAllMarkers();
             //Calculate function
             addIndexLayer(selectedIndex, year, selectedRegion);
             errorMessage.setValue(''); // Clear any previous error message
