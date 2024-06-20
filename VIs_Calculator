@@ -2342,13 +2342,14 @@ function addGraphs(year, selectedRegion) {
 
 
  var chart = ui.Chart.image.series({
-    imageCollection: img.select(['GNDVI', 'GRNDVI', 'NDUI','NDVI', 'NDWI']),
+    imageCollection: img.select(['RVI','NDVI','GNDVI', 'NDGRI','NDWI']),
     region: ROI,
     reducer: ee.Reducer.mean(),
     scale: 100,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   })
-  
+
+
 // Add options to customize the chart
   chart.setOptions({
     title: 'Vegetation Indices Over Time in '+ selectedRegion + " "+year, // Add a chart title
@@ -2385,10 +2386,10 @@ function addGraphs(year, selectedRegion) {
     chartArea: {backgroundColor: 'EBEBEB'}   
   });
   
-  
+
   //*************************************************** CHART 2 **********************************
   var chart2 = ui.Chart.image.series({
-    imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
+    imageCollection: img.select([ 'TVI','MTVI', 'SAVI','OSAVI','SAVI2','MSAVI' 'EVI', 'EVI2', 'GDVI','LSWI']),
     region: ROI,
     reducer: ee.Reducer.mean(),
     scale: 1000,        // Adjust scale as needed
