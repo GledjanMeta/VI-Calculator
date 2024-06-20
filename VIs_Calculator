@@ -2258,7 +2258,7 @@ var legend = ui.Panel({
 var chartPanel = ui.Panel({
   style: {
     width: '400px',
-    position: 'right',
+    position: 'top-left',
     padding: '10px',
     backgroundColor: 'lightgray'
   }
@@ -2454,7 +2454,7 @@ function addGraphs(year, selectedRegion) {
   
   chartPanel.add(chart);
   chartPanel.add(chart2)
-  Map.add(chartPanel);
+  ui.root.insert(0, chartPanel);
  isFirstExecutionChart = false;
 }
 
@@ -2489,6 +2489,8 @@ var runButton = ui.Button({
             }
             //Calculate function
             addIndexLayer(selectedIndex, year, selectedRegion);
+            chartPanel.style().set('shown', false), 
+
             errorMessage.setValue(''); // Clear any previous error message
 
         } else {
@@ -2510,6 +2512,7 @@ var graphButton = ui.Button({
         if (year && selectedRegion) {
             //Calculate function
             addGraphs(year, selectedRegion);
+            chartPanel.style().set('shown', true),
 
             
             errorMessage.setValue(''); // Clear any previous error message
