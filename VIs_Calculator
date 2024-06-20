@@ -2111,6 +2111,7 @@ function addIndexLayer(img, chosenIndex, year) {
     
     //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
 
+    // Variable which conatins the title of the Legend
     var legendTitle = ui.Label({
       value: "Legend " + chosenIndex,
       style: {fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0',padding: '10px'}
