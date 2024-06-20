@@ -2214,40 +2214,35 @@ function handlePoint(pointGeometry) {
   // Get the coordinates of the point
   var coords = pointGeometry.coordinates();
 
-  // Initialize the region check
+  // Check if the point is within any of the uliveti regions
   var checkRegions = uliveti.map(function(region) {
-    return region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).map(function(contained) {
-      return ee.Dictionary({name: region.name, contained: contained});
-    });
+    return region.collection.geometry().contains(pointGeometry, ee.ErrorMargin(1)).getInfo();
   });
 
   // Evaluate the results
-  ee.List(checkRegions).evaluate(function(results) {
-    var isPointWithinAnyRegion = false;
-    results.forEach(function(result) {
-      if (result.contained) {
-        isPointWithinAnyRegion = true;
-        coords.evaluate(function(c) {
-          longitude = c[0];
-          latitude = c[1];
-          print('Point', c, 'is within the region:', result.name);
-          updateCheckboxes(result.name);
-        });
-      }
-    });
+  var isPointWithinAnyRegion = false;
+  var coordsList = coords.getInfo();
 
-    if (!isPointWithinAnyRegion) {
-      coords.evaluate(function(c) {
-        print('Point', c, 'is outside all regions.');
-      });
+  checkRegions.forEach(function(isWithinRegion, index) {
+    if (isWithinRegion) {
+      isPointWithinAnyRegion = true;
+      longitude = coordsList[0];
+      latitude = coordsList[1];
+      print('Point', [longitude, latitude], 'is within the region:', uliveti[index].name);
+      updateCheckboxes(uliveti[index].name);
     }
   });
+
+  if (!isPointWithinAnyRegion) {
+    print('Point', coordsList, 'is outside all regions.');
+  }
 }
 
 drawingTools.onDraw(function(event) {
   // Continue drawing without stopping the drawing tools
   handleDrawnGeometries(event);
 });
+
 
 
 
@@ -2261,7 +2256,7 @@ function clearAllMarkers() {
 
   // Remove all layers from the map
   Map.layers().forEach(function(layer) {
-    Map.layers().remove(layer);
+  Map.layers().remove(layer);
   });
 
   // Optionally, reset drawing tools
