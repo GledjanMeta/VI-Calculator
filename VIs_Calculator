@@ -2326,6 +2326,122 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
 
 
 
+// Function to add a specific layer to the map based on the chosen index
+function addGraphs(year, selectedRegion) {
+   
+    //var index = style_.visParams[chosenIndex];
+    var startDate = year + '-01-01';
+    var endDate = year + '-12-31';
+    
+    
+    //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
+    var img = L2_A.filterBounds(selectedRegion)
+                          .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                          .filterDate(startDate, endDate)
+                          .map(vegetationIndices)
+
+
+ var chart = ui.Chart.image.series({
+    imageCollection: img.select(['GNDVI', 'GRNDVI', 'NDUI','NDVI', 'NDWI']),
+    region: ROI,
+    reducer: ee.Reducer.mean(),
+    scale: 100,        // Adjust scale as needed
+    xProperty: 'system:time_start', // gets the image at a specific time 
+  })
+  
+// Add options to customize the chart
+  chart.setOptions({
+    title: 'Vegetation Indices Over Time in '+ selectedRegion + " "+year, // Add a chart title
+    titleTextStyle: {
+      fontSize: 18,      // Set the font size for the title
+      bold: true,        // Make the title bold
+      textAlign: 'center' // Center-align the title
+    },
+    vAxis: {
+      title: 'Index Value', // Y-axis label
+      minValue: -1,        // Minimum Y-axis value
+      maxValue: 1,         // Maximum Y-axis value
+      //scaleType: 'log'     // Set scale to logarithmic
+  
+    },
+    hAxis: {
+      title: 'Date', // X-axis label
+      format: 'MMM-yyyy'
+    },
+    series: {
+      0: {lineWidth: 2, color: 'green', pointSize: 3},
+      1: {lineWidth: 2.2, color: '#ff4d01', lineDashStyle: [15, 4], pointSize: 4},
+      2: {lineWidth: 2.4, color: 'black', pointShape: 'square', pointSize: 4},
+      3: {lineWidth: 3, color: 'red', pointShape: '*', pointSize: 3, tooltip: {textStyle: {fontSize: 12}}},
+      4: {lineWidth: 2.6, color: 'blue', pointSize: 3},
+  
+    },
+    legend: {
+      position: 'right'     // Position of the legend
+    },
+    curveType: 'function',    // Smoothing option for lines
+    backgroundColor: '#f0f8ff', // Change background color
+  
+    chartArea: {backgroundColor: 'EBEBEB'}   
+  });
+  
+  
+  //*************************************************** CHART 2 **********************************
+  var chart2 = ui.Chart.image.series({
+    imageCollection: img.select(['NGVI', 'SRVI', 'RVI', 'EVI', 'EVI2', 'GDVI', 'TVI', 'MTVI', 'MSAVI', 'OSAVI']),
+    region: ROI,
+    reducer: ee.Reducer.mean(),
+    scale: 1000,        // Adjust scale as needed
+    xProperty: 'system:time_start', // gets the image at a specific time 
+  });
+  
+  chart2.setOptions({
+    title: 'Vegetation Indices Over Time in '+ selectedRegion + " "+year, // Add a chart title
+    titleTextStyle: {
+      fontSize: 18,      // Set the font size for the title
+      bold: true,        // Make the title bold
+      textAlign: 'center' // Center-align the title
+    },
+    vAxis: {
+      title: 'Index Value', // Y-axis label
+      minValue: -1,        // Minimum Y-axis value
+      maxValue: 1,         // Maximum Y-axis value
+      //scaleType: 'log'     // Set scale to logarithmic
+  
+    },
+    hAxis: {
+      title: 'Date', // X-axis label
+      format: 'MMM-yyyy'
+    },
+    series: {
+      0: {lineWidth: 2, pointSize: 4},
+      1: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+      2: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+      3: {lineWidth: 2, pointSize: 4},
+      4: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+      5: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+      6: {lineWidth: 2, pointSize: 4},
+      7: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+      8: {lineWidth: 2, pointShape: 'square', pointSize: 4},
+    },
+    legend: {
+      position: 'right'     // Position of the legend
+    },
+    curveType: 'function',    // Smoothing option for lines
+    backgroundColor: '#f0f8ff', // Change background color
+  
+    chartArea: {backgroundColor: 'EBEBEB'}   
+  });
+ 
+}
+
+
+
+// ===============================================================================
+//  RUN BUTTONS
+// ===============================================================================
+
+
 // Create a button to run the code and add the layer
 var runButton = ui.Button({
     label: 'ADD MASK',
@@ -2351,10 +2467,33 @@ var runButton = ui.Button({
 
 
 
+// Create a button to run the code and add the layer
+var graphButton = ui.Button({
+    label: 'ADD GRAPH',
+    onClick: function() {
+        var selectedIndex = indexSelect.getValue();
+        var year = yearSelect.getValue();
+
+        if (year && selectedRegion) {
+            //Calculate function
+            addGraphs(year, selectedRegion);
+            errorMessage.setValue(''); // Clear any previous error message
+
+        } else {
+          errorMessage.setValue('You must select');
+        }
+    }
+});
 
 
 
 
+// Create a horizontal panel for checkboxes
+var buttonsPanel = ui.Panel({
+  widgets: [runButton, graphButton],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: {stretch: 'horizontal'}
+});
 
 
 
@@ -2457,6 +2596,12 @@ Map.add(site_puglia);
 //Map.centerObject(region, 9);
 //Map.centerObject(region, 9); // Center the map on the ROI
 //Map.setOptions('Hybrid');   //Makes the Map Satellite mode
+
+
+
+
+
+
 
 
 
