@@ -2063,7 +2063,7 @@ var yearSelect = ui.Select({
   style: { width: '300px', padding: '0px' }
 });
 //year label
-var yearLabel = ui.Label({value: 'Year:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
+var yearLabel = ui.Label({value: 'Year:', style: { fontSize: '16px', fontWeight: 'bold', color:'#3b5703', padding: '0px' }});
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
   widgets: [yearLabel, yearSelect, errorMessage],
@@ -2108,7 +2108,7 @@ var indexSelect = ui.Select({
     style: {width: '300px', padding: '0px'}
 
 }); 
-var VIsLabel = ui.Label({value: 'VI Index:', style: { fontSize: '14px', fontWeight: 'bold', color:'darkgray', padding: '0px' }});
+var VIsLabel = ui.Label({value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color:'#3b5703', padding: '0px' }});
 var indexSelectPlaceholder= ui.Panel({
       widgets: [VIsLabel, indexSelect],
       layout: ui.Panel.Layout.flow('vertical'),
