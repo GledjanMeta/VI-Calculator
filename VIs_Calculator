@@ -2072,8 +2072,7 @@ var datePanel = ui.Panel({
 
 
 
-//*****************************************************************************************************
-
+//**********************************************************************************************************************
 var index_T= ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: style_.styleDatWiget, //border: '0.5px solid #000000' 
@@ -2114,9 +2113,7 @@ var indexSelectPlaceholder= ui.Panel({
       style: {position: 'top-center', padding: '10px'},
   });
 
-
-
-//************************************************************************************************************
+//*********************************************************************************************************************
 
 var selectedRegion;  // Variable which contains the selected region
 
@@ -2134,11 +2131,11 @@ function updateCheckboxes(selectedCheckbox) {
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function(checked) {
   if (checked) {
-  updateCheckboxes('Nord');
-  selectedRegion = ulivetiNord;
-  print("Nord");
-  }else {
-  updateCheckboxes('');
+    updateCheckboxes('Nord');
+    selectedRegion = ulivetiNord;
+    print("Nord");
+  }else{
+    updateCheckboxes('');
   }
   
 });
@@ -2171,7 +2168,6 @@ var checkboxPanel = ui.Panel({
 
 
 //******************************************************************************************
-
 var longitude;
 var latitude;
 
@@ -2235,7 +2231,9 @@ function handleDrawnGeometries(geom) {
 }
 
 
-/*
+
+
+
 
 
 //**********************************************************************************
@@ -2444,6 +2442,9 @@ Map.add(titulo);
 Map.add(site_puglia);
 Map.centerObject(region, 9);
 //Map.setOptions('Hybrid');   //Makes the Map Satellite mode
+
+
+
 
 
 /* Sentinel-2 Level-2A Bands:
