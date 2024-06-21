@@ -2198,6 +2198,7 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
                 })
                 .mean()
                 .clip(selectedRegion);
+    print(img);
                 
                 
                 
