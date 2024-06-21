@@ -2334,14 +2334,37 @@ var graph_T = ui.Panel({
 var chartPanel = ui.Panel({
   widgets: [graph_T],
   style: {
-    width: '600px',
+    width: '60%',
+    height: '100%',
     position: 'top-right',
     padding: '0px',
     shown: false,    // Initially closed
-    height: '100%',
     //border: '3px solid #3b5703',
   }
 });
+
+
+
+// Function to dynamically update the chart panel size and position
+function updateChartPanelStyle() {
+  var width = window.innerWidth;
+  var height = window.innerHeight;
+
+  chartPanel.style().set({
+    width: (width * 0.8) + 'px', // Set width to 80% of window width
+    height: (height * 0.6) + 'px', // Set height to 60% of window height
+    left: (width * 0.1) + 'px', // Center horizontally
+    top: (height * 0.2) + 'px' // Center vertically
+  });
+}
+
+// Call the function initially
+updateChartPanelStyle();
+
+// Add event listener to update the panel on window resize
+window.addEventListener('resize', updateChartPanelStyle);
+
+
 
 
 // Function to add a specific layer to the map based on the chosen index
@@ -2366,11 +2389,12 @@ function addGraphs(year, selectedRegion) {
 
 
   var simplifiedROI = selectedRegion.geometry().simplify(10000); // Adjust tolerance as needed
+  
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
     reducer: ee.Reducer.mean(),
-    scale: 1000,        // Adjust scale as needed
+    scale: 1000,                // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
 
