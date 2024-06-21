@@ -2561,13 +2561,13 @@ var runButton = ui.Button({
         map.setCenter(longitude, latitude, 9);           // Center the map on the extracted coordinates
       }
       //Calculate function
-      if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)};
+      if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)}
       
       addIndexLayer(selectedIndex, year, selectedRegion);
       
-        chartPanel.style().set('shown', false),
-        errorMessageIndex.setValue(''), // Clear any previous error message
-        errorMessageDate.setValue('');
+      chartPanel.style().set('shown', false),
+      errorMessageIndex.setValue(''), // Clear any previous error message
+      errorMessageDate.setValue('');
     } else {
       errorMessageIndex.setValue('You must select ');
     }
@@ -2609,7 +2609,7 @@ var animationButton = ui.Button({
       
       //Calculate function
       var palette_VI = style_.visParams[selectedIndex].palette
-      var animationPanel = animation_VI.generateNDVIGif(startDate, endDate, region, palette_VI, selectedIndex);
+      var animationPanel = animation_VI.generateNDVIGif(region, startDate, endDate, palette_VI, selectedIndex);
       
       splitPanel.setSecondPanel(animationPanel),
       animationPanel.style().set('shown', true),
