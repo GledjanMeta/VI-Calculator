@@ -1,5 +1,21 @@
 
+/*
 
+  The function `generateNDVIGif` creates an animated GIF showing the median NDVI (Normalized Difference Vegetation Index) 
+  for a specified region over a given time period. It performs the following steps:
+  
+  1. Loads MODIS NDVI Data: Imports the MODIS NDVI image collection and selects the NDVI band.
+  2. Masks the Region: Applies a mask to focus on the specified region.
+  3. Groups by Day of Year: Groups images by the day of the year (DOY) to enable temporal compositing.
+  4. Joins Image Collections: Joins images from the full collection with those from a specific year to match by DOY.
+  5. Reduces Composites: Applies a median reducer to composites of matching DOY collections.
+  6. Visualizes Images: Creates RGB visualization images using specified color palette parameters.
+  7. Generates GIF: Produces an animated GIF from the visualization images and prints the GIF URL to the console.
+  
+  This function helps visualize vegetation changes over time within the specified region.
+
+
+*/
 
 
 exports.generateNDVIGif = function generateNDVIGif(region, startDate, endDate, palette) {
@@ -68,22 +84,3 @@ exports.generateNDVIGif = function generateNDVIGif(region, startDate, endDate, p
 
 
 
-/*
-
-  The function `generateNDVIGif` creates an animated GIF showing the median NDVI (Normalized Difference Vegetation Index) 
-  for a specified region over a given time period. It performs the following steps:
-  
-  1. Loads MODIS NDVI Data: Imports the MODIS NDVI image collection and selects the NDVI band.
-  2. Masks the Region: Applies a mask to focus on the specified region.
-  3. Groups by Day of Year: Groups images by the day of the year (DOY) to enable temporal compositing.
-  4. Joins Image Collections: Joins images from the full collection with those from a specific year to match by DOY.
-  5. Reduces Composites: Applies a median reducer to composites of matching DOY collections.
-  6. Visualizes Images: Creates RGB visualization images using specified color palette parameters.
-  7. Generates GIF: Produces an animated GIF from the visualization images and prints the GIF URL to the console.
-  
-  This function helps visualize vegetation changes over time within the specified region.
-
-
-
-
-*/
