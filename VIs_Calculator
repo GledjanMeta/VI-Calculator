@@ -2334,7 +2334,7 @@ var graph_T = ui.Panel({
 var chartPanel = ui.Panel({
   widgets: [graph_T],
   style: {
-    width: '60%',
+    width: '300px',
     height: '100%',
     position: 'top-right',
     padding: '0px',
@@ -2344,29 +2344,20 @@ var chartPanel = ui.Panel({
 });
 
 //**********************************************************
-// Function to dynamically update the chart panel size and position
-function updateChartPanelStyle(widthPercent, heightPercent, leftPercent, topPercent) {
-  var width = ui.root.style().get('width');
-  var height = ui.root.style().get('height');
 
-  chartPanel.style().set({
-    width: (width * widthPercent) + 'px', // Set width to a percentage of root width
-    height: (height * heightPercent) + 'px', // Set height to a percentage of root height
-    left: (width * leftPercent) + 'px', // Center horizontally
-    top: (height * topPercent) + 'px' // Center vertically
-  });
-}
-
-// Initial call to set the panel size
-updateChartPanelStyle(0.8, 0.6, 0.1, 0.2);
-
-// Add a button to manually trigger the resizing
-var resizeButton = ui.Button({
-  label: 'Resize Chart Panel',
-  onClick: function() {
-    updateChartPanelStyle(0.7, 0.5, 0.15, 0.25); // Example new dimensions
+// Create the split panel
+var splitPanel = ui.SplitPanel({
+  firstPanel: ui.Map(),
+  secondPanel: chartPanel,
+  orientation: 'horizontal',  // Horizontal split, control panel on the right
+  wipe: false,  // Do not allow wiping out the panels completely
+  style: {
+    stretch: 'both'
   }
 });
+
+
+
 
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(year, selectedRegion) {
@@ -2520,8 +2511,9 @@ function addGraphs(year, selectedRegion) {
 
 
 // Insert the chartPanel and resize button into the ui.root
-ui.root.insert(5, chartPanel);
-ui.root.insert(6, resizeButton);
+//ui.root.insert(5, splitPanel);
+Map.add(5, splitPanel);
+
 
 
 // ===========================================================================================
@@ -2558,6 +2550,7 @@ var runButton = ui.Button({
       //Calculate function
       addIndexLayer(selectedIndex, year, selectedRegion);
       chartPanel.style().set('shown', false),
+      splitPanel.style().set('shown', false),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate.setValue('');
     } else {
@@ -2569,7 +2562,7 @@ var runButton = ui.Button({
 
 // Create a button to run the code and add the layer
 var graphButton = ui.Button({
-  label: 'ADD GRAPH',
+  label: 'ADD GRAPHS',
   onClick: function () {
     var year = yearSelector.getValue();
     if (year && selectedRegion) {
