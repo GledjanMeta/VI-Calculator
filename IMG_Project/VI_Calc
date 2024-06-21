@@ -2,7 +2,7 @@
 
 
 
-exports.vegetationIndices = function(img, index) {
+exports.V_Index = function(img, index) {
   var calculatedIndex;
 
   if (index === 'RVI') {
