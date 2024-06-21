@@ -2522,21 +2522,6 @@ function addGraphs(year, selectedRegion) {
 
 
 
-// Function to add a specific layer to the map based on the chosen index
-function addAnimation(year, selectedRegion) {
-
-  //var index = style_.visParams[chosenIndex];
-  var startDate = year + '-01-01';
-  var endDate = year + '-12-31';
-
-  
-}
-
-
-
-
-
-
 
 
 // ===========================================================================================
@@ -2576,7 +2561,10 @@ var runButton = ui.Button({
         map.setCenter(longitude, latitude, 9);           // Center the map on the extracted coordinates
       }
       //Calculate function
+      if(selectedIndex.equal('NDVI')){buttonsPanel.add(animationButton)};
+      
       addIndexLayer(selectedIndex, year, selectedRegion);
+      
         chartPanel.style().set('shown', false),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate.setValue('');
@@ -2610,16 +2598,21 @@ var graphButton = ui.Button({
 var animationButton = ui.Button({
   label: 'ADD ANNIMATION',
   onClick: function () {
-    var year = yearSelector.getValue();
     
-    if (year && selectedRegion) {
+    var year = yearSelector.getValue();
+    var selectedIndex = indexSelector.getValue();
+    
+    if (selectedIndex && year) {
+      //var index = style_.visParams[chosenIndex];
+        var startDate = year + '-01-01';
+        var endDate = year + '-12-31';
       
       //Calculate function
-      addGraphs(year, selectedRegion);
+      var palette_VI = style_.visParams[selectedIndex].palette
+      var animationPanel = animation_VI.generateNDVIGif(startDate, endDate, region, palette_VI, selectedIndex);
       
-      splitPanel.setSecondPanel(chartPanel),
-      chartPanel.style().set('shown', true),
-      
+      splitPanel.setSecondPanel(animationPanel),
+      animationPanel.style().set('shown', true),
       
       errorMessageDate.setValue('');     // Clear any previous error message
 
@@ -2633,7 +2626,7 @@ var animationButton = ui.Button({
 
 // Create a horizontal panel for checkboxes
 var buttonsPanel = ui.Panel({
-  widgets: [runButton, graphButton,animationButton],
+  widgets: [runButton, graphButton],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal' }
 });
