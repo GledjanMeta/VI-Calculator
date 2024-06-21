@@ -2358,7 +2358,8 @@ var splitPanel = ui.SplitPanel({
   orientation: 'horizontal',  // Horizontal split, control panel on the right
   wipe: false,  // Do not allow wiping out the panels completely
   style: {
-    stretch: 'both'
+    stretch: 'both',
+    backgroundColor: '#1D1F21'  // Set background color to Black Pearl
   }
 });
 
@@ -2519,7 +2520,7 @@ function addGraphs(year, selectedRegion) {
 ui.root.add(splitPanel);
 
 // Insert the chartPanel and resize button into the ui.root
-//ui.root.insert(5, splitPanel);
+//ui.root.insert(5, splitPanel);  //static
 
 
 
