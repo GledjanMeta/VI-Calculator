@@ -2235,7 +2235,7 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
   legend.add(legendLabels);
 
   //Add
-  layer = ui.map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
+  layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
   map.add(layer);
   map.add(legend);
   isFirstExecution = false;
@@ -2556,8 +2556,8 @@ var runButton = ui.Button({
       }
       //Calculate function
       addIndexLayer(selectedIndex, year, selectedRegion);
-      chartPanel.style().set('shown', false),
-      splitPanel.style().set('shown', false),
+      //chartPanel.style().set('shown', false),
+      //splitPanel.style().set('shown', false),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate.setValue('');
     } else {
