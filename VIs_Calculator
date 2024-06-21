@@ -1833,7 +1833,9 @@ drawingTools.setDrawModes(['point', 'polygon']);
 
 
 
-
+// ===============================================================================
+// VIs Function
+// ===============================================================================
 // Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
 var vegetationIndices = function (img) {
 
@@ -1960,6 +1962,16 @@ var vegetationIndices = function (img) {
 // ===============================================================================
 // Map Section
 // ===============================================================================
+//Button that opens the panel
+var openButton = ui.Button({
+  label: 'Open Panel',
+  imageUrl: St.IconName('launch'),
+  style: { position: 'top-left' },
+  onClick: function () {
+    controlPanel.style().set('shown', true),
+      openButton.style().set('shown', false);
+  }
+});
 
 //Button that gets our position in real time 
 var positionButton = ui.Button({
@@ -1972,23 +1984,17 @@ var positionButton = ui.Button({
   }
 });
 
-
-//Button that opens the panel
-var openButton = ui.Button({
-  label: 'Open Panel',
-  imageUrl: St.IconName('launch'),
-  style: { position: 'top-left' },
-  onClick: function () {
-    controlPanel.style().set('shown', true),
-      openButton.style().set('shown', false);
-  }
-});
+var site_puglia = ui.Label('PUGLIA');
+site_puglia.style().set('position', 'bottom-right');
+site_puglia.setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
+var title = ui.Label({ value: 'Draw the polygons of the agricultural area using the drawing tools', style: { color: 'red' } });
+title.style().set('position', 'bottom-center');
 
 
-// ===============================================================================
-// Panel Section
-// ===============================================================================
 
+// ===========================================================================================
+// Panel Section LEFT
+// ===========================================================================================
 // Create a button to close the panel
 var closeButton = ui.Button({
   label: 'close Panel',
@@ -1996,16 +2002,16 @@ var closeButton = ui.Button({
   style: { textAlign: 'top-left' },
   onClick: function () {
     controlPanel.style().set('shown', false),
-    openButton.style().set('shown', true);
+      openButton.style().set('shown', true);
   }
 });
 var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: style_.titleWebApp });
 
 
-//***********************************************************************************************
+// ===========================================================================================
 
 // Label to display error messages
-var errorMessage = ui.Label('', { color: 'red' });
+var errorMessageDate = ui.Label('', { color: 'red' });
 
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
@@ -2016,15 +2022,15 @@ var data_T = ui.Panel({
   ]
 });
 // Create a dropdown for the year
-var yearSelect = ui.Select({
+var yearSelector = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
   placeholder: 'Select Year',
-  value: '2017',
+  value: '2017',  //Default value
   onChange: function (value) {
     var year = parseInt(value, 10);
     var startDate = year + '-01-01';
     var endDate = year + '-12-31';
-    errorMessage.setValue('');    // Clear any previous error message
+    errorMessageDate.setValue('');    // Clear any previous error message
     print('Start date: ', startDate);
     print('End date:', endDate);
 
@@ -2033,9 +2039,10 @@ var yearSelect = ui.Select({
 });
 //year label
 var yearLabel = ui.Label({ value: 'Year:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 // Create a panel to hold the date inputs
 var datePanel = ui.Panel({
-  widgets: [yearLabel, yearSelect, errorMessage],
+  widgets: [yearLabel, yearSelector, errorMessageDate],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
 });
@@ -2043,15 +2050,18 @@ var datePanel = ui.Panel({
 
 
 
-//**********************************************************************************************************************
+// ===========================================================================================
+// Label to display error messages
+var errorMessageIndex = ui.Label('', { color: 'red' });
+
 var index_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget, //border: '0.5px solid #000000' 
-  widgets:
-    [ui.Label({ value: 'Select Vegetation Index to Calculate', style: style_.styleWiget }),]
+  style: style_.styleDatWiget,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: style_.styleWiget })]
 });
+
 // Create the dropdown for selecting indices
-var indexSelect = ui.Select({
+var indexSelector = ui.Select({
   items: [
     { label: "RVI", value: 'RVI' },
     { label: "NDVI", value: 'NDVI' },
@@ -2078,34 +2088,38 @@ var indexSelect = ui.Select({
 
 });
 var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
-var indexSelectPlaceholder = ui.Panel({
-  widgets: [VIsLabel, indexSelect],
+
+
+var indexPanel = ui.Panel({
+  widgets: [VIsLabel, indexSelector, errorMessageIndex],
   layout: ui.Panel.Layout.flow('vertical'),
   style: { position: 'top-center', padding: '10px' },
 });
 
-//*********************************************************************************************************************
+
+
+// ===========================================================================================
 
 var selectedRegion;  // Variable which contains the selected region
 
 // Create checkboxes
-var checkboxNord = ui.Checkbox({ label: 'Uliveti Nord', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
-var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Centrale', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
-var checkboxSud = ui.Checkbox({ label: 'Uliveti Sud', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
+var checkboxNord = ui.Checkbox({ label: 'Uliveti North', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
+var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Central', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
+var checkboxSouth = ui.Checkbox({ label: 'Uliveti South', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
 
 // Function to ensure only one checkbox is selected at a time
 function updateCheckboxes(selectedCheckbox) {
-  checkboxNord.setValue(selectedCheckbox === 'Nord');
-  checkboxCentrale.setValue(selectedCheckbox === 'Centrale');
-  checkboxSud.setValue(selectedCheckbox === 'Sud');
+  checkboxNord.setValue(selectedCheckbox === 'North');
+  checkboxCentrale.setValue(selectedCheckbox === 'Central');
+  checkboxSouth.setValue(selectedCheckbox === 'South');
 }
 
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function (checked) {
   if (checked) {
-    updateCheckboxes('Nord');
+    updateCheckboxes('North');
     selectedRegion = ulivetiNord;
-    print("Nord");
+    print("North");
   } else {
     selectedRegion = null;
   }
@@ -2113,19 +2127,19 @@ checkboxNord.onChange(function (checked) {
 
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
-    updateCheckboxes('Centrale');
+    updateCheckboxes('Central');
     selectedRegion = ulivetiCentrale;
-    print("Centrale");
+    print("Central");
   } else {
     selectedRegion = null;
   }
 });
 
-checkboxSud.onChange(function (checked) {
+checkboxSouth.onChange(function (checked) {
   if (checked) {
-    updateCheckboxes('Sud');
+    updateCheckboxes('South');
     selectedRegion = ulivetiLecce;
-    print('Sud');
+    print('South');
   } else {
     selectedRegion = null;
   }
@@ -2133,116 +2147,15 @@ checkboxSud.onChange(function (checked) {
 
 // Create a horizontal panel for checkboxes
 var checkboxPanel = ui.Panel({
-  widgets: [checkboxNord, checkboxCentrale, checkboxSud],
+  widgets: [checkboxNord, checkboxCentrale, checkboxSouth],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal' }
 });
 
 
 
+// ===========================================================================================
 
-
-
-//******************************************************************************************
-var longitude;
-var latitude;
-
-// Function to handle drawn geometries
-function handleDrawnGeometries(geom) {
-  var geomType = geom.type().getInfo();
-  var pointGeometry;
-
-  switch (geomType) {
-    case 'Point':
-      // Set the draw modes to include only points
-      drawingTools.setDrawModes(['point']);
-      // Use the point geometry directly
-      pointGeometry = geom;
-      // Call handler
-      handlePoint(pointGeometry);
-      break;
-
-    case 'Polygon':
-      // Set the draw modes to include only polygons
-      drawingTools.setDrawModes(['polygon']);
-      // Reduce the polygon to its centroid point
-      pointGeometry = geom.centroid();
-      // Call handler
-      handlePoint(pointGeometry);
-      break;
-
-    default:
-      print('Unsupported geometry type:', geomType);
-  }
-}
-
-function handlePoint(pointGeometry) {
-  // Define the feature collections and their names
-  var uliveti = [
-    { name: 'Nord', collection: ulivetiNord },
-    { name: 'Centrale', collection: ulivetiCentrale },
-    { name: 'Sud', collection: ulivetiLecce }
-  ];
-
-  // Get the coordinates of the point
-  var coords = pointGeometry.coordinates().getInfo();
-
-  // Create a dictionary to hold the region names and their containment results
-
-
-  uliveti.forEach(function (region) {
-    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry); //ee.ErrorMargin(0.1)
-  });
-
-  // Evaluate all containment results in a single pass
-  ee.Dictionary(containmentResults).evaluate(function (results) {
-    var isPointWithinAnyRegion = false;
-    for (var regionName in results) {
-      if (results[regionName]) {
-        isPointWithinAnyRegion = true;
-        longitude = coords[0];
-        latitude = coords[1];
-        print('Point', [longitude, latitude], 'is within the region:', regionName);
-        updateCheckboxes(regionName);
-        break;
-      }
-    }
-    if (!isPointWithinAnyRegion) {
-      print('Point', coords, 'is outside all regions.');
-    }
-  });
-}
-
-drawingTools.onDraw(function (event) {
-  // Continue drawing without stopping the drawing tools
-  handleDrawnGeometries(event);
-});
-
-
-
-
-
-// Function to remove all markers and layers
-function clearAllMarkers() {
-  // Clear any drawn geometries using the drawing tools
-  while (drawingTools.layers().length() > 0) {
-    drawingTools.layers().remove(drawingTools.layers().get(0));
-  }
-
-  // Remove all layers from the map
-  while (Map.layers().length() > 0) {
-    Map.layers().remove(Map.layers().get(0));
-  }
-
-}
-
-
-
-
-
-
-
-//**********************************************************************************
 // Create a panel to hold the legend.
 var legend = ui.Panel({
   style: {
@@ -2250,38 +2163,6 @@ var legend = ui.Panel({
     padding: '18px 50px'
   }
 });
-
-
-
-
-
-// Box that indicates the Section of graph
-var graph_T = ui.Panel({
-  layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget,
-  widgets: [
-    ui.Label({ value: 'Graphs', style: style_.styleWiget })
-  ]
-});
-
-
-// Create a panel to hold the charts
-var chartPanel = ui.Panel({
-  widgets:[graph_T],
-  style: {
-    width: '600px',
-    position: 'top-right',
-    padding: '0px',
-    shown: false,    // Initially closed
-    height: '100%',
-    //border: '3px solid #3b5703',
-  }
-});
-
-
-
-
-
 
 
 
@@ -2302,15 +2183,14 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
     legend.clear();
     Map.remove(layer);
     Map.remove(legend);
-
   }
 
   var img = L2_A.filterBounds(region)
-                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-                .filterDate(startDate, endDate)
-                .map(vegetationIndices)
-                .mean()
-                .clip(selectedRegion);
+    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+    .filterDate(startDate, endDate)
+    .map(vegetationIndices)
+    .mean()
+    .clip(selectedRegion);
 
 
   // Variable which conatins the title of the Legend
@@ -2358,6 +2238,112 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
 
 
 
+
+// ===========================================================================================
+//  MAP MARK | Draw 
+// ===========================================================================================
+var longitude;
+var latitude;
+
+// Function to handle drawn geometries
+function handleDrawnGeometries(geom) {
+  var geomType = geom.type().getInfo();
+  var pointGeometry;
+
+  switch (geomType) {
+    case 'Point':
+      // Set the draw modes to include only points
+      drawingTools.setDrawModes(['point']);
+      // Use the point geometry directly
+      pointGeometry = geom;
+      // Call handler
+      handlePoint(pointGeometry);
+      break;
+
+    case 'Polygon':
+      // Set the draw modes to include only polygons
+      drawingTools.setDrawModes(['polygon']);
+      // Reduce the polygon to its centroid point
+      pointGeometry = geom.centroid();
+      // Call handler
+      handlePoint(pointGeometry);
+      break;
+
+    default:
+      print('Unsupported geometry type:', geomType);
+  }
+}
+
+function handlePoint(pointGeometry) {
+  // Define the feature collections and their names
+  var uliveti = [
+    { name: 'North', collection: ulivetiNord },
+    { name: 'Central', collection: ulivetiCentrale },
+    { name: 'South', collection: ulivetiLecce }
+  ];
+
+  // Get the coordinates of the point
+  var coords = pointGeometry.coordinates().getInfo();
+
+  // Create a dictionary to hold the region names and their containment results
+  uliveti.forEach(function (region) {
+    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry); //ee.ErrorMargin(0.1)
+  });
+
+  // Evaluate all containment results in a single pass
+  ee.Dictionary(containmentResults).evaluate(function (results) {
+    var isPointWithinAnyRegion = false;
+    for (var regionName in results) {
+      if (results[regionName]) {
+        isPointWithinAnyRegion = true;
+        longitude = coords[0];
+        latitude = coords[1];
+        print('Coordinates ', [longitude, latitude], 'are within the region:', regionName);
+        updateCheckboxes(regionName);
+        break;
+      }
+    }
+    if (!isPointWithinAnyRegion) {
+      print('Point', coords, 'is outside all regions.');
+    }
+  });
+}
+
+drawingTools.onDraw(function (event) {
+  // Continue drawing without stopping the drawing tools
+  handleDrawnGeometries(event);
+});
+
+
+
+
+// ===========================================================================================
+// Panel Section RIGHT
+// ===========================================================================================
+// Box that indicates the Section of graph
+var graph_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: style_.styleDatWiget,
+  widgets: [
+    ui.Label({ value: 'Graphs', style: style_.styleWiget })
+  ]
+});
+
+
+// Create a panel to hold the charts
+var chartPanel = ui.Panel({
+  widgets: [graph_T],
+  style: {
+    width: '600px',
+    position: 'top-right',
+    padding: '0px',
+    shown: false,    // Initially closed
+    height: '100%',
+    //border: '3px solid #3b5703',
+  }
+});
+
+
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(year, selectedRegion) {
 
@@ -2374,9 +2360,9 @@ function addGraphs(year, selectedRegion) {
 
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
   var img = L2_A.filterBounds(selectedRegion)
-                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-                .filterDate(startDate, endDate)
-                .map(vegetationIndices);
+    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+    .filterDate(startDate, endDate)
+    .map(vegetationIndices);
 
 
   var simplifiedROI = selectedRegion.geometry().simplify(10000); // Adjust tolerance as needed
@@ -2387,8 +2373,8 @@ function addGraphs(year, selectedRegion) {
     scale: 1000,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
-  
-   // Create a chart using ui.Chart.image.regions
+
+  // Create a chart using ui.Chart.image.regions
   /*var chart = ui.Chart.image.regions({
     image: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     regions: selectedRegion,                // Use the defined regions
@@ -2396,7 +2382,7 @@ function addGraphs(year, selectedRegion) {
     scale: 100,                      // Adjust the scale to your needs
     seriesProperty: 'label',         // Property to label different series
     xLabels: 'system:time_start'   // Property to use for x-axis (time)
-  }).setChartType('LineChart');*/ 
+  }).setChartType('LineChart');*/
 
 
   // Add options to customize the chart
@@ -2416,20 +2402,20 @@ function addGraphs(year, selectedRegion) {
       //scaleType: 'log'     // Set scale to logarithmic
       titleTextStyle: {
         color: 'white' // Set title text color for the x-axis
-       },
-       textStyle: {
-          color: 'white' // Set text color for the x-axis
-       }
+      },
+      textStyle: {
+        color: 'white' // Set text color for the x-axis
+      }
     },
     hAxis: {
       title: 'Date', // X-axis label
       format: 'MMM-yyyy',
       titleTextStyle: {
         color: 'white' // Set title text color for the x-axis
-       },
-       textStyle: {
-          color: 'white' // Set text color for the x-axis
-       }
+      },
+      textStyle: {
+        color: 'white' // Set text color for the x-axis
+      }
     },
     series: {
       0: { lineWidth: 2, color: 'green', pointSize: 3 },
@@ -2441,7 +2427,7 @@ function addGraphs(year, selectedRegion) {
     },
     legend: {
       position: 'right',     // Position of the legend
-      backgroundColor: '#F5F5F5' 
+      backgroundColor: '#F5F5F5'
     },
     curveType: 'function',    // Smoothing option for lines
     backgroundColor: '#3b5703', // Change background color
@@ -2502,26 +2488,42 @@ function addGraphs(year, selectedRegion) {
 
   chartPanel.add(chart);
   //chartPanel.add(chart2)
-  
+
   //isFirstExecutionChart = false;
 }
 
 
+
+// ADD IN THE MAP
 ui.root.insert(5, chartPanel);
 
+
+
+// ===========================================================================================
+// Function to remove all markers and layers
+function clearAllMarkers() {
+  // Clear any drawn geometries using the drawing tools
+  while (drawingTools.layers().length() > 0) {
+    drawingTools.layers().remove(drawingTools.layers().get(0));
+  }
+
+  // Remove all layers from the map
+  while (Map.layers().length() > 0) {
+    Map.layers().remove(Map.layers().get(0));
+  }
+}
 
 
 // ===============================================================================
 //  RUN BUTTONS
 // ===============================================================================
 
-
 // Create a button to run the code and add the layer
 var runButton = ui.Button({
   label: 'ADD MASK',
   onClick: function () {
-    var selectedIndex = indexSelect.getValue();
-    var year = yearSelect.getValue();
+    var selectedIndex = indexSelector.getValue();
+    var year = yearSelector.getValue();
 
     if (selectedIndex && year && selectedRegion) {
       if (longitude) {
@@ -2531,40 +2533,31 @@ var runButton = ui.Button({
       //Calculate function
       addIndexLayer(selectedIndex, year, selectedRegion);
       chartPanel.style().set('shown', false),
-
-        errorMessage.setValue(''); // Clear any previous error message
-
+        errorMessageIndex.setValue(''), // Clear any previous error message
+        errorMessageDate.setValue('');
     } else {
-      errorMessage.setValue('You must select');
+      errorMessageIndex.setValue('You must select ');
     }
   }
 });
-
-
 
 
 // Create a button to run the code and add the layer
 var graphButton = ui.Button({
   label: 'ADD GRAPH',
   onClick: function () {
-    
-    var year = yearSelect.getValue();
-
+    var year = yearSelector.getValue();
     if (year && selectedRegion) {
       //Calculate function
       addGraphs(year, selectedRegion);
       chartPanel.style().set('shown', true),
-
-
-        errorMessage.setValue(''); // Clear any previous error message
+        errorMessageDate.setValue('');     // Clear any previous error message
 
     } else {
-      errorMessage.setValue('You must select');
+      errorMessageDate.setValue('You must select Date');
     }
   }
 });
-
-
 
 
 // Create a horizontal panel for checkboxes
@@ -2577,15 +2570,9 @@ var buttonsPanel = ui.Panel({
 
 
 
-
-
-
-
-
-
-
-
-//********************************************************************************* GESTISCE POlygon creation
+// ======================================================================================================================================
+//  Edit BUTTON
+// ======================================================================================================================================
 var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
 var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
 var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '110px', fontSize: '15px' });
@@ -2607,22 +2594,13 @@ var valC1 = ui.Panel({
     maxBox_C1]
 });
 
-//*********************************************************************************************************
 
-
-
-
-
-
-
-
-
-
-
-//******************************************************************************************
+// ======================================================================================================================================
+//  LEFT CONTROL PANEL
+// ======================================================================================================================================
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexSelectPlaceholder, checkboxPanel, buttonsPanel, editSelection],
+  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, checkboxPanel, buttonsPanel, editSelection],
   style: {
     width: '400px',
     margin: 'auto',
@@ -2637,23 +2615,45 @@ var controlPanel = ui.Panel({
 
 
 
-// Add the control panel to the map
+// Add the control panel to the map root
 ui.root.insert(0, controlPanel);
 
 
-var site_puglia = ui.Label('PUGLIA');
-site_puglia.style().set('position', 'bottom-right');
-site_puglia.setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
-var titulo = ui.Label({ value: 'Draw the polygons of the agricultural area using the drawing tools', style: { color: 'red' } });
-titulo.style().set('position', 'bottom-center');
 
 //Creamos un botón de ubicacion 
 Map.add(positionButton);
 Map.add(openButton);
 openButton.style().set('shown', false);
-Map.add(titulo);
+Map.add(title);
 Map.add(site_puglia);
 //Map.centerObject(region, 9);
 //Map.centerObject(region, 9); // Center the map on the ROI
 Map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
+
+
+
+
+/** 
+ // Create an error message label
+var errorMessage = ui.Label('Error: Something went wrong.');
+
+  // Create a vertical panel for the error message
+ var errorPanel = ui.Panel({
+  widgets: [errorMessage],
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: {
+    padding: '10px',
+    margin: '10px',
+    backgroundColor: 'white' // Optional: set background color
+  }
+});
+
+
+
+// Add the error message to the vertical error panel
+centralPanel.add(errorPanel);
+
+
+
+ */
