@@ -2611,10 +2611,17 @@ var animationButton = ui.Button({
       var palette_VI = style_.visParams[selectedIndex].palette;
       var animationLink = animation_VI.generateNDVIGif(region, startDate, endDate, palette_VI, selectedIndex);
 
-      map.add(ui.Label('GIF', {position: 'top-right'})
-                .style().set('backgroundColor', 'lightgray')
-                .setUrl(animationLink)
-                .setImageUrl(St.IconName('launch')));
+      var gifLabel = ui.Label('GIF', {
+        position: 'top-right',
+        backgroundColor: 'lightgray' // Set the background color here
+      });
+      
+      gifLabel.setUrl(animationLink); // Set the URL for the label
+      gifLabel.setImageUrl(St.IconName('launch')); // Replace with your actual image URL
+      
+      // Add the label to the map
+      map.add(gifLabel);
+
       
       
       errorMessageDate.setValue('');     // Clear any previous error message
