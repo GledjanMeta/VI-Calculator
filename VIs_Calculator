@@ -2608,7 +2608,7 @@ var animationButton = ui.Button({
         var endDate = year + '-12-31';
       
       //Calculate function
-      var palette_VI = style_.visParams[selectedIndex].palette;
+      var palette_VI = style_.visParams['RVI'].palette;
       var animationLink = animation_VI.generateNDVIGif(region, startDate, endDate, palette_VI, selectedIndex);
 
       var gifLabel = ui.Label('GIF', {
