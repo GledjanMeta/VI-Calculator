@@ -1802,9 +1802,9 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
     ROI = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia"),
-    table = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
-    table2 = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
-    table3 = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
+    uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
+    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
+    uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Lecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Lecce");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
@@ -2120,7 +2120,7 @@ function updateCheckboxes(selectedCheckbox) {
 checkboxNord.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('North');
-    selectedRegion = ulivetiNord;
+    selectedRegion = uliveti_North;
     print("North");
   } else {
     selectedRegion = null;
@@ -2130,7 +2130,7 @@ checkboxNord.onChange(function (checked) {
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
-    selectedRegion = ulivetiCentrale;
+    selectedRegion = uliveti_Central;
     print("Central");
   } else {
     selectedRegion = null;
@@ -2140,7 +2140,7 @@ checkboxCentrale.onChange(function (checked) {
 checkboxSouth.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('South');
-    selectedRegion = ulivetiLecce;
+    selectedRegion = uliveti_South;
     print('South');
   } else {
     selectedRegion = null;
