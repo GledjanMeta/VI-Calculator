@@ -2192,11 +2192,11 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
   }
 
   var img = L2_A.filterBounds(region)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-    .filterDate(startDate, endDate)
-    .map(vegetationIndices)
-    .mean()
-    .clip(selectedRegion);
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate, endDate)
+                .map(vegetationIndices)
+                .mean()
+                .clip(selectedRegion);
 
 
   // Variable which conatins the title of the Legend
