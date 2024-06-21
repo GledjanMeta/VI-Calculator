@@ -73,7 +73,7 @@ exports.generateNDVIGif = function generateNDVIGif(region, startDate, endDate, p
   
   
 
-  print(ui.Thumbnail(rgbVis, gifParams));
+  //print(ui.Thumbnail(rgbVis, gifParams));
   // Return the GIF animation in the console.
   return rgbVis.getVideoThumbURL(gifParams);
   
