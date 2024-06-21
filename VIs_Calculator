@@ -1990,11 +1990,10 @@ var positionButton = ui.Button({
   }
 });
 
-var site_puglia = ui.Label('PUGLIA');
-site_puglia.style().set('position', 'bottom-right');
-site_puglia.setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
-var title = ui.Label({ value: 'Draw the polygons of the agricultural area using the drawing tools', style: { color: 'red' } });
-title.style().set('position', 'bottom-center');
+
+var site_puglia = ui.Label('PUGLIA', {position: 'bottom-left'}).setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
+var title = ui.Label({ value: 'Draw the polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center' } });
+
 
 
 
