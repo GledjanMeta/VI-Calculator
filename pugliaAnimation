@@ -1,0 +1,86 @@
+
+
+
+
+function generateNDVIGif(startDate, enddate, region, palette) {
+  // Import the MODIS NDVI collection
+  var col = ee.ImageCollection('MODIS/061/MOD13A2').select('NDVI');
+  
+  // Define the mask using the region geometry.
+  var mask = ee.Image.constant(1).clip(region).mask();
+  
+  // Group images by composite date
+  col = col.map(function(img) {
+    var doy = ee.Date(img.get('system:time_start')).getRelative('day', 'year');
+    return img.set('doy', doy);
+  });
+  
+  var distinctDOY = col.filterDate('2018-01-01', '2018-12-31');
+  
+  // Define a filter that identifies which images from the complete collection match the DOY from the distinct DOY collection.
+  var filter = ee.Filter.equals({leftField: 'doy', rightField: 'doy'});
+  
+  // Define a join.
+  var join = ee.Join.saveAll('doy_matches');
+  
+  // Apply the join and convert the resulting FeatureCollection to an ImageCollection.
+  var joinCol = ee.ImageCollection(join.apply(distinctDOY, col, filter));
+  
+  // Reduce composite groups
+  // Apply median reduction among matching DOY collections.
+  var comp = joinCol.map(function(img) {
+    var doyCol = ee.ImageCollection.fromImages(
+      img.get('doy_matches')
+    );
+    return doyCol.reduce(ee.Reducer.median()).updateMask(mask);
+  });
+  
+  // Define RGB visualization parameters.
+  var visParams = {
+    min: 0.0,
+    max: 9000.0,
+    palette: palette,
+  };
+  
+  // Create RGB visualization images for use as animation frames.
+  var rgbVis = comp.map(function(img) {
+    return img.visualize(visParams);
+  });
+  
+  // Define GIF visualization parameters.
+  var gifParams = {
+    'region': region,
+    'dimensions': 600,
+    'crs': 'EPSG:3857',
+    'framesPerSecond': 10
+  };
+  
+  // Print the GIF URL to the console.
+  print(rgbVis.getVideoThumbURL(gifParams));
+  
+  // Render the GIF animation in the console.
+  print(ui.Thumbnail(rgbVis, gifParams));
+}
+
+
+
+
+/*
+
+  The function `generateNDVIGif` creates an animated GIF showing the median NDVI (Normalized Difference Vegetation Index) 
+  for a specified region over a given time period. It performs the following steps:
+  
+  1. Loads MODIS NDVI Data: Imports the MODIS NDVI image collection and selects the NDVI band.
+  2. Masks the Region: Applies a mask to focus on the specified region.
+  3. Groups by Day of Year: Groups images by the day of the year (DOY) to enable temporal compositing.
+  4. Joins Image Collections: Joins images from the full collection with those from a specific year to match by DOY.
+  5. Reduces Composites: Applies a median reducer to composites of matching DOY collections.
+  6. Visualizes Images: Creates RGB visualization images using specified color palette parameters.
+  7. Generates GIF: Produces an animated GIF from the visualization images and prints the GIF URL to the console.
+  
+  This function helps visualize vegetation changes over time within the specified region.
+
+
+
+
+*/
