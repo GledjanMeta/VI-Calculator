@@ -1,0 +1,104 @@
+
+
+
+exports.V_Index = function(img, index) {
+  var calculatedIndex;
+
+  if (index === 'RVI') {
+    // Ratio VI (RVI)
+    calculatedIndex = img.expression('B8 / B4', {
+      'B8': img.select('B8'), // NIR
+      'B4': img.select('B4')  // Red
+    }).rename('RVI');
+  } else if (index === 'NDVI') {
+    // Normalized Difference Vegetation Index (NDVI)
+    calculatedIndex = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
+  } else if (index === 'GNDVI') {
+    // Green Normalized Difference Vegetation Index (GNDVI)
+    calculatedIndex = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
+  } else if (index === 'NDGRI') {
+    // Normalized Difference Green/Red Index (NDGRI)
+    calculatedIndex = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
+  } else if (index === 'TVI') {
+    // Transformed Vegetation Index (TVI)
+    var NDVI = img.normalizedDifference(['B8', 'B4']);
+    calculatedIndex = img.expression('sqrt(NDVI+0.5)', {
+      'NDVI': NDVI // Use the previously calculated NDVI
+    }).rename('TVI');
+  } else if (index === 'MTVI') {
+    // Modified Triangular Vegetation Index (MTVI)
+    calculatedIndex = img.expression('1/(2 *(1.2*(B8-B3)-(2.5*(B4-B3))))', {
+      'B8': img.select('B8'),  // NIR band
+      'B4': img.select('B4'), // RED band
+      'B3': img.select('B3') // GREEN band
+    }).rename('MTVI');
+  } else if (index === 'SAVI') {
+    // Soil-Adjusted Vegetation Index (SAVI)
+    calculatedIndex = img.expression('((B8-B4)/(B8+B4+L))*(1+L)', {
+      'B8': img.select('B8'),   // NIR band
+      'B4': img.select('B4'),  // Red band
+      'L': 0.5               // Canopy background adjustment factor
+    }).rename('SAVI');
+  } else if (index === 'OSAVI') {
+    // Optimized Soil-Adjusted Vegetation Index (OSAVI)
+    calculatedIndex = img.expression('(B8-B4)/(B8+B4+L)', {
+      'B8': img.select('B8'),   // NIR band
+      'B4': img.select('B4'),  // Red band
+      'L': 0.16               // Canopy background adjustment factor
+    }).rename('OSAVI');
+  } else if (index === 'SAVI2') {
+    // Soil-Adjusted Vegetation Index 2 (SAVI2)
+    calculatedIndex = img.expression('(B8)/(B4)', {
+      'B8': img.select('B8'),   // NIR band
+      'B4': img.select('B4')  // Red band
+    }).rename('SAVI2');
+  } else if (index === 'MSAVI') {
+    // Modified Soil-Adjusted Vegetation Index (MSAVI)
+    calculatedIndex = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))', {
+      'B8': img.select('B8'), // Near Infrared band
+      'B4': img.select('B4') // Red band
+    }).rename('MSAVI');
+  } else if (index === 'EVI') {
+    // Enhanced Vegetation Index (EVI)
+    calculatedIndex = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))', {
+      'B2': img.select('B2'),   // Blue band
+      'B4': img.select('B4'),  // Red band
+      'B8': img.select('B8'), // Near Infrared band
+      'G': 2.5,    // Gain factor
+      'C1': 6,    // Coefficient for aerosol resistance
+      'C2': 7.5, // Coefficient for aerosol resistance
+      'L': 1    // Canopy background adjustment
+    }).rename('EVI');
+  } else if (index === 'EVI2') {
+    // Enhanced Vegetation Index 2 (EVI2)
+    calculatedIndex = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {
+      'B4': img.select('B4'),   // Red
+      'B8': img.select('B8'),  // NIR
+      'G': 2.5,       // Gain factor
+      'C1': 2.4,     // Coefficient for aerosol resistance
+      'L': 1        // Canopy background adjustment
+    }).rename('EVI2');
+  } else if (index === 'GDVI') {
+    // Generalized Difference Vegetation Index (GDVI)
+    var RVI = img.expression('B8 / B4', {
+      'B8': img.select('B8'), // NIR
+      'B4': img.select('B4')  // Red
+    });
+    calculatedIndex = img.expression('(pow(RVI,n)-1)/(pow(RVI,n)+1)', {
+      'RVI': RVI,
+      'n': 1     // Exponent value for non-linear transformation
+    }).rename('GDVI');
+  } else if (index === 'LSWI') {
+    // Land Surface Water Index (LSWI)
+    calculatedIndex = img.normalizedDifference(['B8', 'B11']).rename('LSWI');
+  } else if (index === 'NDWI') {
+    // Normalized Difference Water Index (NDWI)
+    calculatedIndex = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
+  } else {
+    // Return the original image if the index name is not recognized
+    return img;
+  }
+
+  // Add the calculated index as a new band to the image
+  return img.addBands(calculatedIndex);
+};
