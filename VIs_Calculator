@@ -2611,10 +2611,11 @@ var animationButton = ui.Button({
       var palette_VI = style_.visParams[selectedIndex].palette;
       var animationLink = animation_VI.generateNDVIGif(region, startDate, endDate, palette_VI, selectedIndex);
 
+      map.add(ui.Label('GIF', {position: 'top-right'})
+                .style().set('backgroundColor', 'lightgray')
+                .setUrl(animationLink)
+                .setImageUrl(St.IconName('launch')));
       
-      map.add(ui.Label('PUGLIA', {position: 'right-center'})
-         .setUrl(animationLink)
-         .setImage(St.IconName('minimize')));
       
       errorMessageDate.setValue('');     // Clear any previous error message
 
