@@ -1811,6 +1811,13 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     containmentResults = {};
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
+//Clear the default Map
+ui.root.clear();
+
+//ridefinition of Map
+var map = ui.Map();
+
+
 //  Imports of other files
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
@@ -1821,14 +1828,13 @@ var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 //=======================================================
 //Drawing Tools
 //=======================================================
-var drawingTools = Map.drawingTools();
-Map.drawingTools().setLinked(false);
+var drawingTools = map.drawingTools();
+map.drawingTools().setLinked(false);
 var debug = ui.url.get('debug', true);
 drawingTools.setShown(true);
 
 // Set the draw modes to include both points and polygons in the MAP
 drawingTools.setDrawModes(['point', 'polygon']);
-
 
 
 
@@ -1979,7 +1985,7 @@ var positionButton = ui.Button({
   imageUrl: St.IconName('my_location'),
   onClick: function () {
     //ui.util.getCurrentPosition(imp.current_position,imp.Error)
-    Map.centerObject(region, 9);
+    map.centerObject(region, 9);
 
   }
 });
@@ -2181,8 +2187,8 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
     // Clear all widgets from the control panel 
     print('Clear');
     legend.clear();
-    Map.remove(layer);
-    Map.remove(legend);
+    map.remove(layer);
+    map.remove(legend);
   }
 
   var img = L2_A.filterBounds(region)
@@ -2229,9 +2235,9 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
   legend.add(legendLabels);
 
   //Add
-  layer = ui.Map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //Map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
-  Map.add(layer);
-  Map.add(legend);
+  layer = ui.map.Layer(img.select(chosenIndex), index, chosenIndex + ' ' + year);    //map.addLayer(img.select(chosenIndex), index, chosenIndex + ' ' + year;
+  map.add(layer);
+  map.add(legend);
   isFirstExecution = false;
 
 }
@@ -2347,7 +2353,7 @@ var chartPanel = ui.Panel({
 
 // Create the split panel
 var splitPanel = ui.SplitPanel({
-  firstPanel: ui.Map(),
+  firstPanel: map,
   secondPanel: chartPanel,
   orientation: 'horizontal',  // Horizontal split, control panel on the right
   wipe: false,  // Do not allow wiping out the panels completely
@@ -2369,7 +2375,7 @@ function addGraphs(year, selectedRegion) {
   /*if (!isFirstExecutionChart) {
     // Clear all widgets from the control panel 
     print('Clear charts');
-    Map.remove(chartPanel);
+    map.remove(chartPanel);
 
   }*/
 
@@ -2510,9 +2516,10 @@ function addGraphs(year, selectedRegion) {
 
 
 
+ui.root.add(splitPanel);
+
 // Insert the chartPanel and resize button into the ui.root
 //ui.root.insert(5, splitPanel);
-Map.add(5, splitPanel);
 
 
 
@@ -2525,8 +2532,8 @@ function clearAllMarkers() {
   }
 
   // Remove all layers from the map
-  while (Map.layers().length() > 0) {
-    Map.layers().remove(Map.layers().get(0));
+  while (map.layers().length() > 0) {
+    map.layers().remove(map.layers().get(0));
   }
 }
 
@@ -2545,7 +2552,7 @@ var runButton = ui.Button({
     if (selectedIndex && year && selectedRegion) {
       if (longitude) {
         clearAllMarkers();
-        Map.setCenter(longitude, latitude, 9);           // Center the map on the extracted coordinates
+        map.setCenter(longitude, latitude, 9);           // Center the map on the extracted coordinates
       }
       //Calculate function
       addIndexLayer(selectedIndex, year, selectedRegion);
@@ -2595,13 +2602,13 @@ var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIn
 var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
 var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '110px', fontSize: '15px' });
 function Edit() {
-  Map.clear();
-  Map.add(openButton);
+  map.clear();
+  map.add(openButton);
   valC1.style().set('shown', false);
-  Map.drawingTools().layers().forEach(function (layer) {
+  map.drawingTools().layers().forEach(function (layer) {
     layer.setShown(true);
   });
-  Map.style().set('cursor', 'hand');
+  map.style().set('cursor', 'hand');
 }
 var valC1 = ui.Panel({
   layout: ui.Panel.Layout.flow("horizontal"),
@@ -2639,14 +2646,14 @@ ui.root.insert(0, controlPanel);
 
 
 //Creamos un botón de ubicacion 
-Map.add(positionButton);
-Map.add(openButton);
+map.add(positionButton);
+map.add(openButton);
 openButton.style().set('shown', false);
-Map.add(title);
-Map.add(site_puglia);
-//Map.centerObject(region, 9);
-//Map.centerObject(region, 9); // Center the map on the ROI
-Map.setOptions('Hybrid');   //Makes the Map Satellite mode
+map.add(title);
+map.add(site_puglia);
+//map.centerObject(region, 9);
+//map.centerObject(region, 9); // Center the map on the ROI
+map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
 
