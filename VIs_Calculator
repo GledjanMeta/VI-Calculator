@@ -2359,7 +2359,10 @@ var splitPanel = ui.SplitPanel({
   wipe: false,  // Do not allow wiping out the panels completely
   style: {
     stretch: 'both',
-    backgroundColor: '#1D1F21'  // Set background color to Black Pearl
+    //shown: false,
+    backgroundColor: '#1D1F21',  // Set background color to Black Pearl
+    //position: 'top-left'
+    
   }
 });
 
@@ -2557,8 +2560,7 @@ var runButton = ui.Button({
       }
       //Calculate function
       addIndexLayer(selectedIndex, year, selectedRegion);
-      //chartPanel.style().set('shown', false),
-      //splitPanel.style().set('shown', false),
+        chartPanel.style().set('shown', false),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate.setValue('');
     } else {
@@ -2576,6 +2578,7 @@ var graphButton = ui.Button({
     if (year && selectedRegion) {
       //Calculate function
       addGraphs(year, selectedRegion);
+      splitPanel.setSecondPanel(chartPanel),
       chartPanel.style().set('shown', true),
         errorMessageDate.setValue('');     // Clear any previous error message
 
