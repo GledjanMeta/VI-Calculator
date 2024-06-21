@@ -1805,7 +1805,6 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
-    uliveti_Lecce = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Lecce"),
     PROVA = ee.FeatureCollection("projects/tree-progression-drying-data/assets/PROVA");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
