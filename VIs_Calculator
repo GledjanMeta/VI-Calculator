@@ -2365,7 +2365,9 @@ var splitPanel = ui.SplitPanel({
   }
 });
 
-
+// Insert the chartPanel and resize button into the ui.root
+//ui.root.insert(5, splitPanel);  //static
+ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
@@ -2519,10 +2521,21 @@ function addGraphs(year, selectedRegion) {
 
 
 
-ui.root.add(splitPanel);
 
-// Insert the chartPanel and resize button into the ui.root
-//ui.root.insert(5, splitPanel);  //static
+// Function to add a specific layer to the map based on the chosen index
+function addAnimation(year, selectedRegion) {
+
+  //var index = style_.visParams[chosenIndex];
+  var startDate = year + '-01-01';
+  var endDate = year + '-12-31';
+
+  
+}
+
+
+
+
+
 
 
 
@@ -2539,6 +2552,11 @@ function clearAllMarkers() {
     map.layers().remove(map.layers().get(0));
   }
 }
+
+
+
+
+
 
 
 // ===============================================================================
@@ -2588,9 +2606,34 @@ var graphButton = ui.Button({
 });
 
 
+// Create a button to run the code and add the layer
+var animationButton = ui.Button({
+  label: 'ADD ANNIMATION',
+  onClick: function () {
+    var year = yearSelector.getValue();
+    
+    if (year && selectedRegion) {
+      
+      //Calculate function
+      addGraphs(year, selectedRegion);
+      
+      splitPanel.setSecondPanel(chartPanel),
+      chartPanel.style().set('shown', true),
+      
+      
+      errorMessageDate.setValue('');     // Clear any previous error message
+
+    } else {
+      errorMessageDate.setValue('You must select Date');
+    }
+  }
+});
+
+
+
 // Create a horizontal panel for checkboxes
 var buttonsPanel = ui.Panel({
-  widgets: [runButton, graphButton],
+  widgets: [runButton, graphButton,animationButton],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal' }
 });
