@@ -2343,29 +2343,30 @@ var chartPanel = ui.Panel({
   }
 });
 
-
-
+//**********************************************************
 // Function to dynamically update the chart panel size and position
-function updateChartPanelStyle() {
-  var width = window.innerWidth;
-  var height = window.innerHeight;
+function updateChartPanelStyle(widthPercent, heightPercent, leftPercent, topPercent) {
+  var width = ui.root.style().get('width');
+  var height = ui.root.style().get('height');
 
   chartPanel.style().set({
-    width: (width * 0.8) + 'px', // Set width to 80% of window width
-    height: (height * 0.6) + 'px', // Set height to 60% of window height
-    left: (width * 0.1) + 'px', // Center horizontally
-    top: (height * 0.2) + 'px' // Center vertically
+    width: (width * widthPercent) + 'px', // Set width to a percentage of root width
+    height: (height * heightPercent) + 'px', // Set height to a percentage of root height
+    left: (width * leftPercent) + 'px', // Center horizontally
+    top: (height * topPercent) + 'px' // Center vertically
   });
 }
 
-// Call the function initially
-updateChartPanelStyle();
+// Initial call to set the panel size
+updateChartPanelStyle(0.8, 0.6, 0.1, 0.2);
 
-// Add event listener to update the panel on window resize
-window.addEventListener('resize', updateChartPanelStyle);
-
-
-
+// Add a button to manually trigger the resizing
+var resizeButton = ui.Button({
+  label: 'Resize Chart Panel',
+  onClick: function() {
+    updateChartPanelStyle(0.7, 0.5, 0.15, 0.25); // Example new dimensions
+  }
+});
 
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(year, selectedRegion) {
@@ -2518,9 +2519,9 @@ function addGraphs(year, selectedRegion) {
 
 
 
-// ADD IN THE MAP
+// Insert the chartPanel and resize button into the ui.root
 ui.root.insert(5, chartPanel);
-
+ui.root.insert(6, resizeButton);
 
 
 // ===========================================================================================
