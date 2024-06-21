@@ -2608,11 +2608,13 @@ var animationButton = ui.Button({
         var endDate = year + '-12-31';
       
       //Calculate function
-      var palette_VI = style_.visParams[selectedIndex].palette
+      var palette_VI = style_.visParams[selectedIndex].palette;
       var animationLink = animation_VI.generateNDVIGif(region, startDate, endDate, palette_VI, selectedIndex);
+
       
-      splitPanel.setSecondPanel(animationPanel),
-      animationPanel.style().set('shown', true),
+      map.add(ui.Label('PUGLIA', {position: 'right-center'})
+         .setUrl(animationLink)
+         .setImage(St.IconName('minimize')));
       
       errorMessageDate.setValue('');     // Clear any previous error message
 
