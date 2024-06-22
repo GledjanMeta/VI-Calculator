@@ -3396,7 +3396,7 @@ var endLine_T = ui.Panel({
 var controlPanel = ui.Panel({
   widgets: [closeButton, projectName, data_T, datePanel1, datePanel2, dateModePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, endLine_T, buttonsPanel],
   style: {
-    width: '30%',
+    width: '22%',
     margin: 'auto',
     position: 'top-left',
     padding: '5px',
