@@ -2470,8 +2470,7 @@ var indexSelector = ui.Select({
   onChange: function (selectedIndex) {
     print('Selected index: ', selectedIndex);
   },
-  style: { width: '300px', padding: '0px' }
-
+  style: { width: '300px', padding: '0px', cursor: 'hand'}
 });
 var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
 
@@ -3010,10 +3009,11 @@ function clearAllMarkers() {
 var returnButton = ui.Button({
   label: 'RETURN',
   onClick: function () {
-    checkboxPanel.style().set('shown', false);
-    roiPanel.style().set('shown', true);
-    buttonsPanel.remove(returnButton);
-    drawingTools.setDrawModes([]);
+    checkboxPanel.style().set('shown', false),
+     roiPanel.style().set('shown', true),
+     buttonsPanel.remove(returnButton),
+     drawEditPanel.style().set('shown', false),
+     drawingTools.setDrawModes([]);
     
 
   }
@@ -3125,7 +3125,9 @@ var buttonsPanel = ui.Panel({
 // ======================================================================================================================================
 var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
 var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '110px', fontSize: '15px' });
+
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '60%', fontSize: '15px' });
+
 function Edit() {
   map.clear();
   map.add(openButton);
@@ -3156,7 +3158,7 @@ var drawEditPanel = ui.Panel({
 // ======================================================================================================================================
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, checkboxPanel, drawEditPanel, roiPanel, buttonsPanel, editSelection],
+  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, checkboxPanel, drawEditPanel, roiPanel, buttonsPanel],
   style: {
     width: '400px',
     margin: 'auto',
