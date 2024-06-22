@@ -2831,7 +2831,7 @@ var chartPanel = ui.Panel({
     position: 'top-right',
     padding: '0px',
     shown: false,    // Initially closed
-    //border: '3px solid #3b5703',
+    border: '1px solid #3b5703',
   }
 });
 
@@ -2858,10 +2858,11 @@ ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(year, selectedRegion) {
+function addGraphs(year, selectedMask, selectedRegion) {
 
 
-
+   map.centerObject(selectedMask, 10);
+   
   //var index = style_.visParams[chosenIndex];
   var startDate = year + '-01-01';
   var endDate = year + '-12-31';
@@ -2873,9 +2874,7 @@ function addGraphs(year, selectedRegion) {
 
   }*/
 
-  // Select only the bands of interest
-  var bands = ['B2', 'B3', 'B4', 'B8', 'B11'];
-  
+
   // Select only the calculated indices for display
   var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
   
@@ -2883,7 +2882,7 @@ function addGraphs(year, selectedRegion) {
   /*var img = L2_A.filterBounds(selectedMask)
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                 .filterDate(startDate, endDate)
-                .select(bands)  // Ensure band selection is consistent
+                .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
                 .map(vegetationIndices);*/
 
 
@@ -2894,20 +2893,79 @@ function addGraphs(year, selectedRegion) {
                 .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
                 .map(vegetationIndices)
                 .select(indices) 
-                .map(function(image) { return image.clip(selectedMask);})
+                .map(function(image) { return image.clip(selectedRegion);})
 
 
 
   print(img);
-  var simplifiedROI = selectedRegion.geometry().simplify(100); // Adjust tolerance as needed
+  //var simplifiedROI = selectedMask.geometry().simplify(100); // Adjust tolerance as needed
   
-  var chart = ui.Chart.image.series({
+ var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
-    region: simplifiedROI,
+    region: selectedMask,
     reducer: ee.Reducer.mean(),
     scale: 100,                // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
-  });
+}).setOptions({
+    title: 'Vegetation Indices Over Time during ' + year, // Add a chart title
+    titleTextStyle: {
+      color: 'black',
+      fontWeight: 'bold',
+      fontSize: 16,      // Set the font size for the title
+      bold: true,        // Make the title bold
+      textAlign: 'center' // Center-align the title
+    },
+    vAxis: {
+      title: 'Index Value', // Y-axis label
+      minValue: -1,        // Minimum Y-axis value
+      maxValue: 1,         // Maximum Y-axis value
+      titleTextStyle: {
+        color: 'black' // Set title text color for the y-axis
+      },
+      textStyle: {
+        color: 'black' // Set text color for the y-axis
+      },
+      gridlines: {
+        color: 'black' // Set the color for the vertical gridlines
+      }
+    },
+    hAxis: {
+      title: 'Date', // X-axis label
+      format: 'MMM-yyyy',
+      titleTextStyle: {
+        color: 'black' // Set title text color for the x-axis
+      },
+      textStyle: {
+        color: 'black' // Set text color for the x-axis
+      },
+      gridlines: {
+        color: 'black' // Set the color for the vertical gridlines
+      }
+    },
+    series: {
+      0: { lineWidth: 1.5, color: 'green', pointSize: 2 },
+      1: { lineWidth: 1.5, color: '#ff4d01', pointSize: 2 },
+      2: { lineWidth: 1.5, color: 'black', pointShape: 'square', pointSize: 2 },
+      3: { lineWidth: 1.5, color: 'red', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
+      4: { lineWidth: 1.5, color: 'blue', pointSize: 2 },
+    },
+    legend: {
+      position: 'right',     // Position of the legend
+      textStyle: { 
+        color: 'black',
+        fontWeight: 'bold'  // Set font weight for the legend text
+      },
+      backgroundColor: '#FFFFFF'     // Legend background color
+    },
+    curveType: 'function',    // Smoothing option for lines
+    backgroundColor: '#FFFFFF', // Change background color
+    height: 300,
+    chartArea: { backgroundColor: '#E5ECF6' } // Set chart area background color
+});
+
+
+
+
 
   // Create a chart using ui.Chart.image.regions
   /*var chart = ui.Chart.image.regions({
@@ -2920,55 +2978,6 @@ function addGraphs(year, selectedRegion) {
   }).setChartType('LineChart');*/
 
 
-  // Add options to customize the chart
-  chart.setOptions({
-    title: 'Vegetation Indices Over Time in ' + year, // Add a chart title
-    titleTextStyle: {
-      color: 'white',
-      fontWeight: 'bold',
-      fontSize: 16,      // Set the font size for the title
-      bold: true,        // Make the title bold
-      textAlign: 'center' // Center-align the title
-    },
-    vAxis: {
-      title: 'Index Value', // Y-axis label
-      minValue: -1,        // Minimum Y-axis value
-      maxValue: 1,         // Maximum Y-axis value
-      //scaleType: 'log'     // Set scale to logarithmic
-      titleTextStyle: {
-        color: 'white' // Set title text color for the x-axis
-      },
-      textStyle: {
-        color: 'white' // Set text color for the x-axis
-      }
-    },
-    hAxis: {
-      title: 'Date', // X-axis label
-      format: 'MMM-yyyy',
-      titleTextStyle: {
-        color: 'white' // Set title text color for the x-axis
-      },
-      textStyle: {
-        color: 'white' // Set text color for the x-axis
-      }
-    },
-    series: {
-      0: { lineWidth: 2, color: 'green', pointSize: 3 },
-      1: { lineWidth: 2.2, color: '#ff4d01', lineDashStyle: [15, 4], pointSize: 4 },
-      2: { lineWidth: 2.4, color: 'black', pointShape: 'square', pointSize: 4 },
-      3: { lineWidth: 3, color: 'red', pointShape: '*', pointSize: 3, tooltip: { textStyle: { fontSize: 12 } } },
-      4: { lineWidth: 2.6, color: 'blue', pointSize: 3 },
-
-    },
-    legend: {
-      position: 'right',     // Position of the legend
-      backgroundColor: '#F5F5F5'
-    },
-    curveType: 'function',    // Smoothing option for lines
-    backgroundColor: '#3b5703', // Change background color
-    height: 300,
-    chartArea: { backgroundColor: '#F5F5F5' }
-  });
 
 
 
@@ -3111,7 +3120,7 @@ var graphButton = ui.Button({
     var year = yearSelector.getValue();
     if (year && selectedRegion) {
       //Calculate function
-      addGraphs(year, selectedRegion);
+      addGraphs(year, selectedMask, selectedRegion);
       splitPanel.setSecondPanel(chartPanel),
       chartPanel.style().set('shown', true),
         errorMessageDate.setValue('');     // Clear any previous error message
