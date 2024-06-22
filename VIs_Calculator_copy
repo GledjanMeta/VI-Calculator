@@ -2442,6 +2442,7 @@ var endDateLabel = ui.Label({ value: 'End Date:', style: { fontSize: '14px', fon
 // Create textboxes for start date and end date
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
+  value: null,
   onChange: function(value) {
     var startDate = value;
     print('Start date: ', startDate);
@@ -2451,6 +2452,7 @@ var startDateTextbox = ui.Textbox({
 
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
+  value: null,
   onChange: function(value) {
     var endDate = value;
     print('End date:', endDate);
@@ -2485,14 +2487,15 @@ var type_T = ui.Panel({
 
 // Create a dropdown for the year
 var dateModeSelector = ui.Select({
-  items: ['Year','Date'],
-  placeholder: 'Select Date Mode',
+  items: ['YYYY','YYYY-MM-DD'],
+  placeholder: 'Select',
   value: null,  //Default value
   onChange: function (value) {
     
-    if(value==='Year'){
+    if(value==='YYYY'){
       datePanel1.style().set('shown', true),
        datePanel2.style().set('shown', false);
+       
 
     }else{
        datePanel1.style().set('shown', false),
@@ -2500,7 +2503,7 @@ var dateModeSelector = ui.Select({
     }
 
   },
-  style: { width: '40%', padding: '0px' }
+  style: { width: '65%', padding: '0px 10px' }
 });
 
 // Create a panel to hold the date inputs
@@ -2687,13 +2690,11 @@ var isFirstExecution = true;
 //var isFirstExecutionChart = true;
 var layer;
 // Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
+function addIndexLayer(chosenIndex, startDate, endDate, selectedMask, selectedRegion) {
   
   map.centerObject(selectedMask, 10);
   
   var index = style_.visParams[chosenIndex];
-  var startDate = year + '-01-01';
-  var endDate = year + '-12-31';
 
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
@@ -2934,14 +2935,12 @@ ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(year, selectedMask, selectedRegion) {
+function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
 
 
    map.centerObject(selectedMask, 10);
    
   //var index = style_.visParams[chosenIndex];
-  var startDate = year + '-01-01';
-  var endDate = year + '-12-31';
 
   /*if (!isFirstExecutionChart) {
     // Clear all widgets from the control panel 
@@ -3193,17 +3192,28 @@ var returnButton = ui.Button({
 var runButton = ui.Button({
   label: 'ADD MASK',
   onClick: function () {
+    
     var selectedIndex = indexSelector.getValue();
-    var year = yearSelector.getValue();
+    var startDate;
+    var endDate;
+    
+    if(dateModeSelector.getValue()==='YYYY'){
+      var year = yearSelector.getValue();
+       startDate = year + '-01-01';
+       endDate = year + '-12-31';
+    }else{
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
 
-    if (selectedIndex && year && selectedRegion) {
+    if (selectedIndex && startDate && endDate && selectedRegion) {
       /*if (longitude) {
         clearAllMarkers();
         map.setCenter(longitude, latitude, 12);           // Center the map on the extracted coordinates
       }*/
       //Calculate function
       //if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)}
-      addIndexLayer(selectedIndex, year, selectedMask, selectedRegion);
+      addIndexLayer(selectedIndex, startDate, endDate, selectedMask, selectedRegion);
       chartPanel.style().set('shown', false),
       errorMessageIndex.setValue(''), // Clear any previous error message
       errorMessageDate.setValue('');
@@ -3221,8 +3231,21 @@ var runButton = ui.Button({
 var graphButton = ui.Button({
   label: 'ADD GRAPHS',
   onClick: function () {
-    var year = yearSelector.getValue();
-    if (year && selectedRegion) {
+
+    var startDate;
+    var endDate;
+    
+    if(dateModeSelector.getValue()==='YYYY'){
+      var year = yearSelector.getValue();
+       startDate = year + '-01-01';
+       endDate = year + '-12-31';
+    }else{
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
+    
+    
+    if (startDate && endDate && selectedRegion) {
       //Calculate function
       addGraphs(year, selectedMask, selectedRegion);
       
@@ -3237,18 +3260,30 @@ var graphButton = ui.Button({
 });
 
 
+
+
+
 // Create a button to run the code and add the layer
 var animationButton = ui.Button({
   label: 'ADD ANNIMATION',
   onClick: function () {
     
-    var year = yearSelector.getValue();
     var selectedIndex = indexSelector.getValue();
+    var startDate;
+    var endDate;
     
-    if (selectedIndex && year) {
+    if(dateModeSelector.getValue()==='YYYY'){
+      var year = yearSelector.getValue();
+       startDate = year + '-01-01';
+       endDate = year + '-12-31';
+    }else{
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
+    
+    
+    if (selectedIndex && startDate, endDate) {
       //var index = style_.visParams[chosenIndex];
-        var startDate = year + '-01-01';
-        var endDate = year + '-12-31';
       
       //Calculate function
       var palette_VI = style_.visParams[selectedIndex].palette;
@@ -3258,6 +3293,8 @@ var animationButton = ui.Button({
         position: 'top-right',
         backgroundColor: 'lightgray' // Set the background color here
       });
+      
+      
       
       gifLabel.setUrl(animationLink); // Set the URL for the label
       gifLabel.setImageUrl(St.IconName('launch')); // Replace with your actual image URL
