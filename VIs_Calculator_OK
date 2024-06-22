@@ -2472,12 +2472,28 @@ var endDateLabel = ui.Label({ value: 'End Date:', style: { fontSize: '14px', fon
 // Get today's date in YYYY-MM-DD format
 var today = new Date().toISOString().split('T')[0];
 
+// Function to validate date format
+function isValidDateFormat(dateString) {
+  var regex = /^\d{4}-\d{2}-\d{2}$/;
+  if (!dateString.match(regex)) return false;
+
+  var date = new Date(dateString);
+  if (date.toString() === 'Invalid Date') return false;
+
+  return dateString === date.toISOString().split('T')[0];
+}
+
 // Create textboxes for start date and end date with validation
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function(value) {
     var startDate = value;
+    if (!isValidDateFormat(startDate)) {
+      print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
+      startDateTextbox.setValue(''); // Clear the invalid value
+      return;
+    }
     var startYear = parseInt(startDate.split('-')[0]);
     if (startYear < 2017) {
       print('Error: Start date cannot be before 2017.');
@@ -2492,12 +2508,16 @@ var startDateTextbox = ui.Textbox({
   style: { width: '300px', padding: '0px' }
 });
 
-
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function(value) {
     var endDate = value;
+    if (!isValidDateFormat(endDate)) {
+      print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
+      endDateTextbox.setValue(''); // Clear the invalid value
+      return;
+    }
     var endYear = parseInt(endDate.split('-')[0]);
     if (endYear < 2017) {
       print('Error: End date cannot be before 2017.');
