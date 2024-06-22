@@ -3051,7 +3051,6 @@ function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
                 .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
                 .map(vegetationIndices);*/
     
-  print(selectedRegion);
 
     // Filter the image collection
   var img = L2_A.filterBounds(selectedMask)
