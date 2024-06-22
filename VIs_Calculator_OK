@@ -3041,7 +3041,7 @@ function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
     
 
     // Filter the image collection
-  var img = L2_A.filterBounds(selectedMask)
+  var img = L2_A.filterBounds(selectedMask)   // Smaller the mask better is
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                 .filterDate(startDate, endDate)
                 .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
