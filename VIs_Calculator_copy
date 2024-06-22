@@ -2039,7 +2039,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [16.125558143042987, 41.388100193028464],
           [16.09980893650002, 41.397887395455754]]]),
     Puglia_South = 
-    /* color: #00d63d */
+    /* color: #00ff49 */
     /* shown: false */
     /* locked: true */
     ee.Geometry.Polygon(
@@ -2587,9 +2587,10 @@ function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
                 .filterDate(startDate, endDate)
                 .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
                 .map(vegetationIndices)
-                .select(chosenIndex)  
+                .select(chosenIndex) 
+                .map(function(image) { return image.clip(selectedMask);})
                 .mean()
-                .clip(selectedRegion);
+                .clip(uliveti_North);
 
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
