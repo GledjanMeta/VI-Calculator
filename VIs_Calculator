@@ -2193,14 +2193,14 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 //Widget style
-styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#3b5703",  margin: '8px 8px 8px 8px'};//USED
-styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};//USED
+var styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#3b5703",  margin: '8px 8px 8px 8px'};//USED
+var styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};//USED
 //label style
-titleWebApp={ fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5703", color: "#ffffff", textAlign: 'center',  margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
+var titleWebApp={ fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5703", color: "#ffffff", textAlign: 'center',  margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
 
 // Palette VIs
 // Define visualization parameters for various indices with expanded color palettes
-visParams = {
+var visParams = {
     RVI: {
         min: 0.4, 
         max: 15, 
