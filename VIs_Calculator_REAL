@@ -2191,7 +2191,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//
+
 //Clear the default Map
 ui.root.clear();
 
@@ -2371,7 +2371,7 @@ var positionButton = ui.Button({
 
 
 var site_puglia = ui.Label('PUGLIA', {position: 'bottom-left'}).setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
-var title = ui.Label({ value: 'Draw the polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center' } });
+var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center' , fontWeight: 'bold' } });
 
 
 
@@ -2405,11 +2405,15 @@ var data_T = ui.Panel({
     ui.Label({ value: 'Select Period', style: style_.styleWiget })
   ]
 });
+
+//year label
+var yearLabel = ui.Label({ value: 'Year:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 // Create a dropdown for the year
 var yearSelector = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
   placeholder: 'Select Year',
-  value: '2017',  //Default value
+  value: null,  //Default value
   onChange: function (value) {
     var year = parseInt(value, 10);
     var startDate = year + '-01-01';
@@ -2421,20 +2425,98 @@ var yearSelector = ui.Select({
   },
   style: { width: '300px', padding: '0px' }
 });
-//year label
-var yearLabel = ui.Label({ value: 'Year:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 
 // Create a panel to hold the date inputs
-var datePanel = ui.Panel({
+var datePanel1 = ui.Panel({
   widgets: [yearLabel, yearSelector, errorMessageDate],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
+});
+//------------------------------------------------------------------------------------
+
+// Create labels for the textboxes
+var startDateLabel = ui.Label({ value: 'Start Date:', style: { fontSize: '14px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+var endDateLabel = ui.Label({ value: 'End Date:', style: { fontSize: '14px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
+// Create textboxes for start date and end date
+var startDateTextbox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  value: null,
+  onChange: function(value) {
+    var startDate = value;
+    print('Start date: ', startDate);
+  },
+  style: { width: '300px', padding: '0px' }
+});
+
+var endDateTextbox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  value: null,
+  onChange: function(value) {
+    var endDate = value;
+    print('End date:', endDate);
+  },
+  style: { width: '300px', padding: '0px' }
+});
+
+
+
+// Create a panel to hold the date inputs
+var datePanel2 = ui.Panel({
+  widgets: [startDateLabel,startDateTextbox,endDateLabel,endDateTextbox],
+  layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
+  style: { position: 'top-center', padding: '10px', shown: false }
 });
 
 
 
 
+
+
+
 // ===========================================================================================
+// Box that indicates the Section of date selection
+var type_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: style_.styleDatWiget,
+  widgets: [
+    ui.Label({ value: 'Date Type', style: style_.styleWiget })
+  ]
+});
+
+// Create a dropdown for the year
+var dateModeSelector = ui.Select({
+  items: ['YYYY','YYYY-MM-DD'],
+  placeholder: 'Select',
+  value: null,  //Default value
+  onChange: function (value) {
+    
+    if(value==='YYYY'){
+      datePanel1.style().set('shown', true),
+       datePanel2.style().set('shown', false);
+       
+
+    }else{
+       datePanel1.style().set('shown', false),
+       datePanel2.style().set('shown', true);
+    }
+
+  },
+  style: { width: '65%', padding: '0px 10px' }
+});
+
+// Create a panel to hold the date inputs
+var dateModePanel = ui.Panel({
+  widgets: [type_T ,dateModeSelector],
+  layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
+  style: { position: 'top-center', padding: '0px' }
+});
+
+
+// ===========================================================================================
+
+
 // Label to display error messages
 var errorMessageIndex = ui.Label('', { color: 'red' });
 
@@ -2464,7 +2546,7 @@ var indexSelector = ui.Select({
     { label: "NDWI", value: 'NDWI' }
   ],
   placeholder: 'Select an index',
-  value: 'RVI',
+  value: null,
   onChange: function (selectedIndex) {
     print('Selected index: ', selectedIndex);
   },
@@ -2485,10 +2567,12 @@ var indexPanel = ui.Panel({
 
 var selectedRegion;  // Variable which contains the selected region
 var selectedMask;
-// Create checkboxes
-var checkboxNord = ui.Checkbox({ label: 'Uliveti North', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
-var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Central', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
-var checkboxSouth = ui.Checkbox({ label: 'Uliveti South', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
+// Create checkboxes  OG = OLIVE GROVES = ULIVETI
+var checkboxNord = ui.Checkbox({ label: 'OG North', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '15px 0px'} });
+var checkboxCentrale = ui.Checkbox({ label: 'OG Central', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '15px 0px'} });
+var checkboxSouth = ui.Checkbox({ label: 'OG South', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '15px 0px'}  });
+
+
 
 // Function to ensure only one checkbox is selected at a time
 function updateCheckboxes(selectedCheckbox) {
@@ -2566,17 +2650,21 @@ var chooseButton = ui.Button({
     buttonsPanel.insert(0, returnButton); //buttonsPanel.add(returnButton);
     checkboxPanel.style().set('shown', true);
     roi_ButtonsPanel.style().set('shown', false);
-  }
+  },
+  style: { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px' , fontWeight: 'bold'}
 });
+
 var drawButton = ui.Button({
   label: 'DRAW ROI',
   onClick: function () {
     drawingTools.setDrawModes(['point', 'polygon']);
     buttonsPanel.insert(0, returnButton); //buttonsPanel.add(returnButton);
     drawEditPanel.style().set('shown', true);
-    roiPanel.style().set('shown', false);
-    
-  }
+    roi_ButtonsPanel.style().set('shown', false);
+    map.add(title);
+  },
+  style: { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px' , fontWeight: 'bold'}
+
 });
 
 
@@ -2586,7 +2674,7 @@ var drawButton = ui.Button({
 var roi_ButtonsPanel = ui.Panel({
   widgets: [chooseButton, drawButton],
   layout: ui.Panel.Layout.flow('horizontal'),
-  style: { stretch: 'horizontal' }
+  style: { stretch: 'horizontal', position: 'bottom-center' }
 });
 
 
@@ -2607,13 +2695,11 @@ var isFirstExecution = true;
 //var isFirstExecutionChart = true;
 var layer;
 // Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
+function addIndexLayer(chosenIndex, startDate, endDate, selectedMask, selectedRegion) {
   
   map.centerObject(selectedMask, 10);
   
   var index = style_.visParams[chosenIndex];
-  var startDate = year + '-01-01';
-  var endDate = year + '-12-31';
 
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
@@ -2854,14 +2940,12 @@ ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(year, selectedMask, selectedRegion) {
+function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
 
 
    map.centerObject(selectedMask, 10);
    
   //var index = style_.visParams[chosenIndex];
-  var startDate = year + '-01-01';
-  var endDate = year + '-12-31';
 
   /*if (!isFirstExecutionChart) {
     // Clear all widgets from the control panel 
@@ -3101,11 +3185,12 @@ var returnButton = ui.Button({
      roi_ButtonsPanel.style().set('shown', true),
      buttonsPanel.remove(returnButton),
      drawEditPanel.style().set('shown', false),
-     drawingTools.setDrawModes([]);
+     drawingTools.setDrawModes([]),
      clearAllMarkers();
-    
+     map.remove(title);
+  },
+  style: { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px' , fontWeight: 'bold'}
 
-  }
 });
 
 
@@ -3114,24 +3199,36 @@ var returnButton = ui.Button({
 var runButton = ui.Button({
   label: 'ADD MASK',
   onClick: function () {
+    
     var selectedIndex = indexSelector.getValue();
-    var year = yearSelector.getValue();
+    var startDate;
+    var endDate;
+    
+    if(dateModeSelector.getValue()==='YYYY'){
+      var year = yearSelector.getValue();
+       startDate = year + '-01-01';
+       endDate = year + '-12-31';
+    }else{
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
 
-    if (selectedIndex && year && selectedRegion) {
+    if (selectedIndex && startDate && endDate && selectedRegion) {
       /*if (longitude) {
         clearAllMarkers();
         map.setCenter(longitude, latitude, 12);           // Center the map on the extracted coordinates
       }*/
       //Calculate function
-      //if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)}
-      addIndexLayer(selectedIndex, year, selectedMask, selectedRegion);
+      //if(selectedIndex === 'NDVI'){controlPanel.add(animationButton)}
+      addIndexLayer(selectedIndex, startDate, endDate, selectedMask, selectedRegion);
       chartPanel.style().set('shown', false),
       errorMessageIndex.setValue(''), // Clear any previous error message
       errorMessageDate.setValue('');
     } else {
       errorMessageIndex.setValue('You must select ');
     }
-  }
+  },
+  style: { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px' , fontWeight: 'bold'}
 });
 
 
@@ -3142,10 +3239,24 @@ var runButton = ui.Button({
 var graphButton = ui.Button({
   label: 'ADD GRAPHS',
   onClick: function () {
-    var year = yearSelector.getValue();
-    if (year && selectedRegion) {
+
+    var startDate;
+    var endDate;
+    
+    if(dateModeSelector.getValue()==='YYYY'){
+      var year = yearSelector.getValue();
+       startDate = year + '-01-01';
+       endDate = year + '-12-31';
+    }else{
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
+    
+    
+    if (startDate && endDate && selectedRegion) {
       //Calculate function
       addGraphs(year, selectedMask, selectedRegion);
+      
       splitPanel.setSecondPanel(chartPanel),
       chartPanel.style().set('shown', true),
         errorMessageDate.setValue('');     // Clear any previous error message
@@ -3153,8 +3264,13 @@ var graphButton = ui.Button({
     } else {
       errorMessageDate.setValue('You must select Date');
     }
-  }
+  },
+  style: { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px' , fontWeight: 'bold'}
+
 });
+
+
+
 
 
 // Create a button to run the code and add the layer
@@ -3162,31 +3278,39 @@ var animationButton = ui.Button({
   label: 'ADD ANNIMATION',
   onClick: function () {
     
-    var year = yearSelector.getValue();
     var selectedIndex = indexSelector.getValue();
+    var startDate;
+    var endDate;
     
-    if (selectedIndex && year) {
+    if(dateModeSelector.getValue()==='YYYY'){
+      var year = yearSelector.getValue();
+       startDate = year + '-01-01';
+       endDate = year + '-12-31';
+    }else{
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
+    
+    
+    if (selectedIndex && startDate, endDate) {
       //var index = style_.visParams[chosenIndex];
-        var startDate = year + '-01-01';
-        var endDate = year + '-12-31';
       
       //Calculate function
       var palette_VI = style_.visParams[selectedIndex].palette;
-      var animationLink = animation_VI.generateNDVIGif(PUGLIA, startDate, endDate, palette_VI, selectedIndex);
+      var animationLink = animation_VI.generateNDVIGif(selectedMask, startDate, endDate, palette_VI, selectedIndex);
 
       var gifLabel = ui.Label('GIF', {
         position: 'top-right',
         backgroundColor: 'lightgray' // Set the background color here
       });
       
+      
+      
       gifLabel.setUrl(animationLink); // Set the URL for the label
       gifLabel.setImageUrl(St.IconName('launch')); // Replace with your actual image URL
       
       // Add the label to the map
       map.add(gifLabel);
-
-      
-      
       errorMessageDate.setValue('');     // Clear any previous error message
 
     } else {
@@ -3213,7 +3337,7 @@ var buttonsPanel = ui.Panel({
 //var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
 //var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
 
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '60%', fontSize: '16px' , fontWeight: 'bold'});
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px' , fontWeight: 'bold'});
 
 function Edit() {
   map.clear();
@@ -3221,6 +3345,10 @@ function Edit() {
   drawingTools.setDrawModes(['point', 'polygon']);
   map.drawingTools().layers().forEach(function (layer) {layer.setShown(true);});
   map.style().set('cursor', 'hand');
+  map.add(positionButton);
+  map.add(openButton);
+  openButton.style().set('shown', false);
+  map.add(site_puglia);
 }
 
 /*var valC1 = ui.Panel({
@@ -3239,17 +3367,35 @@ function Edit() {
 var drawEditPanel = ui.Panel({
   widgets: [editSelection],
   layout: ui.Panel.Layout.flow('horizontal'),
-  style: { stretch: 'horizontal', shown: false }
+  style: { stretch: 'horizontal', shown: false, position: 'bottom-center' }
 });
+
+
+
+
+
+// END LINE
+var endLine_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: {
+    width: '100%',
+    border: '3px solid #3b5703',  // Set the border to create the line
+    stretch: 'horizontal'  // Stretch the panel horizontally to span the entire width
+  }
+});
+
+
+
+
 
 // ======================================================================================================================================
 //  LEFT CONTROL PANEL
 // ======================================================================================================================================
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, buttonsPanel],
+  widgets: [closeButton, projectName, data_T, datePanel1, datePanel2, dateModePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, endLine_T, buttonsPanel],
   style: {
-    width: '400px',
+    width: '20%',
     margin: 'auto',
     position: 'top-left',
     padding: '5px',
@@ -3271,7 +3417,6 @@ ui.root.insert(0, controlPanel);
 map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);
-map.add(title);
 map.add(site_puglia);
 map.centerObject(PUGLIA, 9); // Center the map on the ROI
 //map.setOptions('Hybrid');   //Makes the Map Satellite mode
