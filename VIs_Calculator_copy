@@ -2,7 +2,6 @@
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     region = 
     /* color: #dab1b1 */
-    /* shown: false */
     /* locked: true */
     ee.Geometry.Polygon(
         [[[17.118888812166976, 40.519155999915746],
@@ -1803,6 +1802,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.10199262214573, 40.52051249571711]]]),
     Puglia_North = 
     /* color: #ffc82d */
+    /* shown: false */
     /* locked: true */
     ee.Geometry.Polygon(
         [[[15.877294325045792, 41.178453811141615],
@@ -1859,6 +1859,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [15.8019934538525, 41.09554104239694]]]),
     Puglia_Central = 
     /* color: #0019ff */
+    /* shown: false */
     /* locked: true */
     ee.Geometry.Polygon(
         [[[16.085866543840062, 41.40327274771228],
@@ -2591,6 +2592,8 @@ function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
                 .clip(uliveti_North);
 
   
+  
+  
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
     value: "Legend " + chosenIndex,
@@ -2642,25 +2645,29 @@ function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
 // ===========================================================================================
 var longitude;
 var latitude;
+var region_of_Interest;
+//var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
+var pointGeometry;
 
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   var geomType = geom.type().getInfo();
-  var pointGeometry;
+  
 
   switch (geomType) {
     case 'Point':
       // Set the draw modes to include only points
       drawingTools.setDrawModes(['point']);
       // Use the point geometry directly
-      pointGeometry = geom;
+      //pointGeometry = geom;
       // Call handler
-      handlePoint(pointGeometry);
+      handlePoint(geom);
       break;
 
     case 'Polygon':
       // Set the draw modes to include only polygons
       drawingTools.setDrawModes(['polygon']);
+      region_of_Interest = geom;
       // Reduce the polygon to its centroid point
       pointGeometry = geom.centroid();
       // Call handler
@@ -2673,23 +2680,24 @@ function handleDrawnGeometries(geom) {
 }
 
 function handlePoint(pointGeometry) {
-  // Define the feature collections and their names
-  var uliveti = [
-    { name: 'North', collection: ulivetiNord },
-    { name: 'Central', collection: ulivetiCentrale },
-    { name: 'South', collection: ulivetiLecce }
+  // Define the regions and their names
+  var regions = [
+    { name: 'North', polygon: Puglia_North },
+    { name: 'Central', polygon: Puglia_Central },
+    { name: 'South', polygon: Puglia_South }
   ];
 
   // Get the coordinates of the point
   var coords = pointGeometry.coordinates().getInfo();
 
   // Create a dictionary to hold the region names and their containment results
-  uliveti.forEach(function (region) {
-    containmentResults[region.name] = region.collection.geometry().contains(pointGeometry); //ee.ErrorMargin(0.1)
-  });
+  var containmentResults = ee.Dictionary.fromLists(
+    regions.map(function (region) { return region.name; }),
+    regions.map(function (region) { return region.polygon.contains(pointGeometry); })
+  );
 
   // Evaluate all containment results in a single pass
-  ee.Dictionary(containmentResults).evaluate(function (results) {
+  containmentResults.evaluate(function (results) {
     var isPointWithinAnyRegion = false;
     for (var regionName in results) {
       if (results[regionName]) {
@@ -2707,10 +2715,14 @@ function handlePoint(pointGeometry) {
   });
 }
 
+
+// Setup drawing tools
 drawingTools.onDraw(function (event) {
   // Continue drawing without stopping the drawing tools
   handleDrawnGeometries(event);
 });
+
+
 
 
 
