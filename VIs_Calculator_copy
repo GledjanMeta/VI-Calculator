@@ -2470,7 +2470,7 @@ var indexSelector = ui.Select({
   onChange: function (selectedIndex) {
     print('Selected index: ', selectedIndex);
   },
-  style: { width: '300px', padding: '0px', cursor: 'hand'}
+  style: { width: '300px', padding: '0px'}
 });
 var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
 
@@ -3123,30 +3123,32 @@ var buttonsPanel = ui.Panel({
 // ======================================================================================================================================
 //  Edit BUTTON
 // ======================================================================================================================================
-var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
-var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
+//var minBox_C1 = ui.Textbox({ value: 0, placeholder: '0', style: St.TexBoxValueIndex });
+//var maxBox_C1 = ui.Textbox({ value: 1, placeholder: '1', style: St.TexBoxValueIndex });
 
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '60%', fontSize: '15px' });
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', padding: '5px', width: '60%', fontSize: '16px' , fontWeight: 'bold'});
 
 function Edit() {
   map.clear();
-  map.add(openButton);
-  valC1.style().set('shown', false);
-  map.drawingTools().layers().forEach(function (layer) {
-    layer.setShown(true);
-  });
+  controlPanel.style().set('shown', false),
+      openButton.style().set('shown', true);
+  map.drawingTools().layers().forEach(function (layer) {layer.setShown(true);});
   map.style().set('cursor', 'hand');
 }
-var valC1 = ui.Panel({
+
+/*var valC1 = ui.Panel({
   layout: ui.Panel.Layout.flow("horizontal"),
   style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
   widgets: [ui.Label('VI map display', { backgroundColor: "#eceaea", color: '#000000' }),
   ui.Label(' min:', { backgroundColor: "#eceaea", color: '#615b58' }),
     minBox_C1, ui.Label('max:', { backgroundColor: "#eceaea", color: '#615b58' }),
     maxBox_C1]
-});
+});*/
 
-// Create a horizontal panel for checkboxes
+
+
+
+// Create a horizontal panel for draw
 var drawEditPanel = ui.Panel({
   widgets: [editSelection],
   layout: ui.Panel.Layout.flow('horizontal'),
