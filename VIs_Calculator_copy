@@ -2189,8 +2189,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ROI = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
-    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
-    Central_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/Central_Puglia");
+    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 //Clear the default Map
@@ -2986,22 +2985,19 @@ function addGraphs(year, selectedMask, selectedRegion) {
 
 
 
-
-
-
-
-  //*************************************************** CHART 2 **********************************
-  /*var chart2 = ui.Chart.image.series({
+  //*************************************************** CHART 2 ******************************************
+  var chart2 = ui.Chart.image.series({
     imageCollection: img.select(['RVI','TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
-    region: simplifiedROI,
+    region: selectedMask,
     reducer: ee.Reducer.mean(),
-    scale: 3000,        // Adjust scale as needed
+    scale: 100,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
-  });
-  chart2.setOptions({
-    title: 'Vegetation Indices Over Time in ' + selectedRegion + " " + year, // Add a chart title
+  }).setOptions({
+    title: 'Vegetation Indices Over Time during ' + year, // Add a chart title
     titleTextStyle: {
-      fontSize: 18,      // Set the font size for the title
+      color: 'black',
+      fontWeight: 'bold',
+      fontSize: 24,      // Set the font size for the title
       bold: true,        // Make the title bold
       textAlign: 'center' // Center-align the title
     },
@@ -3009,35 +3005,61 @@ function addGraphs(year, selectedMask, selectedRegion) {
       title: 'Index Value', // Y-axis label
       minValue: -1,        // Minimum Y-axis value
       maxValue: 1,         // Maximum Y-axis value
-      //scaleType: 'log'     // Set scale to logarithmic
-
+      titleTextStyle: {
+        color: 'black' // Set title text color for the y-axis
+      },
+      textStyle: {
+        color: 'black' // Set text color for the y-axis
+      },
+      gridlines: {
+        color: 'gray' // Set the color for the vertical gridlines
+      }
     },
     hAxis: {
       title: 'Date', // X-axis label
-      format: 'MMM-yyyy'
+      format: 'MMM-yyyy',
+      titleTextStyle: {
+        color: 'black' // Set title text color for the x-axis
+      },
+      textStyle: {
+        color: 'black' // Set text color for the x-axis
+      },
+      gridlines:{
+        count: 12,
+      },
     },
     series: {
-      0: { lineWidth: 2, pointSize: 4 },
-      1: { lineWidth: 2, pointShape: 'square', pointSize: 4 },
-      2: { lineWidth: 2, pointShape: 'square', pointSize: 4 },
-      3: { lineWidth: 2, pointSize: 4 },
-      4: { lineWidth: 2, pointShape: 'square', pointSize: 4 },
-      5: { lineWidth: 2, pointShape: 'square', pointSize: 4 },
-      6: { lineWidth: 2, pointSize: 4 },
-      7: { lineWidth: 2, pointShape: 'square', pointSize: 4 },
-      8: { lineWidth: 2, pointShape: 'square', pointSize: 4 },
+      0: { lineWidth: 1.5, color: 'green', pointSize: 2 },
+      1: { lineWidth: 1.5, color: '#ff4d01', pointSize: 2 },
+      2: { lineWidth: 1.5, color: 'black', pointShape: 'square', pointSize: 2 },
+      3: { lineWidth: 1.5, color: 'red', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
+      4: { lineWidth: 1.5, color: 'blue', pointSize: 2 },
     },
     legend: {
-      position: 'right'     // Position of the legend
+      position: 'right',     // Position of the legend
+      textStyle: { 
+        color: 'black',
+        fontWeight: 'bold'  // Set font weight for the legend text
+      },
+      backgroundColor: '#FFFFFF'     // Legend background color
     },
     curveType: 'function',    // Smoothing option for lines
-    backgroundColor: '#f0f8ff', // Change background color
-    height: 600,
-    chartArea: { backgroundColor: '#969c96' }
-  });*/
+    backgroundColor: '#FFFFFF', // Change background color
+    height: 350,
+    chartArea: { 
+      left: '10%',    // Adjust the left margin
+      top: '10%',     // Adjust the top margin
+      width: '80%',   // Adjust the width of the chart area
+      height: '70%',  // Adjust the height of the chart area
+      backgroundColor: '#E5ECF6' // Set chart area background color
+    }
+  });
+
+
+
 
   chartPanel.add(chart);
-  //chartPanel.add(chart2)
+  chartPanel.add(chart2)
 
   //isFirstExecutionChart = false;
 }
