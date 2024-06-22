@@ -1804,7 +1804,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ROI = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
-    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
+    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
+    Central_Puglia = ee.FeatureCollection("projects/tree-progression-drying-data/assets/Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 //Clear the default Map
@@ -2196,16 +2197,17 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
   //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
   // Simplify each feature's geometry before dissolving
   
-  /*var simplified = selectedRegion.map(function(feature) {
-    return feature.simplify(100); // Simplify each feature with a 100-meter tolerance
-  });*/
+  var simplified = Central_Puglia.map(function(feature) {
+    return feature.simplify({maxError: 100}); // Simplify each feature with a 100-meter tolerance
+  });
+  
   
   // Fuse the simplified pieces into a single geometry and simplify further
-  //var fusedRegion = simplified.geometry().dissolve().simplify(100); 
+  var fusedRegion = simplified.geometry().dissolve().simplify(1000); 
   
   //print(fusedRegion);
   // Filter the image collection
-  var img = L2_A.filterBounds(Central_Puglia)
+  var img = L2_A.filterBounds(fusedRegion)
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                 .filterDate(startDate, endDate)
                 .select(bands)  // Ensure band selection is consistent
