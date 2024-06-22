@@ -2489,7 +2489,7 @@ var indexPanel = ui.Panel({
 // ===========================================================================================
 
 var selectedRegion;  // Variable which contains the selected region
-
+var selectedMask;
 // Create checkboxes
 var checkboxNord = ui.Checkbox({ label: 'Uliveti North', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
 var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Central', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
@@ -2501,32 +2501,34 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxCentrale.setValue(selectedCheckbox === 'Central');
   checkboxSouth.setValue(selectedCheckbox === 'South');
 }
-
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('North');
+    selectedMask = Puglia_North;
     selectedRegion = uliveti_North;
     print("North");
   } else {
     selectedRegion = null;
   }
 });
-
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
+    selectedMask = Puglia_Central;
     selectedRegion = uliveti_Central;
+
     print("Central");
   } else {
     selectedRegion = null;
   }
 });
-
 checkboxSouth.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('South');
+    selectedMask = Puglia_South;
     selectedRegion = uliveti_South;
+
     print('South');
   } else {
     selectedRegion = null;
@@ -2544,7 +2546,7 @@ var checkboxPanel = ui.Panel({
 
 // ===========================================================================================
 
-// Create a panel to hold the legend.
+// Create a panel to hold the legend of the VI.
 var legend = ui.Panel({
   style: {
     position: 'bottom-right',
@@ -2553,13 +2555,12 @@ var legend = ui.Panel({
 });
 
 
-
 // Define the flag outside the function
 var isFirstExecution = true;
 //var isFirstExecutionChart = true;
 var layer;
 // Function to add a specific layer to the map based on the chosen index
-function addIndexLayer(chosenIndex, year, selectedRegion) {
+function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
 
   var index = style_.visParams[chosenIndex];
   var startDate = year + '-01-01';
@@ -2572,24 +2573,17 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
     map.remove(layer);
     map.remove(legend);
   }
-  
-  // Select only the bands of interest
-  var bands = ['B2', 'B3', 'B4', 'B8', 'B11'];
-  
-  // Select only the calculated indices for display
-  //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
-  // Simplify each feature's geometry before dissolving
-  
-  
-  // Fuse the simplified pieces into a single geometry and simplify further
-  //var fusedRegion = simplified.geometry().dissolve().simplify(1000); 
-  
-  //print(fusedRegion);
+  /* Select only the calculated indices for display
+  var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
+  Simplify each feature's geometry before dissolving
+  Fuse the simplified pieces into a single geometry and simplify further
+  var fusedRegion = simplified.geometry().dissolve().simplify(1000); */
+
   // Filter the image collection
-  var img = L2_A.filterBounds(region)
+  var img = L2_A.filterBounds(selectedMask)
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                 .filterDate(startDate, endDate)
-                .select(bands)  // Ensure band selection is consistent
+                .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
                 .map(vegetationIndices)
                 .select(chosenIndex)  
                 .mean()
@@ -2967,7 +2961,7 @@ var runButton = ui.Button({
       //Calculate function
       if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)}
       
-      addIndexLayer(selectedIndex, year, selectedRegion);
+      addIndexLayer(selectedIndex, year, selectedMask, selectedRegion);
       
       chartPanel.style().set('shown', false),
       errorMessageIndex.setValue(''), // Clear any previous error message
@@ -2977,6 +2971,9 @@ var runButton = ui.Button({
     }
   }
 });
+
+
+
 
 
 // Create a button to run the code and add the layer
