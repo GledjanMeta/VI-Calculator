@@ -2203,7 +2203,7 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
                 .map(vegetationIndices)
                 .select(chosenIndex)  
                 .mean()
-                .clip(uliveti_North);
+                .clip(selectedRegion);
 
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
