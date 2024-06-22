@@ -3574,7 +3574,7 @@ function generateNDVIGif(region, startDate, endDate, palette, index) {
   // Return the GIF animation in the console.
   return rgbVis.getVideoThumbURL(gifParams);
   
-};
+}
 
 
 
