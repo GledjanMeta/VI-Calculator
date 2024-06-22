@@ -2214,7 +2214,7 @@ var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimat
 //=======================================================
 var debug = ui.url.get('debug', true);
 var drawingTools = map.drawingTools();
-drawingTools.setLinked(false).setShown(true);
+drawingTools.setLinked(false).setShown(true).setDrawModes([]);
 
 
 
@@ -2711,7 +2711,6 @@ function handleDrawnGeometries(geom) {
     case 'Polygon':
       // Set the draw modes to include only polygons
       drawingTools.setDrawModes(['polygon']);
-      region_of_Interest = geom;
       // Reduce the polygon to its centroid point
       pointGeometry = geom.centroid();
       // Call handler
@@ -2743,19 +2742,36 @@ function handlePoint(pointGeometry) {
   // Evaluate all containment results in a single pass
   containmentResults.evaluate(function (results) {
     var isPointWithinAnyRegion = false;
+    
     for (var regionName in results) {
       if (results[regionName]) {
+        
+        //region_of_Interest = geom;
         isPointWithinAnyRegion = true;
         longitude = coords[0];
         latitude = coords[1];
         print('Coordinates ', [longitude, latitude], 'are within the region:', regionName);
         updateCheckboxes(regionName);
+        
+        // Assign the correct polygon to region_of_Interest using a switch statement
+        switch (regionName) {
+          case 'North':
+            region_of_Interest = Puglia_North;
+            break;
+          case 'Central':
+            region_of_Interest = Puglia_Central;
+            break;
+          case 'South':
+            region_of_Interest = Puglia_South;
+            break;
+          default:
+            region_of_Interest = null;
+        }
         print(region_of_Interest);
         break;
       }
     }
     if (!isPointWithinAnyRegion) {
-      region_of_Interest = null;
       print('Point', coords, 'is outside all regions.');
     }
   });
@@ -3130,8 +3146,8 @@ var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', p
 
 function Edit() {
   map.clear();
-  controlPanel.style().set('shown', false),
-      openButton.style().set('shown', true);
+  clearAllMarkers();
+  drawingTools.setDrawModes(['point', 'polygon']);
   map.drawingTools().layers().forEach(function (layer) {layer.setShown(true);});
   map.style().set('cursor', 'hand');
 }
