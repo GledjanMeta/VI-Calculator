@@ -2765,8 +2765,26 @@ function handlePoint(geom, isPoint) {
         print('Center Coordinates ', [longitude, latitude], 'are within the region:', regionName);
         
         // Update checkboxes 
-        updateCheckboxes(regionName);
-        if(!isPoint){ selectedMask = geom;}
+        if(isPoint){
+          
+          updateCheckboxes(regionName);
+
+          switch (regionName) {
+          case 'North':
+            selectedMask = Puglia_North;
+            break;
+          case 'Central':
+            selectedMask = Puglia_Central;
+            break;
+          case 'South':
+            selectedMask = Puglia_South;
+            break;
+          default:
+            selectedMask = null;
+          }
+        }else{
+            selectedMask = geom;
+        }
         
         print(selectedMask);
         break;
