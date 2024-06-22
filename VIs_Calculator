@@ -2292,7 +2292,7 @@ var map = ui.Map();
 //var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
 var St = require('users/InifapCenidRaspa/VICAL:Style');
 //var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
-var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimation');
+//var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimation');
 
 
 
