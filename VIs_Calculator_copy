@@ -2371,7 +2371,7 @@ var positionButton = ui.Button({
 
 
 var site_puglia = ui.Label('PUGLIA', {position: 'bottom-left'}).setUrl('https://pugliacon.regione.puglia.it/services/pubblica/paesaggio-urbanistica/cartografia-ctr-dtm-ortofoto-uds-e-carte-idrogeomorfologiche');
-var title = ui.Label({ value: 'Draw the polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center' } });
+var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center' , fontWeight: 'bold' } });
 
 
 
@@ -2574,7 +2574,8 @@ var drawButton = ui.Button({
     drawingTools.setDrawModes(['point', 'polygon']);
     buttonsPanel.insert(0, returnButton); //buttonsPanel.add(returnButton);
     drawEditPanel.style().set('shown', true);
-    roiPanel.style().set('shown', false);
+    roi_ButtonsPanel.style().set('shown', false);
+    map.add(title);
     
   }
 });
@@ -3101,10 +3102,9 @@ var returnButton = ui.Button({
      roi_ButtonsPanel.style().set('shown', true),
      buttonsPanel.remove(returnButton),
      drawEditPanel.style().set('shown', false),
-     drawingTools.setDrawModes([]);
+     drawingTools.setDrawModes([]),
      clearAllMarkers();
-    
-
+     map.remove(title);
   }
 });
 
@@ -3271,7 +3271,6 @@ ui.root.insert(0, controlPanel);
 map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);
-map.add(title);
 map.add(site_puglia);
 map.centerObject(PUGLIA, 9); // Center the map on the ROI
 //map.setOptions('Hybrid');   //Makes the Map Satellite mode
