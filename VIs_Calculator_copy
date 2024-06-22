@@ -2942,7 +2942,7 @@ ui.root.add(splitPanel);
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
    
-    print(startDate);
+   print(startDate);
 
    map.centerObject(selectedMask, 10);
    
@@ -2979,6 +2979,7 @@ function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
 
 
   print(img);
+  var year = startDate.split('-')[0];
   //var simplifiedROI = selectedMask.geometry().simplify(100); // Adjust tolerance as needed
   
  var chart = ui.Chart.image.series({
