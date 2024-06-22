@@ -2725,8 +2725,6 @@ function handleDrawnGeometries(geom) {
   }
 }
 
-
-
 // Function to handle the drowing of the ROI
 function handlePoint(geom, isPoint) {
   var pointGeometry;
@@ -2862,6 +2860,8 @@ ui.root.add(splitPanel);
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(year, selectedRegion) {
 
+
+
   //var index = style_.visParams[chosenIndex];
   var startDate = year + '-01-01';
   var endDate = year + '-12-31';
@@ -2877,14 +2877,26 @@ function addGraphs(year, selectedRegion) {
   var bands = ['B2', 'B3', 'B4', 'B8', 'B11'];
   
   // Select only the calculated indices for display
-  //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
+  var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
   
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-  var img = L2_A.filterBounds(region2)
+  /*var img = L2_A.filterBounds(selectedMask)
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                 .filterDate(startDate, endDate)
                 .select(bands)  // Ensure band selection is consistent
-                .map(vegetationIndices);
+                .map(vegetationIndices);*/
+
+
+    // Filter the image collection
+  var img = L2_A.filterBounds(selectedMask)
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate, endDate)
+                .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
+                .map(vegetationIndices)
+                .select(indices) 
+                .map(function(image) { return image.clip(selectedMask);})
+
+
 
   print(img);
   var simplifiedROI = selectedRegion.geometry().simplify(100); // Adjust tolerance as needed
