@@ -2201,11 +2201,7 @@ var titleWebApp={ fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b570
 // Palette VIs
 // Define visualization parameters for various indices with expanded color palettes
 var visParams = {
-    RVI: {
-        min: 0.4, 
-        max: 15, 
-        palette: ['#f7fcf5', '#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b']
-    },
+    RVI: {min: 0.4, max: 15, palette: ['#f7fcf5', '#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b']},
     NDVI: {
         min: -1, 
         max: 1, 
