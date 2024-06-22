@@ -2405,11 +2405,15 @@ var data_T = ui.Panel({
     ui.Label({ value: 'Select Period', style: style_.styleWiget })
   ]
 });
+
+//year label
+var yearLabel = ui.Label({ value: 'Year:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 // Create a dropdown for the year
 var yearSelector = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
   placeholder: 'Select Year',
-  value: '2017',  //Default value
+  value: null,  //Default value
   onChange: function (value) {
     var year = parseInt(value, 10);
     var startDate = year + '-01-01';
@@ -2421,20 +2425,95 @@ var yearSelector = ui.Select({
   },
   style: { width: '300px', padding: '0px' }
 });
-//year label
-var yearLabel = ui.Label({ value: 'Year:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 
 // Create a panel to hold the date inputs
-var datePanel = ui.Panel({
+var datePanel1 = ui.Panel({
   widgets: [yearLabel, yearSelector, errorMessageDate],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px' }
+});
+//------------------------------------------------------------------------------------
+
+// Create labels for the textboxes
+var startDateLabel = ui.Label({ value: 'Start Date:', style: { fontSize: '14px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+var endDateLabel = ui.Label({ value: 'End Date:', style: { fontSize: '14px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
+// Create textboxes for start date and end date
+var startDateTextbox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  onChange: function(value) {
+    var startDate = value;
+    print('Start date: ', startDate);
+  },
+  style: { width: '300px', padding: '0px' }
+});
+
+var endDateTextbox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  onChange: function(value) {
+    var endDate = value;
+    print('End date:', endDate);
+  },
+  style: { width: '300px', padding: '0px' }
+});
+
+
+
+// Create a panel to hold the date inputs
+var datePanel2 = ui.Panel({
+  widgets: [startDateLabel,startDateTextbox,endDateLabel,endDateTextbox],
+  layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
+  style: { position: 'top-center', padding: '10px', shown: false }
 });
 
 
 
 
+
+
+
 // ===========================================================================================
+// Box that indicates the Section of date selection
+var type_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: style_.styleDatWiget,
+  widgets: [
+    ui.Label({ value: 'Date Type', style: style_.styleWiget })
+  ]
+});
+
+// Create a dropdown for the year
+var dateModeSelector = ui.Select({
+  items: ['Year','Date'],
+  placeholder: 'Select Date Mode',
+  value: null,  //Default value
+  onChange: function (value) {
+    
+    if(value==='Year'){
+      datePanel1.style().set('shown', true),
+       datePanel2.style().set('shown', false);
+
+    }else{
+       datePanel1.style().set('shown', false),
+       datePanel2.style().set('shown', true);
+    }
+
+  },
+  style: { width: '40%', padding: '0px' }
+});
+
+// Create a panel to hold the date inputs
+var dateModePanel = ui.Panel({
+  widgets: [type_T ,dateModeSelector],
+  layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
+  style: { position: 'top-center', padding: '0px' }
+});
+
+
+// ===========================================================================================
+
+
 // Label to display error messages
 var errorMessageIndex = ui.Label('', { color: 'red' });
 
@@ -2464,7 +2543,7 @@ var indexSelector = ui.Select({
     { label: "NDWI", value: 'NDWI' }
   ],
   placeholder: 'Select an index',
-  value: 'RVI',
+  value: null,
   onChange: function (selectedIndex) {
     print('Selected index: ', selectedIndex);
   },
@@ -3173,7 +3252,7 @@ var animationButton = ui.Button({
       
       //Calculate function
       var palette_VI = style_.visParams[selectedIndex].palette;
-      var animationLink = animation_VI.generateNDVIGif(PUGLIA, startDate, endDate, palette_VI, selectedIndex);
+      var animationLink = animation_VI.generateNDVIGif(selectedMask, startDate, endDate, palette_VI, selectedIndex);
 
       var gifLabel = ui.Label('GIF', {
         position: 'top-right',
@@ -3185,9 +3264,6 @@ var animationButton = ui.Button({
       
       // Add the label to the map
       map.add(gifLabel);
-
-      
-      
       errorMessageDate.setValue('');     // Clear any previous error message
 
     } else {
@@ -3252,7 +3328,7 @@ var drawEditPanel = ui.Panel({
 // ======================================================================================================================================
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, buttonsPanel],
+  widgets: [closeButton, projectName, data_T, datePanel1, datePanel2, dateModePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, buttonsPanel],
   style: {
     width: '20%',
     margin: 'auto',
