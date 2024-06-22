@@ -2727,7 +2727,7 @@ function addIndexLayer(chosenIndex, startDate, endDate, selectedMask, selectedRe
 
   
   
-  var year = startDate[i].split('-')[0];
+  var year = startDate.split('-')[0];
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
     value: "Legend " + chosenIndex,
