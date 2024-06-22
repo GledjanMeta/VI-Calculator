@@ -2760,7 +2760,6 @@ function handlePoint(geom, isPoint) {
         
         // Update checkboxes 
         updateCheckboxes(regionName);
-        
         if(!isPoint){ selectedMask = geom;}
         
         print(selectedMask);
@@ -2773,6 +2772,7 @@ function handlePoint(geom, isPoint) {
     }
   });
 }
+
 
 // Setup drawing tools
 drawingTools.onDraw(function (event) {
@@ -2998,14 +2998,17 @@ function addGraphs(year, selectedRegion) {
 // Function to remove all markers and layers
 function clearAllMarkers() {
   // Clear any drawn geometries using the drawing tools
-  while (drawingTools.layers().length() > 0) {
-    drawingTools.layers().remove(drawingTools.layers().get(0));
-  }
+  drawingTools.layers().forEach(function(layer) {
+    drawingTools.layers().remove(layer);
+  });
 
   // Remove all layers from the map
-  while (map.layers().length() > 0) {
-    map.layers().remove(map.layers().get(0));
-  }
+  map.layers().forEach(function(layer) {
+    map.layers().remove(layer);
+  });
+
+  // Optionally, you may want to reset the drawing tools to their initial state
+  drawingTools.setDrawModes(['point', 'polygon']); // or any other initial state you want
 }
 
 
