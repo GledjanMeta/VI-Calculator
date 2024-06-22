@@ -2221,7 +2221,7 @@ var visParams = {
 
 
 
-//                                 VERSION 22/06/2024 21:00
+//                                 VERSION 23/06/2024 12:55
 //Clear the default Map
 ui.root.clear();
 
