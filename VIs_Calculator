@@ -2391,20 +2391,27 @@ function addGraphs(year, selectedRegion) {
 
   }*/
 
+  // Select only the bands of interest
+  var bands = ['B2', 'B3', 'B4', 'B8', 'B11'];
+  
+  // Select only the calculated indices for display
+  //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
+  
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
   var img = L2_A.filterBounds(region)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-    .filterDate(startDate, endDate)
-    .map(vegetationIndices);
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate, endDate)
+                .select(bands)  // Ensure band selection is consistent
+                .map(vegetationIndices);
 
-
-  var simplifiedROI = selectedRegion.geometry().simplify(10000); // Adjust tolerance as needed
+  print(img);
+  var simplifiedROI = selectedRegion.geometry().simplify(100); // Adjust tolerance as needed
   
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
     reducer: ee.Reducer.mean(),
-    scale: 1000,                // Adjust scale as needed
+    scale: 100,                // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
 
