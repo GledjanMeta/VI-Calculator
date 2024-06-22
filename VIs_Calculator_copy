@@ -3047,7 +3047,7 @@ var runButton = ui.Button({
         map.setCenter(longitude, latitude, 9);           // Center the map on the extracted coordinates
       }
       //Calculate function
-      if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)}
+      //if(selectedIndex === 'NDVI'){buttonsPanel.add(animationButton)}
       
       addIndexLayer(selectedIndex, year, selectedMask, selectedRegion);
       
