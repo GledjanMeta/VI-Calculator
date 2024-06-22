@@ -1819,9 +1819,9 @@ var map = ui.Map();
 var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
 var St = require('users/InifapCenidRaspa/VICAL:Style');
-var style_ = require('users/GlediMMeta/ImageprocessingProject/IMAGE:Style');
-var animation_VI = require('users/GlediMMeta/ImageprocessingProject/IMAGE:pugliaAnimation');
-var func = require('users/GlediMMeta/ImageprocessingProject/IMAGE:VI_Calc');
+var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
+var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimation');
+var func = require('users/GlediMMeta/ImageprocessingProject:VI_Calc');
 
 
 
@@ -2189,21 +2189,28 @@ function addIndexLayer(chosenIndex, year, selectedRegion) {
     map.remove(layer);
     map.remove(legend);
   }
-
-  var img = L2_A.filterBounds(selectedRegion)
+  
+  // Select only the bands of interest
+  var bands = ['B2', 'B3', 'B4', 'B8', 'B11'];
+  
+  // Select only the calculated indices for display
+  //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
+  // Simplify each feature's geometry before dissolving
+  
+  
+  // Fuse the simplified pieces into a single geometry and simplify further
+  //var fusedRegion = simplified.geometry().dissolve().simplify(1000); 
+  
+  //print(fusedRegion);
+  // Filter the image collection
+  var img = L2_A.filterBounds(region)
                 .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                 .filterDate(startDate, endDate)
-                .map(function(image) {
-                  return func.V_Index(image, chosenIndex);
-                })
+                .select(bands)  // Ensure band selection is consistent
+                .map(vegetationIndices)
+                .select(chosenIndex)  
                 .mean()
                 .clip(selectedRegion);
-                
-                
-                
-                
-                
-
 
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
@@ -2391,20 +2398,27 @@ function addGraphs(year, selectedRegion) {
 
   }*/
 
+  // Select only the bands of interest
+  var bands = ['B2', 'B3', 'B4', 'B8', 'B11'];
+  
+  // Select only the calculated indices for display
+  //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
+  
   //Filter all the images based on the cloud coverage, analysis date compute the indexes for each img
-  var img = L2_A.filterBounds(selectedRegion)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-    .filterDate(startDate, endDate)
-    .map(vegetationIndices);
+  var img = L2_A.filterBounds(region)
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(startDate, endDate)
+                .select(bands)  // Ensure band selection is consistent
+                .map(vegetationIndices);
 
-
-  var simplifiedROI = selectedRegion.geometry().simplify(10000); // Adjust tolerance as needed
+  print(img);
+  var simplifiedROI = selectedRegion.geometry().simplify(100); // Adjust tolerance as needed
   
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: simplifiedROI,
     reducer: ee.Reducer.mean(),
-    scale: 1000,                // Adjust scale as needed
+    scale: 100,                // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   });
 
@@ -2544,6 +2558,9 @@ function clearAllMarkers() {
     map.layers().remove(map.layers().get(0));
   }
 }
+
+
+
 
 
 
@@ -2704,9 +2721,8 @@ map.add(openButton);
 openButton.style().set('shown', false);
 map.add(title);
 map.add(site_puglia);
-//map.centerObject(region, 9);
-//map.centerObject(region, 9); // Center the map on the ROI
-map.setOptions('Hybrid');   //Makes the Map Satellite mode
+map.centerObject(region, 9); // Center the map on the ROI
+//map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
 
