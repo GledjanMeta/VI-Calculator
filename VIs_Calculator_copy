@@ -2633,7 +2633,7 @@ function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
                 .select(chosenIndex) 
                 .map(function(image) { return image.clip(selectedMask);})
                 .mean()
-                .clip(uliveti_North);
+                .clip(selectedRegion);
 
   
   
@@ -2689,14 +2689,11 @@ function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
 // ===========================================================================================
 var longitude;
 var latitude;
-var region_of_Interest;
 //var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
 
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   var geomType = geom.type().getInfo();
-  var pointGeometry;
-
 
   switch (geomType) {
     case 'Point':
@@ -2705,16 +2702,17 @@ function handleDrawnGeometries(geom) {
       // Use the point geometry directly
       //pointGeometry = geom;
       // Call handler
-      handlePoint(geom);
+      handlePoint(geom, true);
       break;
 
     case 'Polygon':
       // Set the draw modes to include only polygons
       drawingTools.setDrawModes(['polygon']);
+      selectedMask = geom;
       // Reduce the polygon to its centroid point
-      pointGeometry = geom.centroid();
+      var pointGeometry = geom.centroid();
       // Call handler
-      handlePoint(pointGeometry);
+      handlePoint(pointGeometry, false);
       break;
 
     default:
@@ -2722,7 +2720,7 @@ function handleDrawnGeometries(geom) {
   }
 }
 
-function handlePoint(pointGeometry) {
+function handlePoint(pointGeometry, isPoint) {
   // Define the regions and their names
   var regions = [
     { name: 'North', polygon: Puglia_North },
@@ -2750,29 +2748,20 @@ function handlePoint(pointGeometry) {
         isPointWithinAnyRegion = true;
         longitude = coords[0];
         latitude = coords[1];
-        print('Coordinates ', [longitude, latitude], 'are within the region:', regionName);
-        updateCheckboxes(regionName);
+        print('Center Coordinates ', [longitude, latitude], 'are within the region:', regionName);
         
-        // Assign the correct polygon to region_of_Interest using a switch statement
-        switch (regionName) {
-          case 'North':
-            region_of_Interest = Puglia_North;
-            break;
-          case 'Central':
-            region_of_Interest = Puglia_Central;
-            break;
-          case 'South':
-            region_of_Interest = Puglia_South;
-            break;
-          default:
-            region_of_Interest = null;
+         // Update checkboxes only if the geometry is a point
+        if (isPoint) {
+          updateCheckboxes(regionName);
         }
-        print(region_of_Interest);
+        
+        print(selectedMask);
         break;
       }
     }
     if (!isPointWithinAnyRegion) {
-      print('Point', coords, 'is outside all regions.');
+      var geomType = isPoint ? 'Point' : 'Polygon';
+      print(geomType, coords, 'is outside all regions.');
     }
   });
 }
