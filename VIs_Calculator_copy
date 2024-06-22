@@ -2486,7 +2486,7 @@ var indexPanel = ui.Panel({
 var selectedRegion;  // Variable which contains the selected region
 var selectedMask;
 // Create checkboxes
-var checkboxNord = ui.Checkbox({ label: 'Uliveti North', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
+var checkboxNord = ui.Checkbox({ label: 'Uliveti North', value: true, style: { color: '#3b5703', fontWeight: 'bold' } });
 var checkboxCentrale = ui.Checkbox({ label: 'Uliveti Central', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
 var checkboxSouth = ui.Checkbox({ label: 'Uliveti South', value: false, style: { color: '#3b5703', fontWeight: 'bold' } });
 
@@ -3146,6 +3146,7 @@ var graphButton = ui.Button({
     if (year && selectedRegion) {
       //Calculate function
       addGraphs(year, selectedMask, selectedRegion);
+      
       splitPanel.setSecondPanel(chartPanel),
       chartPanel.style().set('shown', true),
         errorMessageDate.setValue('');     // Clear any previous error message
@@ -3221,6 +3222,10 @@ function Edit() {
   drawingTools.setDrawModes(['point', 'polygon']);
   map.drawingTools().layers().forEach(function (layer) {layer.setShown(true);});
   map.style().set('cursor', 'hand');
+  map.add(positionButton);
+  map.add(openButton);
+  openButton.style().set('shown', false);
+  map.add(site_puglia);
 }
 
 /*var valC1 = ui.Panel({
@@ -3249,7 +3254,7 @@ var drawEditPanel = ui.Panel({
 var controlPanel = ui.Panel({
   widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, buttonsPanel],
   style: {
-    width: '400px',
+    width: '20%',
     margin: 'auto',
     position: 'top-left',
     padding: '5px',
