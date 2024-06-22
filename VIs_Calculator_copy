@@ -2709,7 +2709,7 @@ function handleDrawnGeometries(geom) {
       // Set the draw modes to include only polygons
       drawingTools.setDrawModes(['polygon']);
       // Call handler
-      handlePoint(pointGeometry, false);
+      handlePoint(geom, false);
       break;
 
     default:
@@ -2717,8 +2717,11 @@ function handleDrawnGeometries(geom) {
   }
 }
 
+
+
+// Function to handle the drowing of the ROI
 function handlePoint(geom, isPoint) {
-  
+  var pointGeometry;
   if(!isPoint){
     // Reduce the polygon to its centroid point
       pointGeometry = geom.centroid();
