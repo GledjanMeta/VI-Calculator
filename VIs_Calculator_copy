@@ -2590,6 +2590,7 @@ function addIndexLayer(chosenIndex, year, selectedMask, selectedRegion) {
                 .mean()
                 .clip(uliveti_North);
 
+  
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
     value: "Legend " + chosenIndex,
