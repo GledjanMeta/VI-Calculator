@@ -2722,9 +2722,11 @@ function handleDrawnGeometries(geom) {
 // Function to handle the drowing of the ROI
 function handlePoint(geom, isPoint) {
   var pointGeometry;
-  if(!isPoint){
+  if(isPoint){
+    pointGeometry = geom;
+  }else{
     // Reduce the polygon to its centroid point
-      pointGeometry = geom.centroid();
+    pointGeometry = geom.centroid();
   }
   
   // Define the regions and their names
