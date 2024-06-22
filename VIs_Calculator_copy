@@ -2564,16 +2564,13 @@ var chooseButton = ui.Button({
     roiPanel.style().set('shown', false);
   }
 });
-
 var drawButton = ui.Button({
   label: 'DRAW ROI',
   onClick: function () {
-    
-    
-    buttonsPanel.insert(0, returnButton); //buttonsPanel.add(returnButton);
-    // Set the draw modes to include both points and polygons in the MAP
     drawingTools.setDrawModes(['point', 'polygon']);
-
+    buttonsPanel.insert(0, returnButton); //buttonsPanel.add(returnButton);
+    drawEditPanel.style().set('shown', true);
+    roiPanel.style().set('shown', false);
     
   }
 });
@@ -3016,6 +3013,8 @@ var returnButton = ui.Button({
     checkboxPanel.style().set('shown', false);
     roiPanel.style().set('shown', true);
     buttonsPanel.remove(returnButton);
+    drawingTools.setDrawModes([]);
+    
 
   }
 });
@@ -3145,13 +3144,19 @@ var valC1 = ui.Panel({
     maxBox_C1]
 });
 
+// Create a horizontal panel for checkboxes
+var drawEditPanel = ui.Panel({
+  widgets: [editSelection],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal', shown: false }
+});
 
 // ======================================================================================================================================
 //  LEFT CONTROL PANEL
 // ======================================================================================================================================
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, checkboxPanel ,roiPanel, buttonsPanel, editSelection],
+  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, checkboxPanel, drawEditPanel, roiPanel, buttonsPanel, editSelection],
   style: {
     width: '400px',
     margin: 'auto',
