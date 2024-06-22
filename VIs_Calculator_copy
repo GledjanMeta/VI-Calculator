@@ -2498,41 +2498,45 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxCentrale.setValue(selectedCheckbox === 'Central');
   checkboxSouth.setValue(selectedCheckbox === 'South');
 
-  // Add event listeners to the checkboxes
-  checkboxNord.onChange(function (checked) {
-    if (checked) {
-      updateCheckboxes('North');
-      selectedMask = Puglia_North;
-      selectedRegion = uliveti_North;
-      print("North");
-    } else {
-      selectedRegion = null;
-    }
-  });
-  checkboxCentrale.onChange(function (checked) {
-    if (checked) {
-      updateCheckboxes('Central');
-      selectedMask = Puglia_Central;
-      selectedRegion = uliveti_Central;
-  
-      print("Central");
-    } else {
-      selectedRegion = null;
-    }
-  });
-  checkboxSouth.onChange(function (checked) {
-    if (checked) {
-      updateCheckboxes('South');
-      selectedMask = Puglia_South;
-      selectedRegion = uliveti_South;
-  
-      print('South');
-    } else {
-      selectedRegion = null;
-    }
-  });
 }
+// Add event listeners to the checkboxes
+checkboxNord.onChange(function (checked) {
+  if (checked) {
+    updateCheckboxes('North');
+    selectedMask = Puglia_North;
+    selectedRegion = uliveti_North;
+    print("North");
+  } else {
+    selectedRegion = null;
+  }
+});
+checkboxCentrale.onChange(function (checked) {
+  if (checked) {
+    updateCheckboxes('Central');
+    selectedMask = Puglia_Central;
+    selectedRegion = uliveti_Central;
 
+    print("Central");
+  } else {
+    selectedRegion = null;
+  }
+});
+checkboxSouth.onChange(function (checked) {
+  if (checked) {
+    updateCheckboxes('South');
+    selectedMask = Puglia_South;
+    selectedRegion = uliveti_South;
+
+    print('South');
+  } else {
+    selectedRegion = null;
+  }
+});
+  
+  
+  
+  
+  
 
 // Create a horizontal panel for checkboxes
 var checkboxPanel = ui.Panel({
