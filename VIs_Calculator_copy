@@ -2489,7 +2489,7 @@ var type_T = ui.Panel({
 var dateModeSelector = ui.Select({
   items: ['YYYY','YYYY-MM-DD'],
   placeholder: 'Select',
-  value: null,  //Default value
+  value: 'YYYY',  //Default value
   onChange: function (value) {
     
     if(value==='YYYY'){
@@ -2941,7 +2941,8 @@ ui.root.add(splitPanel);
 
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(startDate, endDate, selectedMask, selectedRegion) {
-
+   
+    print(startDate);
 
    map.centerObject(selectedMask, 10);
    
