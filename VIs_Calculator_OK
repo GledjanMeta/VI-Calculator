@@ -3342,7 +3342,7 @@ var graphButton = ui.Button({
     
     if (startDate && endDate && selectedRegion) {
       //Calculate function
-      addGraphs(year, selectedMask, selectedRegion);
+      addGraphs(startDate, endDate, selectedMask, selectedRegion);
       
       splitPanel.setSecondPanel(chartPanel),
       chartPanel.style().set('shown', true),
