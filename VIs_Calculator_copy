@@ -3056,6 +3056,7 @@ var returnButton = ui.Button({
      buttonsPanel.remove(returnButton),
      drawEditPanel.style().set('shown', false),
      drawingTools.setDrawModes([]);
+     clearAllMarkers();
     
 
   }
