@@ -2568,9 +2568,9 @@ var indexPanel = ui.Panel({
 var selectedRegion;  // Variable which contains the selected region
 var selectedMask;
 // Create checkboxes  OG = OLIVE GROVES = ULIVETI
-var checkboxNord = ui.Checkbox({ label: 'OG North', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '15px 0px'} });
-var checkboxCentrale = ui.Checkbox({ label: 'OG Central', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '15px 0px'} });
-var checkboxSouth = ui.Checkbox({ label: 'OG South', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '15px 0px'}  });
+var checkboxNord = ui.Checkbox({ label: 'OG North', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px'} });
+var checkboxCentrale = ui.Checkbox({ label: 'OG Central', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px'} });
+var checkboxSouth = ui.Checkbox({ label: 'OG South', value: false, style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px'}  });
 
 
 
