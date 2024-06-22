@@ -2195,13 +2195,12 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 //Clear the default Map
 ui.root.clear();
 
-//ridefinition of Map
+// Ridefinition of the Map
 var map = ui.Map();
 
-
 //  Imports of other files
-var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
-var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
+//var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
+//var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
 var St = require('users/InifapCenidRaspa/VICAL:Style');
 var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimation');
