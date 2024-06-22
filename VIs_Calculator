@@ -1820,7 +1820,7 @@ var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
 var St = require('users/InifapCenidRaspa/VICAL:Style');
 var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimation');
-//var func = require('users/GlediMMeta/ImageprocessingProject:VI_Calc');
+var func = require('users/GlediMMeta/ImageprocessingProject:VI_Calc');
 
 
 
@@ -2122,7 +2122,7 @@ function updateCheckboxes(selectedCheckbox) {
 checkboxNord.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('North');
-    selectedRegion = LECCE;
+    selectedRegion = uliveti_North;
     print("North");
   } else {
     selectedRegion = null;
@@ -2132,7 +2132,7 @@ checkboxNord.onChange(function (checked) {
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
-    selectedRegion = LECCE;
+    selectedRegion = uliveti_Central;
     print("Central");
   } else {
     selectedRegion = null;
@@ -2142,7 +2142,7 @@ checkboxCentrale.onChange(function (checked) {
 checkboxSouth.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('South');
-    selectedRegion = LECCE;
+    selectedRegion = uliveti_South;
     print('South');
   } else {
     selectedRegion = null;
