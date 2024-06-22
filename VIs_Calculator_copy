@@ -2558,13 +2558,14 @@ var roi_T = ui.Panel({
   widgets: [ui.Label({ value: 'Select ROI', style: style_.styleWiget })]
 });
 
+
 // Create a button to run the code and add the layer
 var chooseButton = ui.Button({
   label: 'SELECT ROI',
   onClick: function () { 
     buttonsPanel.insert(0, returnButton); //buttonsPanel.add(returnButton);
     checkboxPanel.style().set('shown', true);
-    roiPanel.style().set('shown', false);
+    roi_ButtonsPanel.style().set('shown', false);
   }
 });
 var drawButton = ui.Button({
@@ -2581,12 +2582,20 @@ var drawButton = ui.Button({
 
 
 
+// Create a horizontal panel for checkboxes
+var roi_ButtonsPanel = ui.Panel({
+  widgets: [chooseButton, drawButton],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal' }
+});
+
+
 
 // Create a horizontal panel for checkboxes
 var roiPanel = ui.Panel({
-  widgets: [roi_T, chooseButton, drawButton],
-  layout: ui.Panel.Layout.flow('horizontal'),
-  style: { stretch: 'horizontal' }
+  widgets: [roi_T, roi_ButtonsPanel],
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: { stretch: 'vertical' }
 });
 
 
@@ -3100,7 +3109,7 @@ var returnButton = ui.Button({
   label: 'RETURN',
   onClick: function () {
     checkboxPanel.style().set('shown', false),
-     roiPanel.style().set('shown', true),
+     roi_ButtonsPanel.style().set('shown', true),
      buttonsPanel.remove(returnButton),
      drawEditPanel.style().set('shown', false),
      drawingTools.setDrawModes([]);
