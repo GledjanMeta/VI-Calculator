@@ -2590,17 +2590,6 @@ var roi_ButtonsPanel = ui.Panel({
 });
 
 
-
-// Create a horizontal panel for checkboxes
-var roiPanel = ui.Panel({
-  widgets: [roi_T, roi_ButtonsPanel],
-  layout: ui.Panel.Layout.flow('vertical'),
-  style: { stretch: 'vertical' }
-});
-
-
-
-
 // ===========================================================================================
 
 
@@ -3258,7 +3247,7 @@ var drawEditPanel = ui.Panel({
 // ======================================================================================================================================
 // Create a panel to hold the dropdown, button, and close button
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, checkboxPanel, drawEditPanel, roiPanel, buttonsPanel],
+  widgets: [closeButton, projectName, data_T, datePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roi_ButtonsPanel, buttonsPanel],
   style: {
     width: '400px',
     margin: 'auto',
