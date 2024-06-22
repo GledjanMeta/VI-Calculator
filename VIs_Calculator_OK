@@ -2469,32 +2469,55 @@ var datePanel1 = ui.Panel({
 var startDateLabel = ui.Label({ value: 'Start Date:', style: { fontSize: '14px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
 var endDateLabel = ui.Label({ value: 'End Date:', style: { fontSize: '14px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
 
-// Create textboxes for start date and end date
+// Get today's date in YYYY-MM-DD format
+var today = new Date().toISOString().split('T')[0];
+
+// Create textboxes for start date and end date with validation
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function(value) {
     var startDate = value;
-    print('Start date: ', startDate);
+    var startYear = parseInt(startDate.split('-')[0]);
+    if (startYear < 2017) {
+      print('Error: Start date cannot be before 2017.');
+      startDateTextbox.setValue(''); // Clear the invalid value
+    } else if (startDate > today) {
+      print('Error: Start date cannot be in the future.');
+      startDateTextbox.setValue(''); // Clear the invalid value
+    } else {
+      print('Start date: ', startDate);
+    }
   },
   style: { width: '300px', padding: '0px' }
 });
+
 
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function(value) {
     var endDate = value;
-    print('End date:', endDate);
+    var endYear = parseInt(endDate.split('-')[0]);
+    if (endYear < 2017) {
+      print('Error: End date cannot be before 2017.');
+      endDateTextbox.setValue(''); // Clear the invalid value
+    } else if (endDate > today) {
+      print('Error: End date cannot be in the future.');
+      endDateTextbox.setValue(''); // Clear the invalid value
+    } else {
+      print('End date: ', endDate);
+    }
   },
   style: { width: '300px', padding: '0px' }
 });
 
 
 
+
 // Create a panel to hold the date inputs
 var datePanel2 = ui.Panel({
-  widgets: [startDateLabel,startDateTextbox,endDateLabel,endDateTextbox],
+  widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px', shown: false }
 });
