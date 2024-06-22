@@ -2708,9 +2708,6 @@ function handleDrawnGeometries(geom) {
     case 'Polygon':
       // Set the draw modes to include only polygons
       drawingTools.setDrawModes(['polygon']);
-      selectedMask = geom;
-      // Reduce the polygon to its centroid point
-      var pointGeometry = geom.centroid();
       // Call handler
       handlePoint(pointGeometry, false);
       break;
@@ -2720,7 +2717,13 @@ function handleDrawnGeometries(geom) {
   }
 }
 
-function handlePoint(pointGeometry, isPoint) {
+function handlePoint(geom, isPoint) {
+  
+  if(!isPoint){
+    // Reduce the polygon to its centroid point
+      pointGeometry = geom.centroid();
+  }
+  
   // Define the regions and their names
   var regions = [
     { name: 'North', polygon: Puglia_North },
@@ -2750,10 +2753,10 @@ function handlePoint(pointGeometry, isPoint) {
         latitude = coords[1];
         print('Center Coordinates ', [longitude, latitude], 'are within the region:', regionName);
         
-         // Update checkboxes only if the geometry is a point
-        if (isPoint) {
-          updateCheckboxes(regionName);
-        }
+        // Update checkboxes 
+        updateCheckboxes(regionName);
+        
+        if(!isPoint){ selectedMask = geom;}
         
         print(selectedMask);
         break;
