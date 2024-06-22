@@ -1,6 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
-    region2 = 
+    PUGLIA = 
     /* color: #dab1b1 */
     /* locked: true */
     ee.Geometry.Polygon(
@@ -2365,7 +2365,7 @@ var positionButton = ui.Button({
   imageUrl: St.IconName('my_location'),
   onClick: function () {
     //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
-    map.centerObject(region2, 9);
+    map.centerObject(PUGLIA, 9);
 
   }
 });
@@ -3175,7 +3175,7 @@ var animationButton = ui.Button({
       
       //Calculate function
       var palette_VI = style_.visParams[selectedIndex].palette;
-      var animationLink = animation_VI.generateNDVIGif(region2, startDate, endDate, palette_VI, selectedIndex);
+      var animationLink = animation_VI.generateNDVIGif(PUGLIA, startDate, endDate, palette_VI, selectedIndex);
 
       var gifLabel = ui.Label('GIF', {
         position: 'top-right',
@@ -3276,7 +3276,7 @@ map.add(openButton);
 openButton.style().set('shown', false);
 map.add(title);
 map.add(site_puglia);
-map.centerObject(region2, 9); // Center the map on the ROI
+map.centerObject(PUGLIA, 9); // Center the map on the ROI
 //map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
