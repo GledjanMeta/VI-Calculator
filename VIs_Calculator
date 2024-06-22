@@ -2192,6 +2192,17 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
+//Widget style
+exports.styleWiget ={ fontSize: '15px', textAlign: 'center', color:"#ffffff", backgroundColor: "#3b5703",  margin: '8px 8px 8px 8px'};//USED
+exports.styleDatWiget= {backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px'};//USED
+//Textbox style
+exports.styleTexbox1= {color: '#000000', width: '97px'};
+//label style
+exports.titleWebApp={ fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5703", color: "#ffffff", textAlign: 'center',  margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
+
+
+
+
 //                                 VERSION 22/06/2024 08:45
 //Clear the default Map
 ui.root.clear();
@@ -2203,7 +2214,7 @@ var map = ui.Map();
 //var imp = require('users/InifapCenidRaspa/VICAL:Exportaciones');
 //var imp2 = require('users/InifapCenidRaspa/VICAL:VegetationIndex');
 var St = require('users/InifapCenidRaspa/VICAL:Style');
-var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
+//var style_ = require('users/GlediMMeta/ImageprocessingProject:Style');
 var animation_VI = require('users/GlediMMeta/ImageprocessingProject:pugliaAnimation');
 
 
@@ -2390,7 +2401,7 @@ var closeButton = ui.Button({
       openButton.style().set('shown', true);
   }
 });
-var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: style_.titleWebApp });
+var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
 
 
 // ===========================================================================================
@@ -2401,9 +2412,9 @@ var errorMessageDate = ui.Label('', { color: 'red' });
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget,
+  style: styleDatWiget,
   widgets: [
-    ui.Label({ value: 'Select Period', style: style_.styleWiget })
+    ui.Label({ value: 'Select Period', style: styleWiget })
   ]
 });
 
@@ -2480,9 +2491,9 @@ var datePanel2 = ui.Panel({
 // Box that indicates the Section of date selection
 var type_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget,
+  style: styleDatWiget,
   widgets: [
-    ui.Label({ value: 'Date Type', style: style_.styleWiget })
+    ui.Label({ value: 'Date Type', style: styleWiget })
   ]
 });
 
@@ -2523,8 +2534,8 @@ var errorMessageIndex = ui.Label('', { color: 'red' });
 
 var index_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: style_.styleWiget })]
+  style: styleDatWiget,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: styleWiget })]
 });
 
 // Create the dropdown for selecting indices
@@ -2639,8 +2650,8 @@ var checkboxPanel = ui.Panel({
 
 var roi_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Select ROI', style: style_.styleWiget })]
+  style: styleDatWiget,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select ROI', style: styleWiget })]
 });
 
 
@@ -2700,7 +2711,7 @@ function addIndexLayer(chosenIndex, startDate, endDate, selectedMask, selectedRe
   
   map.centerObject(selectedMask, 10);
   
-  var index = style_.visParams[chosenIndex];
+  var index = visParams[chosenIndex];
 
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
@@ -2898,9 +2909,9 @@ drawingTools.onDraw(function (event) {
 // Box that indicates the Section of graph
 var graph_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: style_.styleDatWiget,
+  style: styleDatWiget,
   widgets: [
-    ui.Label({ value: 'Graphs', style: style_.styleWiget })
+    ui.Label({ value: 'Graphs', style: styleWiget })
   ]
 });
 
@@ -3299,7 +3310,7 @@ var animationButton = ui.Button({
       //var index = style_.visParams[chosenIndex];
       
       //Calculate function
-      var palette_VI = style_.visParams[selectedIndex].palette;
+      var palette_VI = visParams[selectedIndex].palette;
       var animationLink = animation_VI.generateNDVIGif(selectedMask, startDate, endDate, palette_VI, selectedIndex);
 
       var gifLabel = ui.Label('GIF', {
