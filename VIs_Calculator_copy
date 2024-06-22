@@ -2360,12 +2360,12 @@ var openButton = ui.Button({
   }
 });
 
-//Button that gets our position in real time 
+//Button that 
 var positionButton = ui.Button({
   label: 'Get Current Position',
   imageUrl: St.IconName('my_location'),
   onClick: function () {
-    //ui.util.getCurrentPosition(imp.current_position,imp.Error)
+    //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
     map.centerObject(region2, 9);
 
   }
