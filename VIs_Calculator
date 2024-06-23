@@ -2518,7 +2518,7 @@ var endDateTextbox = ui.Textbox({
 
 // Panel to hold the date YYYY-MM-DD inputs
 var datePanel2 = ui.Panel({
-  widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox, errorMessageDate],
+  widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px', shown: false }
 });
