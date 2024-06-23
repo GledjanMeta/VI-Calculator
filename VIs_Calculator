@@ -3426,7 +3426,7 @@ var controlPanel = ui.Panel({
 
 
 // Add the control panel to the map root
-ui.root.insert(1, controlPanel);
+ui.root.insert(0, controlPanel);
 
 // Add the control panel to the map
 //ui.root.widgets().reset([ui.Map()]);
@@ -3434,7 +3434,7 @@ map.add(openButton);
 openButton.style().set('shown', false);  //Default 
 map.add(positionButton);
 map.add(site_puglia);
-map.centerObject(PUGLIA, 9); // Center the map on the ROI
+//map.centerObject(PUGLIA, 9); // Center the map on the ROI
 map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
