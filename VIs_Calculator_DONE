@@ -2962,7 +2962,7 @@ function handlePoint(geom, isPoint) {
               selectedLand = null;
           }
         } else {
-          updateCheckboxes(regionName);
+          updateCheckboxes(regionName);  // Check Again
           selectedLand = geom;
         }
 
