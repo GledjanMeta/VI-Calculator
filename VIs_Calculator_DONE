@@ -2947,7 +2947,7 @@ function handlePoint(geom, isPoint) {
         // Update checkboxes 
         if (isPoint) {
           updateCheckboxes(regionName);
-
+           print('Hello');
           switch (regionName) {
             case 'North':
               selectedLand = Puglia_North;
@@ -2962,10 +2962,12 @@ function handlePoint(geom, isPoint) {
               selectedLand = null;
           }
         } else {
+          updateCheckboxes(regionName);
           selectedLand = geom;
         }
 
-        print(selectedLand);
+        print(selectedLand.getInfo());
+        print(ulivetiRegion.first());
         break;
       }
     }
@@ -3419,7 +3421,8 @@ var runButton = ui.Button({
         map.setCenter(longitude, latitude, 12); // Center the map on the extracted coordinates
       }*/
       //Calculate function
-
+      
+      //check if the animated button is added
       if (selectedIndex === 'NDVI') {
         var widgets = controlPanel.widgets();
         var animationButtonAdded = false;
