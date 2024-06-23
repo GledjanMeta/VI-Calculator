@@ -3058,7 +3058,7 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
     .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
     .map(vegetationIndices)
     .select(indices)
-    .map(function (image) { return image.clip(ulivetiRegion); });
+    .map(function (image) { return image.clip(ulivetiRegion); });  // per ogni immagine clippa solo i pezzi del territorio che ci interessano
 
 
 
@@ -3363,9 +3363,10 @@ var gifLabel = ui.Label('GIF', {
   backgroundColor: 'lightgray' // Set the background color here
 });
 
+
 // Create a button to run the code and add the layer
 var animationButton = ui.Button({
-  label: 'ADD ANNIMATION',
+  label: 'ADD ANIMATION',
   onClick: function () {
     var selectedIndex = indexSelector.getValue();
     var startDate;
