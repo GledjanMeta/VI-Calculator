@@ -3181,7 +3181,7 @@ ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
+function addGraphs(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
 
 
   map.centerObject(selectedLand, 10);
@@ -3194,15 +3194,14 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
   }*/
 
   // Select only the calculated indices for display
-  var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
-
+  //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
   // Filter the image collection
   var img = L2_A.filterBounds(selectedLand)
     .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
     .filterDate(startDate, endDate)
     .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
     .map(vegetationIndices)
-    .select(indices)
+    .select(selectedIndex)
     .map(function (image) { return image.clip(ulivetiRegion); });  // per ogni immagine clippa solo i pezzi del territorio che ci interessano
 
 
@@ -3215,7 +3214,7 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
   //*********************************** CHART 1 *********************************
   // Create CHART
   var chart = ui.Chart.image.series({
-    imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
+    imageCollection: img.select(selectedIndex),
     region: selectedLand,
     reducer: ee.Reducer.mean(),
     scale: 100,                // Adjust scale as needed
@@ -3294,79 +3293,7 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
     xLabels: 'system:time_start'   // Property to use for x-axis (time)
   }).setChartType('LineChart');*/
 
-  //*********************************** CHART 2 ********************************
-  var chart2 = ui.Chart.image.series({
-    imageCollection: img.select(['RVI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
-    region: selectedLand,
-    reducer: ee.Reducer.mean(),
-    scale: 100,        // Adjust scale as needed
-    xProperty: 'system:time_start', // gets the image at a specific time 
-  }).setOptions({
-    title: 'Vegetation Indices Over Time during ' + year, // Add a chart title
-    titleTextStyle: {
-      color: 'black',
-      fontWeight: 'bold',
-      fontSize: 24,      // Set the font size for the title
-      bold: true,        // Make the title bold
-      textAlign: 'center' // Center-align the title
-    },
-    vAxis: {
-      title: 'Index Value', // Y-axis label
-      minValue: -1,        // Minimum Y-axis value
-      maxValue: 1,         // Maximum Y-axis value
-      titleTextStyle: {
-        color: 'black' // Set title text color for the y-axis
-      },
-      textStyle: {
-        color: 'black' // Set text color for the y-axis
-      },
-      gridlines: {
-        color: 'gray' // Set the color for the vertical gridlines
-      }
-    },
-    hAxis: {
-      title: 'Date', // X-axis label
-      format: 'MMM-yyyy',
-      titleTextStyle: {
-        color: 'black' // Set title text color for the x-axis
-      },
-      textStyle: {
-        color: 'black' // Set text color for the x-axis
-      },
-      gridlines: {
-        count: 12,
-      },
-    },
-    series: {
-      0: { lineWidth: 1.5, color: 'green', pointSize: 2 },
-      1: { lineWidth: 1.5, color: '#ff4d01', pointSize: 2 },
-      2: { lineWidth: 1.5, color: 'black', pointShape: 'square', pointSize: 2 },
-      3: { lineWidth: 1.5, color: 'red', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
-      4: { lineWidth: 1.5, color: 'blue', pointSize: 2 },
-    },
-    legend: {
-      position: 'right',     // Position of the legend
-      textStyle: {
-        color: 'black',
-        fontWeight: 'bold'  // Set font weight for the legend text
-      },
-      backgroundColor: '#FFFFFF'     // Legend background color
-    },
-    curveType: 'function',    // Smoothing option for lines
-    backgroundColor: '#FFFFFF', // Change background color
-    height: 350,
-    chartArea: {
-      left: '10%',    // Adjust the left margin
-      top: '10%',     // Adjust the top margin
-      width: '80%',   // Adjust the width of the chart area
-      height: '70%',  // Adjust the height of the chart area
-      backgroundColor: '#E5ECF6' // Set chart area background color
-    }
-  });
-
-
   chartPanel.add(chart);
-  chartPanel.add(chart2);
 
   //isFirstExecutionChart = false;
 }
@@ -3460,7 +3387,7 @@ var runButton = ui.Button({
 var graphButton = ui.Button({
   label: 'ADD GRAPHS',
   onClick: function () {
-
+    var selectedIndex = indexSelector.getValue();
     var startDate;
     var endDate;
 
@@ -3474,9 +3401,9 @@ var graphButton = ui.Button({
     }
 
 
-    if (startDate && endDate && selectedLand && ulivetiRegion) {
+    if (selectedIndex && startDate && endDate && selectedLand && ulivetiRegion) {
       //Calculate function
-      addGraphs(startDate, endDate, selectedLand, ulivetiRegion);
+      addGraphs(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
 
       splitPanel.setSecondPanel(chartPanel),
         chartPanel.style().set('shown', true);
