@@ -3426,7 +3426,7 @@ var controlPanel = ui.Panel({
 
 
 // Add the control panel to the map root
-ui.root.insert(0, controlPanel);
+ui.root.insert(1, controlPanel);
 
 // Add the control panel to the map
 //ui.root.widgets().reset([ui.Map()]);
