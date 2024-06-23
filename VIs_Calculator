@@ -2672,13 +2672,19 @@ var VIHelp_Button = ui.Button({
   label: 'Help',
   style: helpStyle,
   imageUrl: bootstrap.IconName('help_outline'),
-  onClick: function () { Map.add(explained_VI); }
+  onClick: function () { 
+    map.add(explained_VI); 
+    VIHelp_Button.setDisabled(true);
+  }
 });
 //Close HELP Button
 var CloseButtonExplainedIndices = ui.Button({
-  label: 'Close', imageUrl: bootstrap.IconName('close'), style: closeButtonStyle,
+  label: 'Close', 
+  imageUrl: bootstrap.IconName('close'), 
+  style: closeButtonStyle,
   onClick: function () {
-    Map.remove(explained_VI);
+    map.remove(explained_VI);
+    VIHelp_Button.setDisabled(false);
   }
 });
 
@@ -3354,8 +3360,6 @@ var runButton = ui.Button({
   label: 'ADD MASK',
   onClick: function () {
 
-
-
     var selectedIndex = indexSelector.getValue();
     var startDate;
     var endDate;
@@ -3388,6 +3392,7 @@ var runButton = ui.Button({
 
         if (!animationButtonAdded) {
           controlPanel.add(animationButton);
+          animationButton.setDisabled(false);
         }
       }
 
@@ -3489,6 +3494,8 @@ var animationButton = ui.Button({
       // Add the label to the map
       map.add(gifLabel);
       errorMessageDate.setValue('');     // Clear any previous error message
+      
+      animationButton.setDisabled(true);
 
     } else {
       errorMessageDate.setValue('You must select Date');
