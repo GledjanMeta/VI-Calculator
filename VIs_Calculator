@@ -2191,6 +2191,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+map.centerObject(PUGLIA, 12); // Center the map on the ROI
+
 //                                                   VERSION 23/06/2024 10:55
 
 //==============================================================================
@@ -3436,7 +3438,6 @@ map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);  //Default 
 map.add(site_puglia);
-//map.centerObject(PUGLIA, 9); // Center the map on the ROI
 map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
