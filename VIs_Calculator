@@ -2191,7 +2191,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//                                                   VERSION 23/06/2024 13:55                                                             \\
+//                                                   VERSION 23/06/2024 14:00                                                            \\
 
 //==============================================================================
 // STYLE Section
