@@ -2674,7 +2674,7 @@ function clearAllMarkers() {
 
 // =============================================================================
 //Button to edit the drawn Polygon
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold', cursor: 'hand' });
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold'});
 
 function Edit() {
   map.clear();
@@ -2684,6 +2684,7 @@ function Edit() {
   // MAYBE I WILL REMOVE 
   map.add(positionButton);
   map.add(openButton);
+  map.style().set('cursor', 'hand');
   openButton.style().set('shown', false);
   map.add(site_puglia);
 }
