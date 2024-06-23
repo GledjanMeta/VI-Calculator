@@ -2865,12 +2865,11 @@ drawingTools.onDraw(function (event) {
 var openButton = ui.Button({
   label: 'Open Panel',
   imageUrl: bootstrap.IconName('launch'),
-  style: { position: 'top-left' },
+  style: { position: 'top-left', shown: false },
   onClick: function () {
     controlPanel.style().set('shown', true),
       openButton.style().set('shown', false);  // has to diasappear
-  },
-  style: { shown: false }
+  }
 });
 
 //Button that center the map over the PUGLIA region
@@ -3001,7 +3000,7 @@ var splitPanel = ui.SplitPanel({
   style: {
     stretch: 'both',
     backgroundColor: '#1D1F21',  // Set background color to Black Pearl
-    //shown: false,
+    shown: false,
     //position: 'top-left'
   }
 });
@@ -3020,9 +3019,7 @@ var chartPanel = ui.Panel({
 });
 
 
-// Insert the chartPanel and resize button into the ui.root
-//ui.root.insert(5, splitPanel);  //static
-ui.root.add(splitPanel);
+
 
 
 // Function to add a specific layer to the map based on the chosen index
@@ -3428,6 +3425,10 @@ var controlPanel = ui.Panel({
 
 // Add the control panel to the map root
 ui.root.insert(0, controlPanel);
+// Insert the chartPanel and resize button into the ui.root
+//ui.root.insert(5, splitPanel);  //static
+ui.root.add(splitPanel);
+
 // Add the control panel to the map
 //ui.root.widgets().reset([ui.Map()]);
 map.add(openButton);
