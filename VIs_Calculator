@@ -2192,6 +2192,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
+
 //                                                                 VERSION 23/06/2024 12:55
 
 //==============================================================================
@@ -2737,18 +2738,18 @@ var roiButtonsPanel = ui.Panel({
 });
 
 
-// ===========================================================================================
+// =============================================================================
 // END LEFT Panel Section
-// ===========================================================================================
+// =============================================================================
 
 
 
 
 
 
-// ===========================================================================================
+// =============================================================================
 //  ADD Point | Draw Polygon  FUNCTIONALITY
-// ===========================================================================================
+// =============================================================================
 var longitude;
 var latitude;
 //var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
@@ -2852,14 +2853,14 @@ drawingTools.onDraw(function (event) {
   handleDrawnGeometries(event);
 });
 
-// ===========================================================================================
+// =============================================================================
 //  END: ADD Point | Draw Polygon  FUNCTIONALITY
-// ===========================================================================================
+// =============================================================================
 
 
-// ============================================================================================
+// =============================================================================
 // MAP Section
-// ============================================================================================
+// =============================================================================
 //Button that opens the panel
 var openButton = ui.Button({
   label: 'Open Panel',
@@ -2886,7 +2887,7 @@ var positionButton = ui.Button({
 var site_puglia = ui.Label('PUGLIA', { position: 'bottom-left' }).setUrl('https://pugliacon.regione.puglia.it/');
 var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center', fontWeight: 'bold' } });
 
-// ============================================================================================
+// ==================================================================================
 // Create a panel to hold the COLOR legend of the selected VI.
 var legend = ui.Panel({
   style: {
@@ -2931,7 +2932,7 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLand, ulivetiR
   //Get Year
   var year = startDate.split('-')[0];
 
-  //----------------------------  Create the Legend for the selected Index --------------------------------\\
+  //---------------  Create the Legend for the selected Index -----------------\\
 
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
@@ -2979,9 +2980,9 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLand, ulivetiR
 
 
 
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 // RIGHT Panel Section
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 // Box that indicates the section of Graph
 var graph_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -3056,7 +3057,7 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
   //var simplifiedROI = selectedLand.geometry().simplify(100); // Adjust tolerance as needed
 
 
-  //*************************************************** CHART 1 ******************************************
+  //*********************************** CHART 1 *********************************
   // Create CHART
   var chart = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
@@ -3138,7 +3139,7 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
     xLabels: 'system:time_start'   // Property to use for x-axis (time)
   }).setChartType('LineChart');*/
 
-  //*************************************************** CHART 2 ******************************************
+  //*********************************** CHART 2 ********************************
   var chart2 = ui.Chart.image.series({
     imageCollection: img.select(['RVI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
     region: selectedLand,
@@ -3215,14 +3216,14 @@ function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
   //isFirstExecutionChart = false;
 }
 
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 // END RIGHT Panel Section
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 
 
-// =====================================================================================
+// =============================================================================
 //  RUN BUTTONS
-// =====================================================================================
+// =============================================================================
 
 // Create a button to run the code and add the layer
 var returnButton = ui.Button({
@@ -3265,7 +3266,7 @@ var runButton = ui.Button({
     if (selectedIndex && startDate && endDate && ulivetiRegion) {
       /*if (longitude) {
         clearAllMarkers();
-        map.setCenter(longitude, latitude, 12);           // Center the map on the extracted coordinates
+        map.setCenter(longitude, latitude, 12); // Center the map on the extracted coordinates
       }*/
       //Calculate function
 
@@ -3342,9 +3343,9 @@ var buttonsPanel = ui.Panel({
 });
 
 
-// =====================================================================================
+// =============================================================================
 //  END RUN BUTTONS
-// =====================================================================================
+// =============================================================================
 
 
 var gifLabel = ui.Label('GIF', {
@@ -3436,9 +3437,9 @@ map.add(site_puglia);
 
 
 
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 // START Animation
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 
 /*
   The function `generateGIF` creates an animated GIF showing the median NDVI (Normalized Difference Vegetation Index) 
@@ -3473,7 +3474,8 @@ function generateGIF(region, startDate, endDate, palette, index) {
 
   var distinctDOY = col.filterDate(startDate, endDate);
 
-  // Define a filter that identifies which images from the complete collection match the DOY from the distinct DOY collection.
+  // Define a filter that identifies which images from the complete collection 
+  // match the DOY from the distinct DOY collection.
   var filter = ee.Filter.equals({ leftField: 'doy', rightField: 'doy' });
   // Define a join.
   var join = ee.Join.saveAll('doy_matches');
@@ -3519,6 +3521,6 @@ function generateGIF(region, startDate, endDate, palette, index) {
 }
 
 
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
 // END Animation
-// -------------------------------------------------------------------------------------------
+// -----------------------------------------------------------------------------
