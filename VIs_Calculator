@@ -2376,26 +2376,7 @@ var vegetationIndices = function (img) {
 // =============================================================================
 // LEFT Panel Section
 // =============================================================================
-//Button that opens the panel
-var openButton = ui.Button({
-  label: 'Open Panel',
-  imageUrl: bootstrap.IconName('launch'),
-  style: { position: 'top-left'},
-  onClick: function () {
-    controlPanel.style().set('shown', true),
-      openButton.style().set('shown', false);  // has to diasappear
-  }
-});
 
-//Button that center the map over the PUGLIA region
-var positionButton = ui.Button({
-  label: 'Get Current Position',
-  imageUrl: bootstrap.IconName('my_location'),
-  onClick: function () {
-    //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
-    map.centerObject(PUGLIA, 9);
-  }
-});
 
 // Button to close the panel
 var closeButton = ui.Button({
@@ -2881,7 +2862,26 @@ drawingTools.onDraw(function (event) {
 // =============================================================================
 // MAP Section
 // =============================================================================
+//Button that opens the panel
+var openButton = ui.Button({
+  label: 'Open Panel',
+  imageUrl: bootstrap.IconName('launch'),
+  style: { position: 'top-left'},
+  onClick: function () {
+    controlPanel.style().set('shown', true),
+      openButton.style().set('shown', false);  // has to diasappear
+  }
+});
 
+//Button that center the map over the PUGLIA region
+var positionButton = ui.Button({
+  label: 'Get Current Position',
+  imageUrl: bootstrap.IconName('my_location'),
+  onClick: function () {
+    //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
+    map.centerObject(PUGLIA, 9);
+  }
+});
 
 // Links
 var site_puglia = ui.Label('PUGLIA', { position: 'bottom-left' }).setUrl('https://pugliacon.regione.puglia.it/');
@@ -3426,20 +3426,19 @@ var controlPanel = ui.Panel({
 });
 
 
-
-
 // Add the control panel to the map root
 ui.root.insert(0, controlPanel);
-
 // Add the control panel to the map
 // /*ui.root.widgets().reset([ui.Map()]);*/
+
+
 map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);  //Default 
 map.add(site_puglia);
 //map.centerObject(PUGLIA, 9); // Center the map on the ROI
 map.setOptions('Hybrid');   //Makes the Map Satellite mode
-// /*ui.root.widgets().reset([ui.Map()]);*/
+
 
 
 // -----------------------------------------------------------------------------
