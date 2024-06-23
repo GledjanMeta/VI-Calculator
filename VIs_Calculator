@@ -2450,15 +2450,19 @@ function isValidDateFormat(dateString) {
   return dateString === date.toISOString().split('T')[0];
 }
 
+var isUpdating = false;
 
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (value) {
+    if (isUpdating) return;  // If the flag is set, exit the function
     var startDate = value;
     if (!isValidDateFormat(startDate)) {
       print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
+      isUpdating = true;  // Set the flag before updating the value
       startDateTextbox.setValue(''); // Clear the invalid value
+      isUpdating = false; // Reset the flag after updating the value
       return;
     }
     var startYear = parseInt(startDate.split('-')[0]);
@@ -2474,6 +2478,8 @@ var startDateTextbox = ui.Textbox({
   },
   style: { width: '300px', padding: '0px' }
 });
+
+
 
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -3361,7 +3367,6 @@ var gifLabel = ui.Label('GIF', {
 var animationButton = ui.Button({
   label: 'ADD ANNIMATION',
   onClick: function () {
-
     var selectedIndex = indexSelector.getValue();
     var startDate;
     var endDate;
@@ -3374,7 +3379,6 @@ var animationButton = ui.Button({
       startDate = startDateTextbox.getValue();
       endDate = endDateTextbox.getValue();
     }
-
 
     if (selectedLand && startDate && endDate && selectedIndex) {
       //var index = visParams[selectedIndex];
