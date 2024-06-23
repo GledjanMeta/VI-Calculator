@@ -2210,7 +2210,7 @@ var executeButtonsStyle = { margin: 'auto', textAlign: 'center', padding: '15px 
 // Checkbox style
 var checkboxStyle = { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px' };
 // Help Button style
-var helpStyle = { color: '#000000', fontWeight: 'bold', textAlign: 'top-center', border: '0.5px solid #dcdcdc', padding: '0px', margin: 'auto', fontSize: '15px', width: '45px', height: '30px' };
+var helpStyle = { color: '#000000', fontWeight: 'bold', textAlign: 'top-center', padding: '0px', margin: 'auto', fontSize: '15px', width: '45px', height: '30px' };
 // Close Button style
 var closeButtonStyle = { fontSize: '26px', position: 'top-left', color: '#000000',padding: '5px', margin: '5px', width: '80px'};
 //Defined visualization parameters with color palettes
