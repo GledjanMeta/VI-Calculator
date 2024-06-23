@@ -2191,9 +2191,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-
-
-//                                                                 VERSION 23/06/2024 12:55
+//                                                   VERSION 23/06/2024 10:55
 
 //==============================================================================
 // STYLE Section
@@ -2210,7 +2208,7 @@ var roiButtonStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px',
 // Run Buttons style
 var executeButtonsStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px', fontWeight: 'bold' };
 // Checkbox style
-var 
+var checkboxStyle = { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px'};
 //Defined visualization parameters with color palettes
 var visParams = {
   RVI: { min: 0, max: 10, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
