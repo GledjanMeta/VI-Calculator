@@ -2522,7 +2522,7 @@ var dateTypeSelector = ui.Select({
   placeholder: 'Select',
   value: 'YYYY',  //Default value
   onChange: function (value) {
-
+    print('Date Type: ',value)
     if (value === 'YYYY') {
       datePanel1.style().set('shown', true),
         datePanel2.style().set('shown', false);
@@ -3271,7 +3271,7 @@ var runButton = ui.Button({
       }*/
       //Calculate function
 
-      /*if (selectedIndex === 'NDVI') {
+      if (selectedIndex === 'NDVI') {
         var widgets = controlPanel.widgets();
         var animationButtonAdded = false;
 
@@ -3284,7 +3284,7 @@ var runButton = ui.Button({
         if (!animationButtonAdded) {
           controlPanel.add(animationButton);
         }
-      }*/
+      }
 
 
       //ADD MASK
