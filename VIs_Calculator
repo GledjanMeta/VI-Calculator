@@ -2241,8 +2241,7 @@ var map = ui.Map();
 //Bootstartp
 var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
 var debug = ui.url.get('debug', true);
-map.centerObject(PUGLIA, 9); // Center the map on the ROI
-map.setOptions('Hybrid');   //Makes the Map Satellite mode
+
 
 //==============================================================================
 // SET Drawing Tools
@@ -2865,7 +2864,7 @@ drawingTools.onDraw(function (event) {
 var openButton = ui.Button({
   label: 'Open Panel',
   imageUrl: bootstrap.IconName('launch'),
-  style: { position: 'top-left', shown: false },
+  style: { position: 'top-left'},
   onClick: function () {
     controlPanel.style().set('shown', true),
       openButton.style().set('shown', false);  // has to diasappear
@@ -2991,19 +2990,7 @@ var graph_T = ui.Panel({
   ]
 });
 
-// Create a SPLIT Panel
-var splitPanel = ui.SplitPanel({
-  firstPanel: map,
-  secondPanel: chartPanel,
-  orientation: 'horizontal',  // Horizontal split, control panel on the right
-  wipe: false,  // Do not allow wiping out the panels completely
-  style: {
-    stretch: 'both',
-    backgroundColor: '#1D1F21',  // Set background color to Black Pearl
-    shown: false,
-    //position: 'top-left'
-  }
-});
+
 
 // Create a panel to hold the charts
 var chartPanel = ui.Panel({
@@ -3018,8 +3005,23 @@ var chartPanel = ui.Panel({
   }
 });
 
+// Create a SPLIT Panel
+var splitPanel = ui.SplitPanel({
+  firstPanel: map,
+  secondPanel: chartPanel,
+  orientation: 'horizontal',  // Horizontal split, control panel on the right
+  wipe: false,  // Do not allow wiping out the panels completely
+  style: {
+    stretch: 'both',
+    backgroundColor: '#1D1F21',  // Set background color to Black Pearl
+    shown: false,
+    //position: 'top-left'
+  }
+});
 
-
+// Insert the chartPanel and resize button into the ui.root
+//ui.root.insert(5, splitPanel);  //static
+ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
@@ -3425,17 +3427,15 @@ var controlPanel = ui.Panel({
 
 // Add the control panel to the map root
 ui.root.insert(0, controlPanel);
-// Insert the chartPanel and resize button into the ui.root
-//ui.root.insert(5, splitPanel);  //static
-ui.root.add(splitPanel);
 
 // Add the control panel to the map
 //ui.root.widgets().reset([ui.Map()]);
 map.add(openButton);
-//openButton.style().set('shown', false);  //Default 
+openButton.style().set('shown', false);  //Default 
 map.add(positionButton);
 map.add(site_puglia);
-
+map.centerObject(PUGLIA, 9); // Center the map on the ROI
+map.setOptions('Hybrid');   //Makes the Map Satellite mode
 
 
 // -----------------------------------------------------------------------------
