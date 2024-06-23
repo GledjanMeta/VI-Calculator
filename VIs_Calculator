@@ -2191,7 +2191,6 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-
 //                                                   VERSION 23/06/2024 10:55
 
 //==============================================================================
@@ -2209,7 +2208,10 @@ var roiButtonStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px',
 // Run Buttons style
 var executeButtonsStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px', fontWeight: 'bold' };
 // Checkbox style
-var checkboxStyle = { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px'};
+var checkboxStyle = { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px' };
+// Help Button Style
+var helpStyle = { color: '#000000', fontWeight: 'bold', textAlign: 'top-center', border: '0.5px solid #dcdcdc', padding: '0px', margin: 'auto', fontSize: '15px', width: '45px', height: '30px' };
+
 //Defined visualization parameters with color palettes
 var visParams = {
   RVI: { min: 0, max: 10, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
@@ -2530,7 +2532,7 @@ var dateTypeSelector = ui.Select({
   placeholder: 'Select',
   value: 'YYYY',  //Default value
   onChange: function (value) {
-    print('Date Type: ',value)
+    print('Date Type: ', value);
     if (value === 'YYYY') {
       datePanel1.style().set('shown', true),
         datePanel2.style().set('shown', false);
@@ -2559,6 +2561,78 @@ var index_T = ui.Panel({
   style: styleDatWiget,    // border: '0.5px solid #000000' 
   widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: styleWiget })]
 });
+
+// =============================================================================
+// HELP Section
+var explained_VI = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  widgets: [
+    ui.Label({ value: 'VEGETATION INDICES', style: { fontSize: '14px', fontWeight: 'bold', textAlign: 'center', padding: '20px', margin: 'auto' } }),
+    ui.Label({ value: 'The following list shows the vegetation indices and their formula ', style: { fontSize: '13px' } }),
+    ui.Label({ value: ' ---------------------------------------------------------------------------', style: { fontSize: '13px' } }),
+    ui.Label({ value: '1. ARVI*:  Atmospherically Resistant Vegetation Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR - RB)/(NIR + RB) where RB=R-γ(B-R); => default values: γ=1', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '2. ATSAVI*:  Type Soil Atmospheric Impedance Vegetation Index', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    [a(NIR - aR - b)]/[(R + aNIR - ab + X(1+a^2))]; => default values: a=1; b=0; X=0.08', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '3. DVI: Difference vegetation index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR-R) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '4. EVI*: Enhanced Vegetation index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    2.5((NIR - R)/(NIR + C1*R - C2*B + L)); => default values: C1=6.0; C2=7.5; L=1.0', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '5. EVI2*: Enhanced Vegetation index2 ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    2.5 ((NIR - R)/(NIR + C1*R + 1)); => default values: C1=2.4  ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '6. GNDV: Green Normalized Difference Vegetation Index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR-G)/(NIR+G) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '7. MSAVI2: Modified Soil Adjusted Vegetation Index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    ((2NIR+1)-√((2NIR+1)^2-8(NIR-R) ))/2', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '8. MSI: Moisture Stress Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    SWIR1/NIR ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '9. MTVI: Modiﬁed triangular vegetation index   ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    1.2[1.2(NIR-G)-2.5(R-G)]   ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '10. MTVI2: Modiﬁed Triangular Vegetation Index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    1.5[1.2(NIR-G)-2.5(R-G)]/√((2NIR+1)^2-(6NIR-5√R)-0.5)  ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '11. NDTI: Normalized Difference Tillage Index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (SWIR1 - SWIR2)/(SWIR1 + SWIR2) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '12. NDVI: Normalized Difference Vegetation Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR-R)/(NIR+R) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '13. NDWI: Normalized Difference Water Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (G - NIR)/(G + NIR) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '14. OSAVI*: Optimized Soil Adjusted Vegetation Index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR-R)/(NIR+R+X); => default values: X=0.16 ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '15. RDVI: Renormalized Difference Vegetation Index  ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR-R)/sqr(NIR+R) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '16. RI: Redness Index', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (R-G)/(R+G) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '17. RVI: Ratio Vegetation Index)', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    R/NIR ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '18. SAVI*: Soil Adjusted Vegetation Index', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (NIR-R)/(NIR+R+L)(1+L); => default values: L=0.5', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '19. TVI: Triangular Vegetation Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    0.5[120(NIR-G)-200(R-G)] ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '20. TSAVI*: Transformed Soil Adjusted Vegetation Index', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    [a(NIR-aR-b)]/[(R+aNIR-ab)]; => default values: a=1; b=0 ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '21. VARI: Visible Atmospherically Resistant Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (G - R)/(G + R - B) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '22. VIN: Vegetation Index Number ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    NIR/R ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '23. WDRVI*: Wide Dynamic Range Vegetation Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    (∝NIR-R)/(∝NIR+R); => default values: ∝=0.2', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '24. GCVI: Green Chlorophyll Vegetation Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->    NIR / G - 1', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '25. AWEI: Automated Water Extraction Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->   B+2.5*G-1.5*(NIR+SWIR1)-0.25*SWIR2', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '26. MNDWI: Modified Normalized difference water index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->   (G - SWIR1)/(G + SWIR1)', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '27. WI: water index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->   1.7204+171*G+3*R-70*NIR-45*SWIR1-71*SWIR2', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '28. ANDWI: Augmented Normalized Difference Water Index ', style: { fontSize: '13px' } }),
+    ui.Label({ value: '->   (B+G+R-NIR-SWIR1-SWIR2)/(B+G+R+NIR+SWIR1+SWIR2)', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: ' ---------------------------------------------------------------------------', style: { fontSize: '13px' } }),
+    ui.Label({ value: '*Some coefficients can be configured.', style: { fontSize: '12px', color: '#de630e' } }),
+  ],
+  style: { position: 'top-center', shown: true, width: '40%', height: '70%', padding: '0%', margin: '0%', }
+});
+
+
 
 // =============================================================================
 // Create the dropdown for selecting indices
@@ -2592,15 +2666,36 @@ var indexSelector = ui.Select({
 var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
 
 
-var indexPanel = ui.Panel({
-  widgets: [VIsLabel, indexSelector, errorMessageIndex],
-  layout: ui.Panel.Layout.flow('vertical'),
+// HELP Button
+var VIHelp_Button = ui.Button({
+  label: 'Help',
+  style: helpStyle,
+  imageUrl: bootstrap.IconName('help_outline'),
+  onClick: function () { Map.add(explained_VI); }
+});
+//Close HELP Button
+var CloseButtonExplainedIndices = ui.Button({
+  label: 'Close', imageUrl: bootstrap.IconName('close'), style: St.closeButton,
+  onClick: function () {
+    Map.remove(explained_VI);
+  }
+});
+
+
+var VIHelp_Panel = ui.Panel({
+  widgets: [indexSelector, VIHelp_Button],
+  layout: ui.Panel.Layout.flow('horizontal'),
   style: { position: 'top-center', padding: '10px' },
 });
 
 
+var indexPanel = ui.Panel({
+  widgets: [VIsLabel, VIHelp_Panel, errorMessageIndex],
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: { position: 'top-center', padding: '10px' },
+});
 
-
+explained_VI.add(CloseButtonExplainedIndices);
 
 
 // =============================================================================
@@ -2682,7 +2777,7 @@ function clearAllMarkers() {
 
 // =============================================================================
 //Button to edit the drawn Polygon
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold'});
+var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
 
 function Edit() {
   map.clear();
@@ -2875,7 +2970,7 @@ drawingTools.onDraw(function (event) {
 var openButton = ui.Button({
   label: 'Open Panel',
   imageUrl: bootstrap.IconName('launch'),
-  style: { position: 'top-left'},
+  style: { position: 'top-left' },
   onClick: function () {
     controlPanel.style().set('shown', true),
       openButton.style().set('shown', false);  // has to diasappear
