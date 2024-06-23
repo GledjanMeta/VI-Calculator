@@ -2249,7 +2249,7 @@ var debug = ui.url.get('debug', true);
 //==============================================================================
 var drawingTools = map.drawingTools();
 drawingTools.setLinked(false).setShown(true).setDrawModes([]);
-map.centerObject(PUGLIA, 8); // Center the map on the ROI
+map.centerObject(PUGLIA, 6); // Center the map on the ROI
 
 
 // =============================================================================
@@ -2864,6 +2864,7 @@ drawingTools.onDraw(function (event) {
 // =============================================================================
 // MAP Section
 // =============================================================================
+
 //Button that opens the panel
 var openButton = ui.Button({
   label: 'Open Panel',
@@ -2881,7 +2882,7 @@ var positionButton = ui.Button({
   imageUrl: bootstrap.IconName('my_location'),
   onClick: function () {
     //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
-    map.centerObject(PUGLIA, 9);
+    map.centerObject(PUGLIA, 8.5);
   }
 });
 
