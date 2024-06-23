@@ -3410,6 +3410,7 @@ var endLine_T = ui.Panel({
 //  CONTROL PANEL
 // =============================================================================
 // Create a panel to hold the dropdown, button, and close button
+
 var controlPanel = ui.Panel({
   widgets: [closeButton, projectName, data_T, datePanel1, datePanel2, dateModePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roiButtonsPanel, endLine_T, buttonsPanel],
   style: {
