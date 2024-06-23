@@ -2191,7 +2191,6 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-map.centerObject(PUGLIA, 12); // Center the map on the ROI
 
 //                                                   VERSION 23/06/2024 10:55
 
@@ -2250,6 +2249,7 @@ var debug = ui.url.get('debug', true);
 //==============================================================================
 var drawingTools = map.drawingTools();
 drawingTools.setLinked(false).setShown(true).setDrawModes([]);
+map.centerObject(PUGLIA, 8); // Center the map on the ROI
 
 
 // =============================================================================
