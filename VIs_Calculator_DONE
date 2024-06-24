@@ -3060,8 +3060,8 @@ function handlePoint(geom, isPoint) {
           
         }
 
-        print(selectedLand.getInfo());
-        print(ulivetiRegion.first());
+        //print(selectedLand.getInfo());
+       // print(ulivetiRegion.first());
         break;
       }
     }
