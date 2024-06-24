@@ -3923,7 +3923,8 @@ function generateGIF(region, startDate, endDate, palette, index) {
 
 
 
-
+// SI SUPPONE CHE QUANDO SCEGLIAMO LE LANDS DEVONO ESSERE TUTTE PRESENTE ALLA STESSA PARTE DELLA REGIONE
+// Bisogna aggiungere anche l'anno dopo agli grafici Prova con tutte due i casi
 
 
 
