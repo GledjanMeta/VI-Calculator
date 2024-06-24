@@ -2652,7 +2652,7 @@ var explained_VI = ui.Panel({
     
     
     ui.Label({ value: '5. TVI: Triangular Vegetation Index ', style: vStyle }),
-    ui.Label({ value: '-> TVI = sqrt([(NIR-RED)/(NIR+RED)] + 0.5) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> TVI = √([(NIR-RED)/(NIR+RED)] + 0.5) ', style: { fontSize: '13px', color: '#727171' } }),
     
     
     ui.Label({ value: '6. MTVI: Modiﬁed triangular vegetation index   ', style: vStyle }),
@@ -2672,7 +2672,7 @@ var explained_VI = ui.Panel({
     
     
     ui.Label({ value: '10. MSAVI: Modified Soil Adjusted Vegetation Index  ', style: vStyle}),
-    ui.Label({ value: '->  MSAVI = ((2NIR+1)-√((2NIR+1)^2-8(NIR-R) ))/2???', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '->  MSAVI = ((2*NIR+1)-√((2*NIR+1)^2 - 8*(NIR-Red)))/2', style: { fontSize: '13px', color: '#727171' } }),
     
     
     ui.Label({ value: '11. EVI: Enhanced Vegetation Index  ', style: vStyle }),
@@ -2684,8 +2684,10 @@ var explained_VI = ui.Panel({
     
     ui.Label({ value: '13. GDVI:  Index ', style: vStyle }),
     ui.Label({ value: '->   ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
     ui.Label({ value: '14. LSWI: Water Index ', style: vStyle }),
-    ui.Label({ value: '->  ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '->  LSWI = (NIR-SWIR)/(NIR+SWIR)', style: { fontSize: '13px', color: '#727171' } }),
     
     ui.Label({ value: '15. NDWI: Normalized Difference Water Index ', style: vStyle }),
     ui.Label({ value: '->  NDWI = (G - NIR)/(G + NIR) ', style: { fontSize: '13px', color: '#727171' } }),
