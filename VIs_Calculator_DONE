@@ -2889,6 +2889,70 @@ var roiButtonsPanel = ui.Panel({
 });
 
 
+
+
+
+
+
+
+var graph_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: styleDatWiget,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Graph Type', style: styleWiget })]
+});
+
+// =============================================================================
+// Create the dropdown for selecting indices
+var graphTypeSelector = ui.Select({
+  items: [
+    { label: "1.Chosen VI in different lands", value: 'differentLands' },
+    { label: "2.VIs in the same land", value: 'sameLand' },
+  ],
+  placeholder: 'Select the type of graph',
+  value: null,
+  onChange: function (selectedGraph) {
+    graphButton.setDisabled(false);
+    print('Selected type of Graph: ', selectedGraph);
+  },
+  style: { width: '300px', padding: '0px' }
+});
+
+
+
+
+
+// Create a horizontal panel for selct roi Buttons
+var graphTypePanel = ui.Panel({
+  widgets: [graph_T, graphTypeSelector],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal', position: 'bottom-center' }
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // =============================================================================
 // END LEFT Panel Section
 // =============================================================================
@@ -3179,8 +3243,115 @@ var splitPanel = ui.SplitPanel({
 ui.root.add(splitPanel);
 
 
+
+
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(startDate, endDate, selectedLand, ulivetiRegion) {
+function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
+
+  // Extract the year from the start date for the title
+  var year = startDate.split('-')[0];
+
+  // Function to compute NDVI time series for a given land
+  function getTimeSeriesForLand(selectedLand, landCounter) {
+    var img = L2_A.filterBounds(selectedLand)
+      .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+      .filterDate(startDate, endDate)
+      .select(['B2', 'B3', 'B4', 'B8', 'B11'])
+      .map(vegetationIndices)
+      .select(selectedIndex)
+      .map(function (image) { return image.clip(ulivetiRegion); });
+
+    var timeSeries = img.map(function (image) {
+      var mean = image.reduceRegion({
+        reducer: ee.Reducer.mean(),
+        geometry: selectedLand,
+        scale: 100
+      }).get(selectedIndex);
+
+      return ee.Feature(null, {
+        'date': ee.Date(image.get('system:time_start')).format('MMM'), // Format date to show only month
+        'mean': mean,
+        'land': 'Land ' + (landCounter + 1)
+      });
+    });
+
+    return timeSeries;
+  }
+
+  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
+  var combinedTimeSeries = ee.FeatureCollection(
+    selectedLands.map(function (selectedLand, counter) {
+      return getTimeSeriesForLand(selectedLand, counter);
+    }).reduce(function (previous, current) {
+      return previous.merge(current);
+    }, geometry)
+  );
+
+  // Create a chart
+  var chart = ui.Chart.feature.groups({
+    features: combinedTimeSeries, // inserts all the graphs
+    xProperty: 'date',
+    yProperty: 'mean',   //the average VI value for the selected region.
+    seriesProperty: 'land'
+  }).setChartType('LineChart')
+     .setOptions({
+      title: 'Vegetation Indices Over Time - ' + year, // Include year in the title
+      titleTextStyle: {
+        fontSize: 24, // Increase title font size
+        bold: true,
+        italic: false,
+        color: 'black'
+      },
+      hAxis: {
+        title: 'Month',
+        format: 'MMM', // Display only the month on the x-axis
+        titleTextStyle: {
+          italic: false,
+          color: 'black'
+        },
+        gridlines: { // Add vertical grid lines
+          color: 'lightgray',
+          count: -1 // Default number of gridlines
+        }
+      },
+      vAxis: { 
+        title: selectedIndex,
+        titleTextStyle: {
+          italic: false,
+          color: 'black'
+        },
+        gridlines: { // Add vertical grid lines
+          color: 'lightgray',
+        }
+      },
+      chartArea: { 
+        width: '70%', 
+        height: '70%' 
+      },
+      lineWidth: 1,
+      pointSize: 2,
+      series: {
+        0: { color: 'green' },
+        1: { color: 'red' },
+        2: { color: 'blue' },
+        3: { color: 'orange' },
+        4: { color: 'purple' }
+      },
+      legend: { position: 'right' }
+    });
+
+
+
+
+  // Add the chart to the panel
+  chartPanel.add(chart);
+
+
+}
+
+
+// Function to indicate how VIs change over tim in a choosen Land
+function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 
 
   map.centerObject(selectedLand, 10);
@@ -3459,7 +3630,7 @@ var runButton = ui.Button({
 var graphButton = ui.Button({
   label: 'ADD GRAPHS',
   onClick: function () {
-
+    
     var startDate;
     var endDate;
 
@@ -3475,7 +3646,11 @@ var graphButton = ui.Button({
 
     if (startDate && endDate && selectedLand && ulivetiRegion) {
       //Calculate function
-      addGraphs(startDate, endDate, selectedLand, ulivetiRegion);
+      if(graphTypeSelector.getValue() === 'differentLands' ){
+         addGraphs(startDate, endDate, selectedLand, ulivetiRegion);  // I takes the last land selected
+      }else{
+        addGraphs2(startDate, endDate, selectedLands, ulivetiRegion);
+      }
 
       splitPanel.setSecondPanel(chartPanel),
         chartPanel.style().set('shown', true);
@@ -3566,7 +3741,23 @@ var endLine_T = ui.Panel({
 // Create a panel to hold the dropdown, button, and close button
 
 var controlPanel = ui.Panel({
-  widgets: [closeButton, projectName, data_T, datePanel1, datePanel2, dateModePanel, index_T, indexPanel, roi_T, checkboxPanel, drawEditPanel, roiButtonsPanel, endLine_T, buttonsPanel],
+  widgets: [
+    closeButton, 
+    projectName, 
+    data_T, 
+    datePanel1, 
+    datePanel2, 
+    dateModePanel, 
+    index_T, 
+    indexPanel, 
+    roi_T, 
+    checkboxPanel, 
+    drawEditPanel, 
+    roiButtonsPanel,
+    endLine_T,
+    graphTypePanel,
+    buttonsPanel],
+    
   style: {
     width: '25%',
     margin: 'auto',
@@ -3681,3 +3872,16 @@ function generateGIF(region, startDate, endDate, palette, index) {
 // -----------------------------------------------------------------------------
 // END Animation
 // -----------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
