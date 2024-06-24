@@ -2676,6 +2676,10 @@ var explained_VI = ui.Panel({
 
 
 // =============================================================================
+
+// Label
+var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 // Create the dropdown for selecting indices
 var indexSelector = ui.Select({
   items: [
@@ -2704,8 +2708,7 @@ var indexSelector = ui.Select({
   style: { width: '300px', padding: '0px' }
 });
 
-// Label
-var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
 
 
 // HELP Button
