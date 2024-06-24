@@ -2721,6 +2721,7 @@ var VIHelp_Button = ui.Button({
     VIHelp_Button.setDisabled(true);
   }
 });
+
 //Close HELP Button
 var CloseButtonExplainedIndices = ui.Button({
   label: 'Close', 
@@ -2743,7 +2744,7 @@ var VIHelp_Panel = ui.Panel({
 var indexPanel = ui.Panel({
   widgets: [VIsLabel, VIHelp_Panel, errorMessageIndex],
   layout: ui.Panel.Layout.flow('vertical'),
-  style: { position: 'top-center', padding: '10px' },
+  style: { position: 'top-center', padding: '10px 0px' },
 });
 
 explained_VI.add(CloseButtonExplainedIndices);
@@ -2922,14 +2923,16 @@ var graphTypeSelector = ui.Select({
      drawingTools.setDrawModes(['point', 'polygon']);
      buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
       drawEditPanel.style().set('shown', true),
-      roiButtonsPanel.style().set('shown', false);
+      roiButtonsPanel.style().set('shown', false),
+      graphTypeSelector.setDisabled(true);
     map.add(title); 
     }
   
     print('Selected type of Graph: ', value);
   },
-  style: { width: '300px', padding: '0px' }
+  style: { width: '65%', padding: '0px 10px' }
 });
+
 
 
 
@@ -3554,6 +3557,7 @@ var returnButton = ui.Button({
       buttonsPanel.remove(returnButton),
       drawEditPanel.style().set('shown', false),
       drawingTools.setDrawModes([]),
+      graphTypeSelector.setDisabled(false),
       clearAllMarkers();
     map.remove(title);
   },
