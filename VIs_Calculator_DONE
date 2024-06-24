@@ -2269,7 +2269,7 @@ var titleWebApp = { fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5
 // Date style
 var dateStyle = { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' };
 // ROI style
-var roiButtonStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' };
+var roiButtonStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px', fontWeight: 'bold' };
 // Run Buttons style
 var executeButtonsStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px', fontWeight: 'bold' };
 // Checkbox style
@@ -2682,11 +2682,11 @@ var explained_VI = ui.Panel({
     ui.Label({ value: '->  EVI2 = G*((NIR - RED)/(NIR + C1*RED + L)); => default values: G = 2.5; C1=2.4; L=1  ', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '13. GDVI:  Index ', style: vStyle }),
+    ui.Label({ value: '13. GDVI:  Generalized Difference Vegetation Index ', style: vStyle }),
     ui.Label({ value: '->  GDVI = (SRVI-1)/(SRVI+1) = ((RED/NIR)-1)/((RED/NIR)+1)', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '14. LSWI: Water Index ', style: vStyle }),
+    ui.Label({ value: '14. LSWI: Land Surface Water Index ', style: vStyle }),
     ui.Label({ value: '->  LSWI = (NIR-SWIR)/(NIR+SWIR)', style: { fontSize: '13px', color: '#727171' } }),
     
     ui.Label({ value: '15. NDWI: Normalized Difference Water Index ', style: vStyle }),
@@ -2852,7 +2852,7 @@ function clearAllMarkers() {
 
 // =============================================================================
 //Button to edit the drawn Polygon
-var editSelection = ui.Button('Edit Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
+var clearSelection = ui.Button('Clear ROI Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
 
 function Edit() {
   map.clear();
@@ -2866,11 +2866,13 @@ function Edit() {
   map.style().set('cursor', 'hand');
   openButton.style().set('shown', false);
   map.add(site_puglia);
+  map.setOptions('TERRAIN');
+  map.add(title); 
 }
 
 // Create a horizontal panel for Edit Button
 var drawEditPanel = ui.Panel({
-  widgets: [editSelection],
+  widgets: [clearSelection],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal', shown: false, position: 'bottom-center' }
 });
@@ -2880,7 +2882,7 @@ var drawEditPanel = ui.Panel({
 var roi_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: styleDatWiget,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Select ROI', style: styleWiget })]
+  widgets: [ui.Label({ value: 'Select Region of Interest', style: styleWiget })]
 });
 
 // =============================================================================
@@ -2948,7 +2950,7 @@ var graphTypeSelector = ui.Select({
       drawEditPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false),
       graphTypeSelector.setDisabled(true);
-    map.add(title); 
+     map.add(title); 
     }
   
     print('Selected type of Graph: ', value);
@@ -3046,8 +3048,14 @@ function handlePoint(geom, isPoint) {
           updateCheckboxes(regionName);  // Check Again
           selectedLand = geom;
           selectedLands.push(geom);
-          graphButton.setDisabled(false);
-          returnButton.setDisabled(false);
+          
+          if (graphTypeSelector.getValue() !== 'differentLands' || selectedLands.length >= 2) {
+              graphButton.setDisabled(false);
+              returnButton.setDisabled(false);
+          } else {
+              graphButton.setDisabled(true);
+              returnButton.setDisabled(true);
+          }
           
         }
 
@@ -3816,8 +3824,8 @@ map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);  //Default 
 map.add(site_puglia);
-map.setOptions('Hybrid');   //Makes the Map Satellite mode
-
+//map.setOptions('Hybrid');   //Makes the Map Satellite mode
+map.setOptions('TERRAIN');
 
 
 // -----------------------------------------------------------------------------
