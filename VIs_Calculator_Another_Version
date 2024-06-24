@@ -3309,8 +3309,9 @@ ui.root.add(splitPanel);
 
 
 function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
-  // Initialize an empty chart panel
-  var chartPanel = ui.Panel();
+
+  // Extract the year from the start date for the title
+  var year = startDate.split('-')[0];
 
   // Function to compute NDVI time series for a given land
   function getTimeSeriesForLand(selectedLand, landCounter) {
@@ -3330,7 +3331,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
       }).get(selectedIndex);
 
       return ee.Feature(null, {
-        'date': ee.Date(image.get('system:time_start')).format('YYYY-MM'), // Format date to YYYY-MM
+        'date': ee.Date(image.get('system:time_start')).format('MMM'), // Format date to show only month
         'mean': mean,
         'land': 'Land ' + (landCounter + 1)
       });
@@ -3339,29 +3340,49 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
     return timeSeries;
   }
 
-  // Combine time series for all selected lands
+  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
   var combinedTimeSeries = ee.FeatureCollection(
     selectedLands.map(function (selectedLand, counter) {
       return getTimeSeriesForLand(selectedLand, counter);
     }).reduce(function (previous, current) {
       return previous.merge(current);
-    }, ee.FeatureCollection([]))
+    }, geometry)
   );
 
   // Create a chart
   var chart = ui.Chart.feature.groups({
-    features: combinedTimeSeries,
+    features: combinedTimeSeries, // inserts all the graphs
     xProperty: 'date',
-    yProperty: 'mean',
+    yProperty: 'mean',   //the average VI value for the selected region.
     seriesProperty: 'land'
   }).setChartType('LineChart')
-    .setOptions({
-      title: 'Vegetation Indices Over Time',
-      hAxis: {
-        title: 'Date',
-        format: 'MMM-yyyy' // Display only the month and year on the x-axis
+     .setOptions({
+      title: 'Vegetation Indices Over Time - ' + year, // Include year in the title
+      titleTextStyle: {
+        fontSize: 24, // Increase title font size
+        bold: true,
+        italic: false,
+        color: 'black'
       },
-      vAxis: { title: selectedIndex },
+      hAxis: {
+        title: 'Month',
+        format: 'MMM', // Display only the month on the x-axis
+        titleTextStyle: {
+          italic: false,
+          color: 'black'
+        }
+      },
+      vAxis: { 
+        title: selectedIndex,
+        titleTextStyle: {
+          italic: false,
+          color: 'black'
+        }
+      },
+      chartArea: { 
+        width: '70%', 
+        height: '70%' 
+      },
       lineWidth: 1,
       pointSize: 2,
       series: {
@@ -3374,14 +3395,13 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
       legend: { position: 'right' }
     });
 
+
+
+
   // Add the chart to the panel
   chartPanel.add(chart);
 
-  // Add the panel to the UI
-  ui.root.widgets().add(chartPanel);
 
-  // Center the map on the first selected land
-  map.centerObject(selectedLands[0], 10);
 }
 
 
