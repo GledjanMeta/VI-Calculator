@@ -2698,6 +2698,7 @@ var indexSelector = ui.Select({
   placeholder: 'Select an index',
   value: null,
   onChange: function (selectedIndex) {
+    runButton.setDisabled(false);
     print('Selected index: ', selectedIndex);
   },
   style: { width: '300px', padding: '0px' }
@@ -2911,9 +2912,18 @@ var graphTypeSelector = ui.Select({
   ],
   placeholder: 'Select the type of graph',
   value: null,
-  onChange: function (selectedGraph) {
-    graphButton.setDisabled(false);
-    print('Selected type of Graph: ', selectedGraph);
+  onChange: function (value) {
+    
+    if(value === 'differentLands'){
+     returnButton.setDisabled(true);
+     drawingTools.setDrawModes(['point', 'polygon']);
+     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+      drawEditPanel.style().set('shown', true),
+      roiButtonsPanel.style().set('shown', false);
+    map.add(title); 
+    }
+  
+    print('Selected type of Graph: ', value);
   },
   style: { width: '300px', padding: '0px' }
 });
@@ -2928,10 +2938,6 @@ var graphTypePanel = ui.Panel({
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal', position: 'bottom-center', margin: '15px 0px'}
 });
-
-
-
-
 
 
 // =============================================================================
@@ -3011,6 +3017,9 @@ function handlePoint(geom, isPoint) {
           updateCheckboxes(regionName);  // Check Again
           selectedLand = geom;
           selectedLands.push(geom);
+          graphButton.setDisabled(false);
+          returnButton.setDisabled(false);
+          
         }
 
         print(selectedLand.getInfo());
@@ -3534,7 +3543,7 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 // =============================================================================
 
 // Create a button to run the code and add the layer
-var returnButton = ui.Button({
+var returnButton = ui.Button({  
   label: 'RETURN',
   onClick: function () {
     checkboxPanel.style().set('shown', false),
@@ -3593,7 +3602,7 @@ var runButton = ui.Button({
         }
       }
 
-
+      print('Adding Mask...')
       //ADD MASK
       addIndexLayer(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
       chartPanel.style().set('shown', false),
@@ -3608,7 +3617,7 @@ var runButton = ui.Button({
 });
 
 
-
+runButton.setDisabled(true);
 
 
 
@@ -3632,6 +3641,8 @@ var graphButton = ui.Button({
 
 
     if (startDate && endDate && selectedLands && ulivetiRegion) {
+      
+      print('Calculating Graphs...')
       //Calculate function
       if(graphTypeSelector.getValue() === 'differentLands' ){
          addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);  // I takes the last land selected
@@ -3655,6 +3666,8 @@ var graphButton = ui.Button({
 });
 
 graphButton.setDisabled(true);
+
+
 // Create a horizontal panel for checkboxes
 var buttonsPanel = ui.Panel({
   widgets: [runButton, graphButton],
@@ -3720,6 +3733,7 @@ var endLine_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: {
     width: '100%',
+    margin: 'auto',
     border: '3px solid #3b5703',  // Set the border to create the line
     stretch: 'horizontal'  // Stretch the panel horizontally to span the entire width
   }
@@ -3745,8 +3759,8 @@ var controlPanel = ui.Panel({
     checkboxPanel, 
     drawEditPanel, 
     roiButtonsPanel,
-    endLine_T,
     graphTypePanel,
+    endLine_T,
     buttonsPanel],
     
   style: {
