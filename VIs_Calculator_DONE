@@ -2683,14 +2683,14 @@ var explained_VI = ui.Panel({
     
     
     ui.Label({ value: '13. GDVI:  Index ', style: vStyle }),
-    ui.Label({ value: '->   ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '->  GDVI = (SRVI-1)/(SRVI+1) = ((RED/NIR)-1)/((RED/NIR)+1)', style: { fontSize: '13px', color: '#727171' } }),
     
     
     ui.Label({ value: '14. LSWI: Water Index ', style: vStyle }),
     ui.Label({ value: '->  LSWI = (NIR-SWIR)/(NIR+SWIR)', style: { fontSize: '13px', color: '#727171' } }),
     
     ui.Label({ value: '15. NDWI: Normalized Difference Water Index ', style: vStyle }),
-    ui.Label({ value: '->  NDWI = (G - NIR)/(G + NIR) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '->  NDWI = (GREEN - SWIR)/(GREEN + SWIR) ', style: { fontSize: '13px', color: '#727171' } }),
     
   ],
   style: { position: 'top-center', shown: true, width: '40%', height: '70%', padding: '0%', margin: '0%', }
