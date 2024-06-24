@@ -2443,8 +2443,6 @@ var vegetationIndices = function (img) {
 };
 
 
-
-
 // =============================================================================
 // LEFT Panel Section
 // =============================================================================
@@ -2460,8 +2458,8 @@ var closeButton = ui.Button({
       openButton.style().set('shown', true);
   }
 });
-var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
 
+var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
 
 // =============================================================================
 // Label to display error messages
@@ -2637,38 +2635,61 @@ var explained_VI = ui.Panel({
   widgets: [
     ui.Label({ value: 'VEGETATION INDICES', style: { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding: '20px', margin: 'auto' } }),
     ui.Label({ value: 'The following list shows the vegetation indices and their formula: ', style: vStyle }),
+    
     ui.Label({ value: '====================================================================================', style: { fontSize: '13px' } }),
+    
     ui.Label({ value: '1. RVI: Ratio Vegetation Index', style: vStyle }),
-    ui.Label({ value: '->    R/NIR ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> RVI = NIR/RED ', style: { fontSize: '13px', color: '#727171' } }),
+    
     ui.Label({ value: '2. NDVI: Normalized Difference Vegetation Index ', style: vStyle }),
-    ui.Label({ value: '->    (NIR-R)/(NIR+R) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> NDVI = (NIR-RED)/(NIR+RED) ', style: { fontSize: '13px', color: '#727171' } }),
+    
     ui.Label({ value: '3. GNDVI: Green Normalized Difference Vegetation Index  ', style: vStyle }),
-    ui.Label({ value: '->    (NIR-G)/(NIR+G) ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> GNDVI = (NIR-GREEN)/(NIR+GREEN) ', style: { fontSize: '13px', color: '#727171' } }),
+    
     ui.Label({ value: '4. NDGRI: Normalized Difference Green-Red Vegetation Index  ', style: vStyle }),
-    ui.Label({ value: '->   ???? ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> NDGRI = (GREEN-RED)/(GREEN+RED) ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
     ui.Label({ value: '5. TVI: Triangular Vegetation Index ', style: vStyle }),
-    ui.Label({ value: '->    0.5[120(NIR-G)-200(R-G)] ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> TVI = sqrt([(NIR-RED)/(NIR+RED)] + 0.5) ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
     ui.Label({ value: '6. MTVI: Modiﬁed triangular vegetation index   ', style: vStyle }),
-    ui.Label({ value: '->    1.2[1.2(NIR-G)-2.5(R-G)]   ', style: { fontSize: '13px', color: '#727171' } }),
-    ui.Label({ value: '7. SAVI*: Soil Adjusted Vegetation Index', style: vStyle }),
-    ui.Label({ value: '->    (NIR-R)/(NIR+R+L)(1+L); => default values: L=0.5', style: { fontSize: '13px', color: '#727171' } }),
-    ui.Label({ value: '8. OSAVI*: Optimized Soil Adjusted Vegetation Index  ', style: vStyle }),
-    ui.Label({ value: '->    (NIR-R)/(NIR+R+X); => default values: X=0.16 ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> MTVI = 1 / (2[1.2(NIR-GREEN)-2.5(RED-GREEN)])   ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '7. SAVI: Soil Adjusted Vegetation Index', style: vStyle }),
+    ui.Label({ value: '-> SAVI = ((NIR-RED)/(NIR+RED+L))(1+L);   => default values: L=0.5', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '8. OSAVI: Optimized Soil Adjusted Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '-> OSAVI = (NIR-RED)/(NIR+RED+X);   => default values: X=0.16 ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
     ui.Label({ value: '9. SAVI2: Modified Soil Adjusted Vegetation Index  ', style: vStyle }),
-    ui.Label({ value: '->    ((2NIR+1)-√((2NIR+1)^2-8(NIR-R) ))/2???', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '-> SAVI2 = NIR/(RED + b/a)', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
     ui.Label({ value: '10. MSAVI: Modified Soil Adjusted Vegetation Index  ', style: vStyle}),
-    ui.Label({ value: '->    ((2NIR+1)-√((2NIR+1)^2-8(NIR-R) ))/2???', style: { fontSize: '13px', color: '#727171' } }),
-    ui.Label({ value: '11. EVI*: Enhanced Vegetation index  ', style: vStyle }),
-    ui.Label({ value: '->    2.5((NIR - R)/(NIR + C1*R - C2*B + L)); => default values: C1=6.0; C2=7.5; L=1.0', style: { fontSize: '13px', color: '#727171' } }),
-    ui.Label({ value: '12. EVI2*: Enhanced Vegetation index2 ', style: vStyle }),
-    ui.Label({ value: '->    2.5 ((NIR - R)/(NIR + C1*R + 1)); => default values: C1=2.4  ', style: { fontSize: '13px', color: '#727171' } }),
+    ui.Label({ value: '->  MSAVI = ((2NIR+1)-√((2NIR+1)^2-8(NIR-R) ))/2???', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '11. EVI: Enhanced Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '->  EVI = G*((NIR-RED)/(NIR+C1*RED-C2*BLUE+L));    => default values: G =2.5 C1=6.0; C2=7.5; L=1', style: { fontSize: '13px', color: '#727171' } }),
+
+    ui.Label({ value: '12. EVI2: Enhanced Vegetation Index 2 ', style: vStyle }),
+    ui.Label({ value: '->  EVI2 = G*((NIR - RED)/(NIR + C1*RED + L)); => default values: G = 2.5; C1=2.4; L=1  ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
     ui.Label({ value: '13. GDVI:  Index ', style: vStyle }),
     ui.Label({ value: '->   ', style: { fontSize: '13px', color: '#727171' } }),
     ui.Label({ value: '14. LSWI: Water Index ', style: vStyle }),
     ui.Label({ value: '->  ', style: { fontSize: '13px', color: '#727171' } }),
+    
     ui.Label({ value: '15. NDWI: Normalized Difference Water Index ', style: vStyle }),
-    ui.Label({ value: '->    (G - NIR)/(G + NIR) ', style: { fontSize: '13px', color: '#727171' } }),
-    ui.Label({ value: '*Some coefficients can be configured.', style: { fontSize: '12px', color: '#de630e' } }),
+    ui.Label({ value: '->  NDWI = (G - NIR)/(G + NIR) ', style: { fontSize: '13px', color: '#727171' } }),
+    
   ],
   style: { position: 'top-center', shown: true, width: '40%', height: '70%', padding: '0%', margin: '0%', }
 });
