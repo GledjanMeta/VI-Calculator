@@ -2254,7 +2254,8 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     ROI = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
-    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia");
+    uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
+    geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 
 //                                                   VERSION 23/06/2024 15:00                                                            \\
@@ -2284,7 +2285,7 @@ var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' }
 //Defined visualization parameters with color palettes
 var visParams = {
   RVI: { min: 0, max: 10, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  NDVI: { min: -1, max: 1, palette: ['#0000FF', '#F1B555', '#FF4500', '#99B718', '#023B01'] },
+  NDVI: { min: 0, max: 1, palette: ['#F1B555', '#FF4500', '#99B718', '#023B01'] },
   GNDVI: { min: 0, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
   NDGRI: { min: -1, max: 1, palette: ['#fff5f0', '#fcbba1', '#fb6a4a', '#cb181d', '#67000d'] },
   TVI: { min: 0, max: 40, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
@@ -2904,6 +2905,7 @@ var roiButtonsPanel = ui.Panel({
 // =============================================================================
 var longitude;
 var latitude;
+var selectedLands = [];
 //var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
 
 // Function to handle the drowing of the ROI
@@ -2964,7 +2966,8 @@ function handlePoint(geom, isPoint) {
           }
         } else {
           updateCheckboxes(regionName);  // Check Again
-          selectedLand = geom;
+          //selectedLand = geom;
+          selectedLands.push(geom);
         }
 
         print(selectedLand.getInfo());
@@ -3181,17 +3184,23 @@ ui.root.add(splitPanel);
 
 
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
-
+/*function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
+   
+   
+  selectedLands.map(function(land){
+    print(land);
+  })
+  
+  
 
   map.centerObject(selectedLand, 10);
 
-  /*if (!isFirstExecutionChart) {
+  if (!isFirstExecutionChart) {
     // Clear all widgets from the control panel 
     print('Clear charts');
     map.remove(chartPanel);
 
-  }*/
+  }
 
   // Select only the calculated indices for display
   //var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
@@ -3291,12 +3300,102 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLand, ulivetiRegio
     scale: 100,                      // Adjust the scale to your needs
     seriesProperty: 'label',         // Property to label different series
     xLabels: 'system:time_start'   // Property to use for x-axis (time)
-  }).setChartType('LineChart');*/
+  }).setChartType('LineChart');
 
   chartPanel.add(chart);
 
   //isFirstExecutionChart = false;
+}*/
+
+
+function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
+  // Initialize an empty chart panel
+  var chartPanel = ui.Panel();
+
+  // Function to compute NDVI time series for a given land
+  function getTimeSeriesForLand(selectedLand, landCounter) {
+    var img = L2_A.filterBounds(selectedLand)
+      .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+      .filterDate(startDate, endDate)
+      .select(['B2', 'B3', 'B4', 'B8', 'B11'])
+      .map(vegetationIndices)
+      .select(selectedIndex)
+      .map(function (image) { return image.clip(ulivetiRegion); });
+
+    var timeSeries = img.map(function (image) {
+      var mean = image.reduceRegion({
+        reducer: ee.Reducer.mean(),
+        geometry: selectedLand,
+        scale: 100
+      }).get(selectedIndex);
+
+      return ee.Feature(null, {
+        'date': ee.Date(image.get('system:time_start')).format('YYYY-MM'), // Format date to YYYY-MM
+        'mean': mean,
+        'land': 'Land ' + (landCounter + 1)
+      });
+    });
+
+    return timeSeries;
+  }
+
+  // Combine time series for all selected lands
+  var combinedTimeSeries = ee.FeatureCollection(
+    selectedLands.map(function (selectedLand, counter) {
+      return getTimeSeriesForLand(selectedLand, counter);
+    }).reduce(function (previous, current) {
+      return previous.merge(current);
+    }, ee.FeatureCollection([]))
+  );
+
+  // Create a chart
+  var chart = ui.Chart.feature.groups({
+    features: combinedTimeSeries,
+    xProperty: 'date',
+    yProperty: 'mean',
+    seriesProperty: 'land'
+  }).setChartType('LineChart')
+    .setOptions({
+      title: 'Vegetation Indices Over Time',
+      hAxis: {
+        title: 'Date',
+        format: 'MMM-yyyy' // Display only the month and year on the x-axis
+      },
+      vAxis: { title: selectedIndex },
+      lineWidth: 1,
+      pointSize: 2,
+      series: {
+        0: { color: 'green' },
+        1: { color: 'red' },
+        2: { color: 'blue' },
+        3: { color: 'orange' },
+        4: { color: 'purple' }
+      },
+      legend: { position: 'right' }
+    });
+
+  // Add the chart to the panel
+  chartPanel.add(chart);
+
+  // Add the panel to the UI
+  ui.root.widgets().add(chartPanel);
+
+  // Center the map on the first selected land
+  map.centerObject(selectedLands[0], 10);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 // -----------------------------------------------------------------------------
 // END RIGHT Panel Section
@@ -3401,9 +3500,9 @@ var graphButton = ui.Button({
     }
 
 
-    if (selectedIndex && startDate && endDate && selectedLand && ulivetiRegion) {
+    if (selectedIndex && startDate && endDate && selectedLands && ulivetiRegion) {
       //Calculate function
-      addGraphs(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
+      addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);
 
       splitPanel.setSecondPanel(chartPanel),
         chartPanel.style().set('shown', true);
