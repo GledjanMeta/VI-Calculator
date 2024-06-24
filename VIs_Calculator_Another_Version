@@ -3370,6 +3370,10 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
         titleTextStyle: {
           italic: false,
           color: 'black'
+        },
+        gridlines: { // Add vertical grid lines
+          color: 'lightgray',
+          count: -1 // Default number of gridlines
         }
       },
       vAxis: { 
@@ -3377,6 +3381,9 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
         titleTextStyle: {
           italic: false,
           color: 'black'
+        },
+        gridlines: { // Add vertical grid lines
+          color: 'lightgray',
         }
       },
       chartArea: { 
