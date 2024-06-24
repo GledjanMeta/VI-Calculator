@@ -2905,7 +2905,8 @@ var graph_T = ui.Panel({
 // Create the dropdown for selecting indices
 var graphTypeSelector = ui.Select({
   items: [
-    { label: "1.Chosen VI in different lands", value: 'differentLands' },
+    { label: "1.Default", value: 'default' },
+    { label: "2.Chosen VI in different lands", value: 'differentLands' },
     { label: "2.VIs in the same land", value: 'sameLand' },
   ],
   placeholder: 'Select the type of graph',
@@ -2925,28 +2926,8 @@ var graphTypeSelector = ui.Select({
 var graphTypePanel = ui.Panel({
   widgets: [graph_T, graphTypeSelector],
   layout: ui.Panel.Layout.flow('horizontal'),
-  style: { stretch: 'horizontal', position: 'bottom-center' }
+  style: { stretch: 'horizontal', position: 'bottom-center', margin: '15px 0px'}
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -2967,6 +2948,7 @@ var graphTypePanel = ui.Panel({
 // =============================================================================
 var longitude;
 var latitude;
+var selectedLands =[];
 //var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
 
 // Function to handle the drowing of the ROI
@@ -3028,6 +3010,7 @@ function handlePoint(geom, isPoint) {
         } else {
           updateCheckboxes(regionName);  // Check Again
           selectedLand = geom;
+          selectedLands.push(geom);
         }
 
         print(selectedLand.getInfo());
@@ -3248,6 +3231,7 @@ ui.root.add(splitPanel);
 // Function to add a specific layer to the map based on the chosen index
 function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
 
+
   // Extract the year from the start date for the title
   var year = startDate.split('-')[0];
 
@@ -3288,7 +3272,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
   );
 
   // Create a chart
-  var chart = ui.Chart.feature.groups({
+  var chart1 = ui.Chart.feature.groups({
     features: combinedTimeSeries, // inserts all the graphs
     xProperty: 'date',
     yProperty: 'mean',   //the average VI value for the selected region.
@@ -3344,8 +3328,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
 
 
   // Add the chart to the panel
-  chartPanel.add(chart);
-
+  chartPanel.add(chart1);
 
 }
 
@@ -3354,7 +3337,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
 function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 
 
-  map.centerObject(selectedLand, 10);
+  map.centerObject(selectedLands[0], 10);
 
   /*if (!isFirstExecutionChart) {
     // Clear all widgets from the control panel 
@@ -3384,7 +3367,7 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 
   //*********************************** CHART 1 *********************************
   // Create CHART
-  var chart = ui.Chart.image.series({
+  var chart2 = ui.Chart.image.series({
     imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
     region: selectedLand,
     reducer: ee.Reducer.mean(),
@@ -3427,11 +3410,11 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
       },
     },
     series: {
-      0: { lineWidth: 1.5, color: 'green', pointSize: 2 },
-      1: { lineWidth: 1.5, color: '#ff4d01', pointSize: 2 },
-      2: { lineWidth: 1.5, color: 'black', pointShape: 'square', pointSize: 2 },
-      3: { lineWidth: 1.5, color: 'red', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
-      4: { lineWidth: 1.5, color: 'blue', pointSize: 2 },
+      0: { lineWidth: 1, color: 'green', pointSize: 2 },
+      1: { lineWidth: 1, color: '#ff4d01', pointSize: 2 },
+      2: { lineWidth: 1, color: 'black', pointShape: 'square', pointSize: 2 },
+      3: { lineWidth: 1, color: 'red', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
+      4: { lineWidth: 1, color: 'blue', pointSize: 2 },
     },
     legend: {
       position: 'right',     // Position of the legend
@@ -3447,7 +3430,7 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
     chartArea: {
       left: '10%',    // Adjust the left margin
       top: '10%',     // Adjust the top margin
-      width: '80%',   // Adjust the width of the chart area
+      width: '70%',   // Adjust the width of the chart area
       height: '70%',  // Adjust the height of the chart area
       backgroundColor: '#E5ECF6' // Set chart area background color
     }
@@ -3465,7 +3448,7 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
   }).setChartType('LineChart');*/
 
   //*********************************** CHART 2 ********************************
-  var chart2 = ui.Chart.image.series({
+  var chart3 = ui.Chart.image.series({
     imageCollection: img.select(['RVI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
     region: selectedLand,
     reducer: ee.Reducer.mean(),
@@ -3535,8 +3518,8 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
   });
 
 
-  chartPanel.add(chart);
   chartPanel.add(chart2);
+  chartPanel.add(chart3);
 
   //isFirstExecutionChart = false;
 }
@@ -3626,11 +3609,15 @@ var runButton = ui.Button({
 
 
 
+
+
+
 // Create a button to run the code and add the layer
 var graphButton = ui.Button({
   label: 'ADD GRAPHS',
   onClick: function () {
-    
+      
+    var selectedIndex = indexSelector.getValue();
     var startDate;
     var endDate;
 
@@ -3644,12 +3631,15 @@ var graphButton = ui.Button({
     }
 
 
-    if (startDate && endDate && selectedLand && ulivetiRegion) {
+    if (startDate && endDate && selectedLands && ulivetiRegion) {
       //Calculate function
       if(graphTypeSelector.getValue() === 'differentLands' ){
-         addGraphs(startDate, endDate, selectedLand, ulivetiRegion);  // I takes the last land selected
+         addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);  // I takes the last land selected
+      }else if(graphTypeSelector.getValue() === 'sameLand'){
+        selectedLand = selectedLands[0];
+        addGraphs2(startDate, endDate, selectedLand, ulivetiRegion);
       }else{
-        addGraphs2(startDate, endDate, selectedLands, ulivetiRegion);
+        addGraphs2(startDate, endDate, selectedLand, ulivetiRegion);
       }
 
       splitPanel.setSecondPanel(chartPanel),
@@ -3664,6 +3654,7 @@ var graphButton = ui.Button({
 
 });
 
+graphButton.setDisabled(true);
 // Create a horizontal panel for checkboxes
 var buttonsPanel = ui.Panel({
   widgets: [runButton, graphButton],
