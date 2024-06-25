@@ -2468,23 +2468,39 @@ var logo = ee.Image(image2).visualize({
     min: 0,
     max: 255
     });
+
+// Create a thumbnail of the visualized image
 var thumb = ui.Thumbnail({
-    image: logo,
-    params: {
-        dimensions: '642x291',
-        format: 'png'
-        },
-    style: {height: '127px', width: '280px',padding :'0'}
-    });
-    
-var toolPanel = ui.Panel(thumb, 'flow', {width: '300px'});
+  image: logo,
+  params: {
+    dimensions: '642x291',
+    format: 'png'
+  },
+  style: {
+    height: '127px',
+    width: '280px',
+    padding: '0',
+    margin: '0 auto' // Center the thumbnail within its container
+  }
+});
+
+// Create a panel and add the thumbnail to it, centering the thumbnail
+var toolPanel = ui.Panel({
+  widgets: [thumb],
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: {
+    width: '400px',
+    textAlign: 'center', // Center the thumbnail
+    padding: '10px' // Optional: add some padding around the thumbnail
+  }
+});
 
 
 
 
 
 
-var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
+//var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
 
 // =============================================================================
 // Label to display error messages
@@ -3824,7 +3840,6 @@ var controlPanel = ui.Panel({
   widgets: [
     closeButton,
     toolPanel,
-    projectName, 
     data_T, 
     datePanel1, 
     datePanel2, 
