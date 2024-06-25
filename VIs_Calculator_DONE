@@ -2266,7 +2266,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };//USED
 var styleDatWiget = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };//USED
 // Label style
-var titleWebApp = { fontSize: '22px', fontWeight: 'bold', backgroundColor: "#3b5703", color: "#ffffff", textAlign: 'center', margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
+var titleWebApp = { fontSize: '24px', fontWeight: 'bold', backgroundColor: "#ffffff", color: "#3b5703", textAlign: 'center', margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
 // Date style
 var dateStyle = { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' };
 // ROI style
@@ -2496,7 +2496,7 @@ var yearSelector = ui.Select({
 var datePanel1 = ui.Panel({
   widgets: [yearLabel, yearSelector, errorMessageDate],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
-  style: { position: 'top-center', padding: '10px' }
+  style: { position: 'top-center', padding: '10px', shown: false}
 });
 
 
@@ -2578,7 +2578,7 @@ var endDateTextbox = ui.Textbox({
 var datePanel2 = ui.Panel({
   widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
-  style: { position: 'top-center', padding: '10px', shown: false }
+  style: { position: 'top-center', padding: '10px', shown: true }
 });
 
 
@@ -2597,7 +2597,7 @@ var type_T = ui.Panel({
 var dateTypeSelector = ui.Select({
   items: ['YYYY', 'YYYY-MM-DD'],
   placeholder: 'Select',
-  value: 'YYYY',  //Default value
+  value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
     print('Date Type: ', value);
     if (value === 'YYYY') {
