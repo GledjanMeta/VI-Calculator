@@ -2257,7 +2257,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
     geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//                                                   VERSION 24/06/2024 15:00                                                            \\
+//                                                   VERSION 25/06/2024 15:00                                                            \\
 
 //==============================================================================
 // STYLE Section
@@ -2459,6 +2459,8 @@ var closeButton = ui.Button({
       openButton.style().set('shown', true);
   }
 });
+
+
 
 var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
 
@@ -3798,7 +3800,7 @@ var endLine_T = ui.Panel({
 
 var controlPanel = ui.Panel({
   widgets: [
-    closeButton, 
+    closeButton,
     projectName, 
     data_T, 
     datePanel1, 
