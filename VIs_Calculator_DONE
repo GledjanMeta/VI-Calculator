@@ -2943,7 +2943,6 @@ var graphTypeSelector = ui.Select({
   placeholder: 'Select the type of graph',
   value: null,
   onChange: function (value) {
-    
     if(value === 'differentLands'){
      returnButton.setDisabled(true);
      drawingTools.setDrawModes(['point', 'polygon']);
