@@ -2255,7 +2255,9 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
-    geometry = /* color: #d63000 */ee.FeatureCollection([]);
+    geometry = /* color: #d63000 */ee.FeatureCollection([]),
+    image = ee.Image("projects/tree-progression-drying-data/assets/LogoTIFF2555"),
+    image2 = ee.Image("projects/tree-progression-drying-data/assets/LogoApp");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                   VERSION 25/06/2024 15:00                                                            \\
 
@@ -2459,6 +2461,26 @@ var closeButton = ui.Button({
       openButton.style().set('shown', true);
   }
 });
+
+// Logo
+var logo = ee.Image(image2).visualize({
+    bands:  ['b1', 'b2', 'b3'],
+    min: 0,
+    max: 255
+    });
+var thumb = ui.Thumbnail({
+    image: logo,
+    params: {
+        dimensions: '642x291',
+        format: 'png'
+        },
+    style: {height: '127px', width: '280px',padding :'0'}
+    });
+    
+var toolPanel = ui.Panel(thumb, 'flow', {width: '300px'});
+
+
+
 
 
 
@@ -3801,6 +3823,7 @@ var endLine_T = ui.Panel({
 var controlPanel = ui.Panel({
   widgets: [
     closeButton,
+    toolPanel,
     projectName, 
     data_T, 
     datePanel1, 
