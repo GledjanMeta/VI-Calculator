@@ -2937,19 +2937,21 @@ var graph_T = ui.Panel({
 var graphTypeSelector = ui.Select({
   items: [
     { label: "1.Default", value: 'default' },
-    { label: "2.Chosen VI in different lands", value: 'differentLands' },
-    { label: "2.VIs in the same land", value: 'sameLand' },
+    { label: "2.Same Region ", value: 'sameLand' },
+    { label: "3.Different Regions", value: 'differentLands' },
+
   ],
   placeholder: 'Select the type of graph',
   value: null,
   onChange: function (value) {
-    if(value === 'differentLands'){
+    
+    if(value === 'sameLand' || value === 'differentLands' ){
      returnButton.setDisabled(true);
      drawingTools.setDrawModes(['point', 'polygon']);
      buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
       drawEditPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false),
-      graphTypeSelector.setDisabled(true);
+      //graphTypeSelector.setDisabled(true);
      map.add(title); 
     }
   
@@ -3009,17 +3011,19 @@ function handlePoint(geom, isPoint) {
   var coords = pointGeometry.coordinates().getInfo();
 
   // Create a dictionary to hold the region names and their containment results
-  var containmentResults = ee.Dictionary.fromLists(
+  var containmentResults = ee.Dictionary.fromLists(   
     regions.map(function (reg) { return reg.name; }),
     regions.map(function (reg) { return reg.polygon.contains(pointGeometry); })
   );
 
+  print(containmentResults);
   // Evaluate all containment results in a single pass
   containmentResults.evaluate(function (results) {
+    
     var isPointWithinAnyRegion = false;
-
     for (var regionName in results) {
-      if (results[regionName]) {
+     
+      if (results[regionName]) {  //  This is evaluated in True
 
         //region_of_Interest = geom;
         isPointWithinAnyRegion = true;
@@ -3049,13 +3053,21 @@ function handlePoint(geom, isPoint) {
           selectedLand = geom;
           selectedLands.push(geom);
           
-          if (graphTypeSelector.getValue() !== 'differentLands' || selectedLands.length >= 2) {
+          if (graphTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
-          } else {
+          } else if(graphTypeSelector.getValue() === 'sameLand' && selectedLands.length === 1 ) {
+              graphButton.setDisabled(false);
+              returnButton.setDisabled(false);
+          } else if(graphTypeSelector.getValue() === 'default'){
+              graphButton.setDisabled(false);
+              returnButton.setDisabled(false);
+          }else{
               graphButton.setDisabled(true);
               returnButton.setDisabled(true);
           }
+          
+          
           
         }
 
@@ -3063,6 +3075,7 @@ function handlePoint(geom, isPoint) {
        // print(ulivetiRegion.first());
         break;
       }
+      
     }
     if (!isPointWithinAnyRegion) {
       var geomType = isPoint ? 'Point' : 'Polygon';
