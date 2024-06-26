@@ -2260,6 +2260,14 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                   VERSION 25/06/2024 15:00                                                            \\
 
+//Clear the default Map
+ui.root.clear();
+// Ridefinition of a new the Map
+var map = ui.Map();
+//Bootstartp
+var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
+var debug = ui.url.get('debug', true);
+
 //==============================================================================
 // STYLE Section
 //==============================================================================
@@ -2307,13 +2315,6 @@ var visParams = {
 
 
 
-//Clear the default Map
-ui.root.clear();
-// Ridefinition of a new the Map
-var map = ui.Map();
-//Bootstartp
-var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
-var debug = ui.url.get('debug', true);
 
 
 //==============================================================================
