@@ -3,10 +3,7 @@ var gadm = ee.FeatureCollection("FAO/GAUL/2015/level1"),
     gadm2 = ee.FeatureCollection("FAO/GAUL/2015/level2"),
     geometry = /* color: #98ff00 */ee.Geometry.MultiPoint(),
     urbanCenters = ee.FeatureCollection("JRC/GHSL/P2016/SMOD_POP_GLOBE_V1"),
-    gaul = ee.FeatureCollection("FAO/GAUL/2015/level2"),
-    gaul2 = ee.FeatureCollection("FAO/GAUL/2015/level2"),
-    gaul3 = ee.FeatureCollection("FAO/GAUL/2015/level2"),
-    gaul4 = ee.FeatureCollection("FAO/GAUL/2015/level2");
+    gaul = ee.FeatureCollection("FAO/GAUL/2015/level2");
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 /*// Definisci il tuo poligono
 var polygon = ee.Geometry.Polygon([
@@ -92,8 +89,6 @@ Map.addLayer(comuni_intersect, {color: 'red'}, 'Comuni intersect');
    [17.125, 40.825]]
 ]);
 */
-// Carica il dataset dei confini amministrativi di GAUL livello 2 (comuni)
-var gaul = gaul4;
 
 // Filtra il dataset per ottenere solo i comuni nella regione Puglia in Italia
 var puglia = gaul.filter(ee.Filter.and(
