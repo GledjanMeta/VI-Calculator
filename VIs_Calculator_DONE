@@ -3196,8 +3196,83 @@ var legend = ui.Panel({
 var isFirstExecution = true;
 // Var which will conatin the mask layer 
 var layer;
-// Function that adds the Index layer
-function addIndexLayer(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
+
+// Function that adds the Index Mask layer to all the lands
+function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
+  
+  // Clear previous layers and legends if it's not the first execution
+  if (!isFirstExecution) {
+    map.clear(); // Clear all layers from the map
+    legend.clear(); // Clear the legend
+  }
+  var index = visParams[selectedIndex];
+ //Get Year
+  var year = startDate.split('-')[0];
+
+  // Loop through each selected land area
+  selectedLands.forEach(function(selectedLand, landCounter) {
+    // Filter the image collection for the selected land area and time range
+    var img = L2_A.filterBounds(selectedLand)
+      .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+      .filterDate(startDate, endDate)
+      .select(['B2', 'B3', 'B4', 'B8', 'B11'])
+      .map(vegetationIndices)
+      .select(selectedIndex)
+      .map(function (image) { return image.clip(selectedLand); })
+      .mean()
+      .clip(ulivetiRegion);
+
+    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+    map.add(layer);
+
+
+   
+  });
+
+  //---------------  Create the Legend for the selected Index -----------------\\
+
+  // Variable which conatins the title of the Legend
+  var legendTitle = ui.Label({
+    value: "Legend " + selectedIndex,
+    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
+  });
+  var colorBar = ui.Thumbnail({
+    image: ee.Image.pixelLonLat().select(0),
+    params: {
+      bbox: [0, 0, 1, 0.1],
+      dimensions: '300x10',
+      format: 'png',
+      min: 0,
+      max: 1,
+      palette: index.palette
+    },
+    style: { stretch: 'horizontal', margin: '0 8px' }
+  });
+  var legendLabels = ui.Panel({
+    widgets: [
+      ui.Label(index.min.toString(), { margin: '4px 8px' }),
+      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(index.max.toString(), { margin: '4px 8px' })
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+
+  // Add the properties in the legend panel called legend
+  legend.add(legendTitle);
+  legend.add(colorBar);
+  legend.add(legendLabels);
+  map.add(legend);
+  isFirstExecution = false;
+}
+
+
+
+// Function that adds the Index Mask layer to a single land
+function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
 
   map.centerObject(selectedLand, 10);
   var index = visParams[selectedIndex];
@@ -3273,6 +3348,8 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLand, ulivetiR
   isFirstExecution = false;
 
 }
+
+
 
 
 
@@ -3421,12 +3498,13 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
     });
 
 
-
-
   // Add the chart to the panel
   chartPanel.add(chart1);
 
 }
+
+
+
 
 
 // Function to indicate how VIs change over tim in a choosen Land
@@ -3692,7 +3770,18 @@ var runButton = ui.Button({
 
       print('Adding Mask...')
       //ADD MASK
-      addIndexLayer(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
+      
+      if(graphTypeSelector.getValue() === 'differentLands' ){
+         addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);
+      }else if(graphTypeSelector.getValue() === 'sameLand'){
+        selectedLand = selectedLands[0];
+        addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
+      }else{
+        addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
+      }
+      
+      
+    
       chartPanel.style().set('shown', false),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate.setValue('');
