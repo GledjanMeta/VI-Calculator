@@ -2251,12 +2251,12 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.269556594517297, 40.64510426121669],
           [17.15258832931376, 40.615433523271726],
           [16.983055860037105, 40.56114687924574]]]),
+    logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
     ROI = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
-    geometry = /* color: #d63000 */ee.FeatureCollection([]),
-    logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp");
+    geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                   VERSION 25/06/2024 15:00                                                            \\
 
