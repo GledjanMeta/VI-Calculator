@@ -3425,8 +3425,8 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
         scale: 100
       }).get(selectedIndex);
 
-      return ee.Feature(null, {
-        'date': ee.Date(image.get('system:time_start')).format('MMM'), // Format date to show only month
+      return ee.Feature(null, { 
+        'date': ee.Date(image.get('system:time_start')).format('YYYY-MMM'), // Format date to show only month
         'mean': mean,
         'land': 'Land ' + (landCounter + 1)
       });
@@ -3434,6 +3434,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
 
     return timeSeries;
   }
+  
 
   // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
   var combinedTimeSeries = ee.FeatureCollection(
@@ -3452,7 +3453,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
     seriesProperty: 'land'
   }).setChartType('LineChart')
      .setOptions({
-      title: 'Vegetation Indices Over Time - ' + year, // Include year in the title
+      title: 'Vegetation Indices Over Time', // Include year in the title
       titleTextStyle: {
         fontSize: 24, // Increase title font size
         bold: true,
@@ -3461,7 +3462,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
       },
       hAxis: {
         title: 'Month',
-        format: 'MMM', // Display only the month on the x-axis
+        format: 'YYYY-MMM', // Display only the month on the x-axis
         titleTextStyle: {
           italic: false,
           color: 'black'
