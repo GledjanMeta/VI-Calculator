@@ -3426,7 +3426,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
       }).get(selectedIndex);
 
       return ee.Feature(null, { 
-        'date': ee.Date(image.get('system:time_start')).format('YYYY-MMM'), // Format date to show only month
+        'date': ee.Date(image.get('system:time_start')).format('MMM-YYYY'), // Format date to show only month
         'mean': mean,
         'land': 'Land ' + (landCounter + 1)
       });
@@ -3462,7 +3462,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
       },
       hAxis: {
         title: 'Month',
-        format: 'YYYY-MMM', // Display only the month on the x-axis
+        format: 'MMM-YYYY', // Display only the month on the x-axis
         titleTextStyle: {
           italic: false,
           color: 'black'
