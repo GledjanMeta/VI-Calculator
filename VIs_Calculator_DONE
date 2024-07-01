@@ -3345,7 +3345,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   // Add download button
     var downloadButton = ui.Button({
       label: 'Download ' + selectedIndex + ' RGB',
-      value: "⇓",
+      //value: "⇓",
       onClick: function() {
         // Export the image to Google Drive
         Export.image.toDrive({
@@ -3363,8 +3363,8 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     });
 
 
-  // Add download button to legend panel
-  legend.add(downloadButton);
+  // Add download button to download VIs panel
+  downloadVI.add(downloadButton)
   
   map.add(layer);
   map.add(legend);
@@ -3377,7 +3377,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 var downloadVI = ui.Panel({
   layout: ui.Panel.Layout.flow("horizontal"),
   style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
-  widgets: [ui.Label('download vegetation index map', { backgroundColor: "#eceaea", color: '#615b58', width: '270px' }), downloadButton]
+  widgets: [ui.Label('download vegetation index map', { backgroundColor: "#eceaea", color: '#615b58', width: '270px' })]
 });
 
 
