@@ -3344,8 +3344,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   
   // Add download button
     var downloadButton = ui.Button({
-      label: 'Download ' + selectedIndex + ' RGB',
-      //value: "⇓",
+      label: '⇓ ' + selectedIndex,
       onClick: function() {
         // Export the image to Google Drive
         Export.image.toDrive({
@@ -3809,6 +3808,8 @@ var runButton = ui.Button({
         downloadVI.style().set('shown', true),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate.setValue('');
+      
+      runButton.setDisabled(true);
     } else {
       errorMessageIndex.setValue('You must select ');
       errorMessageDate.setValue('You must select ');
