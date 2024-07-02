@@ -3288,6 +3288,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 
   // Check if the download button is already in the panel
   if (downloadVI.widgets().contains(downloadButton)) {
+    //remove button
      downloadVI.remove(downloadButton);
   }
   
@@ -3825,7 +3826,7 @@ var runButton = ui.Button({
       if(graphTypeSelector.getValue() === 'differentLands' ){
          addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);
       }else if(graphTypeSelector.getValue() === 'sameLand'){
-        selectedLand = selectedLands[0];
+        selectedLand = selectedLands[0]; //select the first land by default
         addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
       }else{
         addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
