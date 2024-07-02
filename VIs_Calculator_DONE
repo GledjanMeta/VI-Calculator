@@ -2273,9 +2273,14 @@ var debug = ui.url.get('debug', true);
 //==============================================================================
 // Rights style
 var rightStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };//USED
+
 // Widget style
 var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };//USED
 var styleDatWiget = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };//USED
+
+// Download Panel style
+var downloadPanelStyle = { fontSize: '15px', textAlign: 'center',fontWeight: 'bold', color: "#ffffff", backgroundColor: "#3b5703", margin: '15px 8px 8px 8px' };//USED
+
 // Label style
 var titleWebApp = { fontSize: '24px', fontWeight: 'bold', backgroundColor: "#ffffff", color: "#3b5703", textAlign: 'center', margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
 // Date style
@@ -2764,6 +2769,9 @@ var indexSelector = ui.Select({
   value: null,
   onChange: function (selectedIndex) {
     runButton.setDisabled(false);
+    if (controlPanel.widgets().contains(animationButton)) {
+      controlPanel.remove(animationButton);
+    }
     print('Selected index: ', selectedIndex);
   },
   style: { width: '300px', padding: '0px' }
@@ -2979,7 +2987,7 @@ var graphTypeSelector = ui.Select({
     if(value === 'sameLand' || value === 'differentLands' ){
      returnButton.setDisabled(true);
      drawingTools.setDrawModes(['point', 'polygon']);
-     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+     //buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
       drawEditPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false),
       //graphTypeSelector.setDisabled(true);
@@ -3355,14 +3363,15 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
           image: img.visualize(index).clip(ulivetiRegion),
           description: selectedIndex + '_RGB',
           scale: 10,
-          region: ulivetiRegion.bounds(),
+          region: selectedLand,
           maxPixels: 1e13
         });
       },
       style: {
-        margin: '10px 0',
+        margin: '10px 5px 10px 90px',
+        fontWeight: 'bold',
         fontSize: '14px',
-        color: "#ffffff"
+        color: "#ff0000"
       }
     });
 
@@ -3380,9 +3389,11 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 //Download pannel
 var downloadVI = ui.Panel({
   layout: ui.Panel.Layout.flow("horizontal"),
-  style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
-  widgets: [ui.Label('download vegetation index map', { width: '25%', backgroundColor: "#eceaea", color: '#615b58'})]
+  style: { backgroundColor: "#3b5703", position: 'top-center', shown: false },
+  widgets: [ui.Label('Download Vegetation index MAP ', downloadPanelStyle)]
 });
+
+
 
 
 
