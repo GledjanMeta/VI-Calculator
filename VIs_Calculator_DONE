@@ -3286,6 +3286,11 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   map.centerObject(selectedLand, 10);
   var index = visParams[selectedIndex];
 
+  // Check if the download button is already in the panel
+  if (downloadVI.widgets().contains(downloadButton)) {
+     downloadVI.remove(downloadButton);
+  }
+  
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
     print('Clear');
@@ -3354,9 +3359,6 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   //Add
   layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   
-  if (downloadVI.widgets().contains(downloadButton)) {
-     downloadVI.remove(downloadButton);
-  }
   
   // Add download button
     var downloadButton = ui.Button({
