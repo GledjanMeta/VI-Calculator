@@ -3286,11 +3286,13 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   map.centerObject(selectedLand, 10);
   var index = visParams[selectedIndex];
 
-  // Check if the download button is already in the panel
-  if (downloadVI.widgets().contains(downloadButton)) {
-    //remove button
-     downloadVI.remove(downloadButton);
-  }
+  // Check if the download button is already in the panel  LEAVE IT IN ORDER TO BE ABLE TO DOWNLOAD the calcualted VIs  CHECK THE REGION???
+  //if (downloadVI.widgets().contains(downloadButton)) {
+  //remove button
+  //   downloadVI.remove(downloadButton);
+  //}
+  
+  
   
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
