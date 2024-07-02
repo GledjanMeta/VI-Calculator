@@ -3381,7 +3381,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 var downloadVI = ui.Panel({
   layout: ui.Panel.Layout.flow("horizontal"),
   style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
-  widgets: [ui.Label('download vegetation index map', { backgroundColor: "#eceaea", color: '#615b58', width: '270px' })]
+  widgets: [ui.Label('download vegetation index map', { width: '25%', backgroundColor: "#eceaea", color: '#615b58'})]
 });
 
 
