@@ -3368,7 +3368,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
         });
       },
       style: {
-        margin: '10px 5px 10px 90px',
+        margin: '10px 5px 10px 100px',
         fontWeight: 'bold',
         fontSize: '14px',
         color: "#ff0000"
