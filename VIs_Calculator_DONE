@@ -2258,7 +2258,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
     geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//                                   VERSION 01/07/2024 15:00                                                            \\
+//                                   VERSION 02/07/2024 15:00                                                            \\
 
 //Clear the default Map
 ui.root.clear();
@@ -2271,6 +2271,8 @@ var debug = ui.url.get('debug', true);
 //==============================================================================
 // STYLE Section
 //==============================================================================
+// Rights
+var rightStyle = { fontSize: '5px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };//USED
 // Widget style
 var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };//USED
 var styleDatWiget = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };//USED
@@ -2497,7 +2499,7 @@ var toolPanel = ui.Panel({
 });
 
 
-//var projectName = ui.Label({ value: ' VEGETATION INDICES ', style: titleWebApp });
+var projectRights = ui.Label({ value: '© 2024 META Gledjan. All rights reserved. ', style: rightStyle });
 
 // =============================================================================
 // Label to display error messages
@@ -3950,6 +3952,7 @@ var endLine_T = ui.Panel({
 var controlPanel = ui.Panel({
   widgets: [
     closeButton,
+    projectRights,
     toolPanel,
     data_T, 
     datePanel1, 
