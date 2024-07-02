@@ -2271,8 +2271,8 @@ var debug = ui.url.get('debug', true);
 //==============================================================================
 // STYLE Section
 //==============================================================================
-// Rights
-var rightStyle = { fontSize: '5px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };//USED
+// Rights style
+var rightStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };//USED
 // Widget style
 var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };//USED
 var styleDatWiget = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };//USED
@@ -2498,8 +2498,9 @@ var toolPanel = ui.Panel({
   }
 });
 
-
-var projectRights = ui.Label({ value: '© 2024 META Gledjan. All rights reserved. ', style: rightStyle });
+// =============================================================================
+// Rights
+var projectRights = ui.Label({ value: 'All rights reserved © 2024 META Gledjan.', style: rightStyle });
 
 // =============================================================================
 // Label to display error messages
@@ -2560,6 +2561,7 @@ function isValidDateFormat(dateString) {
 
 var isUpdating = false;
 
+// Start Date BOX
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
@@ -2586,9 +2588,7 @@ var startDateTextbox = ui.Textbox({
   },
   style: { width: '300px', padding: '0px' }
 });
-
-
-
+// End Date BOX
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
@@ -2737,9 +2737,7 @@ var explained_VI = ui.Panel({
 });
 
 
-
 // =============================================================================
-
 // Label
 var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
 
@@ -2770,8 +2768,6 @@ var indexSelector = ui.Select({
   },
   style: { width: '300px', padding: '0px' }
 });
-
-
 
 
 // HELP Button
@@ -2816,6 +2812,7 @@ explained_VI.add(CloseButtonExplainedIndices);
 // =============================================================================
 var ulivetiRegion;  // Variable which contains the selected olive groves region
 var selectedLand;
+
 // Create checkboxes  OG = OLIVE GROVES = ULIVETI
 var checkboxNord = ui.Checkbox({ label: 'OG North', value: false, style: checkboxStyle });
 var checkboxCentrale = ui.Checkbox({ label: 'OG Central', value: false, style: checkboxStyle });
@@ -2960,11 +2957,6 @@ var roiButtonsPanel = ui.Panel({
 
 
 
-
-
-
-
-
 var graph_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: styleDatWiget,    // border: '0.5px solid #000000' 
@@ -3015,6 +3007,9 @@ var graphTypePanel = ui.Panel({
 // =============================================================================
 // END LEFT Panel Section
 // =============================================================================
+
+
+
 
 
 
@@ -3156,6 +3151,9 @@ drawingTools.onDraw(function (event) {
 // =============================================================================
 
 
+
+
+
 // =============================================================================
 // MAP Section
 // =============================================================================
@@ -3199,6 +3197,7 @@ var isFirstExecution = true;
 // Var which will conatin the mask layer 
 var layer;
 
+
 // Function that adds the Index Mask layer to all the lands
 function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
   
@@ -3230,6 +3229,7 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
 
    
   });
+
 
   //---------------  Create the Legend for the selected Index -----------------\\
 
@@ -3271,6 +3271,7 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
   isFirstExecution = false;
 }
 
+
 // Function that adds the Index Mask layer to a single land
 function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
 
@@ -3298,6 +3299,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     .map(function (image) { return image.clip(selectedLand); })
     .mean()
     .clip(ulivetiRegion);
+
 
 
   //Get Year
@@ -3359,7 +3361,8 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
       },
       style: {
         margin: '10px 0',
-        fontSize: '14px'
+        fontSize: '14px',
+        color: "#ffffff"
       }
     });
 
@@ -3380,6 +3383,7 @@ var downloadVI = ui.Panel({
   style: { backgroundColor: "#eceaea", position: 'top-center', shown: false },
   widgets: [ui.Label('download vegetation index map', { backgroundColor: "#eceaea", color: '#615b58', width: '270px' })]
 });
+
 
 
 // -----------------------------------------------------------------------------
@@ -3426,6 +3430,7 @@ var splitPanel = ui.SplitPanel({
 // Insert the chartPanel and resize button into the ui.root
 //ui.root.insert(5, splitPanel);  //static
 ui.root.add(splitPanel);
+
 
 
 // Function to add a specific layer to the map based on the chosen index
@@ -3728,6 +3733,8 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 // -----------------------------------------------------------------------------
 
 
+
+
 // =============================================================================
 //  RUN BUTTONS
 // =============================================================================
@@ -3880,6 +3887,7 @@ var buttonsPanel = ui.Panel({
 });
 
 
+
 // =============================================================================
 //  END RUN BUTTONS
 // =============================================================================
@@ -3952,8 +3960,8 @@ var endLine_T = ui.Panel({
 var controlPanel = ui.Panel({
   widgets: [
     closeButton,
-    projectRights,
     toolPanel,
+    projectRights,
     data_T, 
     datePanel1, 
     datePanel2, 
@@ -3994,6 +4002,26 @@ openButton.style().set('shown', false);  //Default
 map.add(site_puglia);
 //map.setOptions('Hybrid');   //Makes the Map Satellite mode
 map.setOptions('TERRAIN');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // -----------------------------------------------------------------------------
@@ -4078,7 +4106,6 @@ function generateGIF(region, startDate, endDate, palette, index) {
   return rgbVis.getVideoThumbURL(gifParams);
 
 }
-
 
 // -----------------------------------------------------------------------------
 // END Animation
