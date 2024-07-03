@@ -1800,11 +1800,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
-    Puglia_North = 
-    /* color: #ffaf00 */
-    /* shown: false */
-    /* locked: true */
-    ee.Geometry.Polygon(
+    Puglia_North = /* color: #40968e */ee.Geometry.Polygon(
         [[[15.877294325045792, 41.178453811141615],
           [15.99700077807125, 41.30632779721474],
           [16.0876379851025, 41.40477155840121],
