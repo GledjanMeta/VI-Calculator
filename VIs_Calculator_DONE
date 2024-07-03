@@ -2299,24 +2299,24 @@ var closeButtonStyle = { fontSize: '26px', position: 'top-left', color: '#000000
 var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' }
 //Defined visualization parameters with color palettes
 var visParams = {
-  RVI: { min: 0, max: 10, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  NDVI: { min: 0, max: 1, palette: ['#F1B555', '#FF4500', '#99B718', '#023B01'] },
-  NDRE: { min: -1, max: 1, palette: ['#0096FF','#F1B555', '#FF4500', '#99B718', '#023B01'] },
-  GNDVI: { min: 0, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  NDGRI: { min: -1, max: 1, palette: ['#fff5f0', '#fcbba1', '#fb6a4a', '#cb181d', '#67000d'] },
-  TVI: { min: 0, max: 40, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
-  MTVI: { min: -0.5, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  SAVI: { min: 0, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  OSAVI: { min: -0.5, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  SAVI2: { min: -1, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  MSAVI: { min: 0, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  EVI: { min: 0, max: 1, palette: ['#fff7ec', '#fdd49e', '#fc8d59', '#d7301f', '#7f0000'] },
-  EVI2: { min: 0, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  GDVI: { min: -1, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
+  RVI: { min: 0, max: 30, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
+  NDVI: { min: 0, max: 1, palette: ['#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  NDRE: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  GNDVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  NDGRI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  TVI: { min: 0, max: 60, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
+  MTVI: { min: -0.5, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  SAVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  OSAVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  SAVI2: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  MSAVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  EVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  EVI2: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
+  GDVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
   LSWI: { min: -1, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  NDWI: { min: -0.5, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
-  GCI: { min: 0, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  RECI: { min: 0, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] }
+  NDWI: { min: -1, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
+  GCI: { min: 0, max: 10, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
+  RECI: { min: 0, max: 10, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] }
 };
 
 
