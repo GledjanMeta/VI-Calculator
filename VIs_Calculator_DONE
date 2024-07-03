@@ -2800,7 +2800,7 @@ var indexSelector = ui.Select({
     { label: "15.LSWI", value: 'LSWI' },
     { label: "16.NDWI", value: 'NDWI' },
     { label: "17.GCI", value: 'GCI' },
-    { label: "18.RECI", value: 'RECI' }
+    { label: "18.RECI", value: 'RECI' }   
   ],
   placeholder: 'Select an index',
   value: null,
@@ -3261,7 +3261,7 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
     var img = L2_A.filterBounds(selectedLand)
       .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
       .filterDate(startDate, endDate)
-      .select(['B2', 'B3', 'B4', 'B8', 'B11'])
+      .select(['B2', 'B3', 'B4','B5', 'B8', 'B11'])
       .map(vegetationIndices)
       .select(selectedIndex)
       .map(function (image) { return image.clip(selectedLand); })
@@ -3346,7 +3346,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   var img = L2_A.filterBounds(selectedLand)
     .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
     .filterDate(startDate, endDate)
-    .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
+    .select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11'])    // Select only the bands of interest
     .map(vegetationIndices)
     .select(selectedIndex)
     .map(function (image) { return image.clip(selectedLand); })
@@ -3503,7 +3503,7 @@ function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegi
     var img = L2_A.filterBounds(selectedLand)
       .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
       .filterDate(startDate, endDate)
-      .select(['B2', 'B3', 'B4', 'B8', 'B11'])
+      .select(['B2', 'B3', 'B4','B5', 'B8', 'B11'])
       .map(vegetationIndices)
       .select(selectedIndex)
       .map(function (image) { return image.clip(ulivetiRegion); });
@@ -3609,13 +3609,13 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
   }*/
 
   // Select only the calculated indices for display
-  var indices = ['RVI', 'NDVI', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI'];
+  var indices = ['RVI', 'NDVI','NDRE', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI','GCI', 'RECI'];
 
   // Filter the image collection
   var img = L2_A.filterBounds(selectedLand)
     .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
     .filterDate(startDate, endDate)
-    .select(['B2', 'B3', 'B4', 'B8', 'B11'])    // Select only the bands of interest
+    .select(['B2', 'B3', 'B4', 'B5','B8', 'B11'])    // Select only the bands of interest
     .map(vegetationIndices)
     .select(indices)
     .map(function (image) { return image.clip(ulivetiRegion); });  // per ogni immagine clippa solo i pezzi del territorio che ci interessano
@@ -3630,7 +3630,7 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
   //*********************************** CHART 1 *********************************
   // Create CHART
   var chart2 = ui.Chart.image.series({
-    imageCollection: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
+    imageCollection: img.select(['NDVI','NDRE', 'GNDVI', 'NDGRI', 'NDWI']),
     region: selectedLand,
     reducer: ee.Reducer.mean(),
     scale: 100,                // Adjust scale as needed
