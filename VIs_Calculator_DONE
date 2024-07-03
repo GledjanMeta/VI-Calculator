@@ -4074,6 +4074,9 @@ map.setOptions('TERRAIN');
 // -----------------------------------------------------------------------------
 
 /*
+  I dati 'MODIS/061/MOD13A2' fa parte del catalogo di dati satellitari forniti dal Moderate Resolution Imaging 
+  Spectroradiometer (MODIS), che è uno strumento a bordo dei satelliti Terra e Aqua della NASA.
+  
   The function `generateGIF` creates an animated GIF showing the median NDVI (Normalized Difference Vegetation Index) 
   for a specified region over a given time period. It performs the following steps:
   
