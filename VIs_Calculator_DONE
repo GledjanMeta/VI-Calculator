@@ -2321,7 +2321,7 @@ var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' }
 
 var visParams = {
   RVI: { min: 0, max: 30, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  NDVI: { min: -1, max: 1, palette: ['#F1B555', '#FF4500', '#99B718', '#023B01'] },
+  NDVI: { min: 0, max: 1, palette: ['#F1B555', '#FF4500', '#99B718', '#023B01'] },
   NDRE: { min: -1, max: 1, palette: ['#0000FF', '#0096FF', '#F1B555', '#FF4500', '#99B718', '#023B01'] },
   GNDVI: { min: -1, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
   NDGRI: { min: -1, max: 1, palette: ['#67000d', '#cb181d', '#fb6a4a', '#fcbba1', '#fff5f0'] },
