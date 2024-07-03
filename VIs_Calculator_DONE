@@ -2360,7 +2360,6 @@ var vegetationIndices = function (img) {
   // Normalized Difference Green/Red Index (NDGRI)
   var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
 
-
   // Transformed Vegetation Index (TVI)
   var TVI = img.expression('sqrt(NDVI+0.5)', {
     'NDVI': NDVI // Use the previously calculated NDVI
@@ -2977,6 +2976,8 @@ var chooseButton = ui.Button({
   label: 'SELECT ROI',
   onClick: function () {
     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+      graphTypeSelector.setValue('default', true),
+      graphTypeSelector.setDisabled(true),
       checkboxPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false);
   },
@@ -3033,13 +3034,12 @@ var graphTypeSelector = ui.Select({
       //graphTypeSelector.setDisabled(true);
      map.add(title); 
     }
-  
     print('Selected type of Graph: ', value);
   },
   style: { width: '65%', padding: '0px 10px' }
 });
 
-
+     
 
 
 
@@ -3806,11 +3806,12 @@ var returnButton = ui.Button({
   onClick: function () {
     checkboxPanel.style().set('shown', false),
       roiButtonsPanel.style().set('shown', true),
+      drawingTools.setDrawModes([]),
       buttonsPanel.remove(returnButton),
       drawEditPanel.style().set('shown', false),
-      drawingTools.setDrawModes([]),
-      graphTypeSelector.setDisabled(false),
       downloadVI.style().set('shown', false),
+      graphTypeSelector.setDisabled(false),
+      graphTypeSelector.setDisabled(false),
       clearAllMarkers();
     map.remove(title);
   },
