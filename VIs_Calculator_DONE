@@ -2397,6 +2397,8 @@ var vegetationIndices = function (img) {
     'B4': img.select('B4') // Red band
   }).rename('MSAVI');
 
+
+
   // Calculate the Enhanced Vegetation Index (EVI)
   var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))', {
     'B2': img.select('B2'),   // Blue band
@@ -2427,7 +2429,7 @@ var vegetationIndices = function (img) {
 
 
   // Calculate the Land Surface Water Index (LSWI)
-  var LSWI = img.normalizedDifference(['B8', 'B11']).rename('LSWI');  // B11 penetrates the smoke molecules 
+  var LSWI = img.normalizedDifference(['B8', 'B11']).rename('LSWI');  // B11 penetrates the smoke molecules  NDMI
 
   // Normalized Difference Water Index (NDWI)
   var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
