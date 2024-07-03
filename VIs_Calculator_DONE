@@ -2314,8 +2314,11 @@ var visParams = {
   EVI2: { min: 0, max: 1, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
   GDVI: { min: -1, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
   LSWI: { min: -1, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  NDWI: { min: -0.5, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] }
+  NDWI: { min: -0.5, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
+  GCI: { min: 0, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
+  RECI: { min: 0, max: 1, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] }
 };
+
 
 //==============================================================================
 // END STYLE Section
