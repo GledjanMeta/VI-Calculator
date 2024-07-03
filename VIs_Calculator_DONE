@@ -2301,6 +2301,7 @@ var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' }
 var visParams = {
   RVI: { min: 0, max: 10, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
   NDVI: { min: 0, max: 1, palette: ['#F1B555', '#FF4500', '#99B718', '#023B01'] },
+  NDRE: { min: -1, max: 1, palette: ['#0096FF','#F1B555', '#FF4500', '#99B718', '#023B01'] },
   GNDVI: { min: 0, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
   NDGRI: { min: -1, max: 1, palette: ['#fff5f0', '#fcbba1', '#fb6a4a', '#cb181d', '#67000d'] },
   TVI: { min: 0, max: 40, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
@@ -2346,6 +2347,9 @@ var vegetationIndices = function (img) {
 
   // Normalized Difference Vegetation Index (NDVI)
   var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
+
+  // Normalized Difference Red Edge (NDRE)
+  var NDRE = img.normalizedDifference(['B8', 'B5']).rename('NDRE');
 
   // Green Normalized Difference Vegetation Index (GNDVI)
   var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
@@ -2434,11 +2438,26 @@ var vegetationIndices = function (img) {
   // Normalized Difference Water Index (NDWI)
   var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
 
-
+  
+  // Green Chlorophyll Index
+  var GCI = img.expression('(B8/B3)-1', {
+    'B8': img.select('B8'), // NIR
+    'B3': img.select('B3')  // Green
+  }).rename('GCI');
+  
+  // Red Edge Chlorophyll Index
+  var RECI = img.expression('(B8/B4)-1', {
+    'B8': img.select('B8'), // NIR
+    'B4': img.select('B4')  // Red
+  }).rename('RECI');
+  
+  
+  
   // Return the image with all calculated indices added as bands
   return img
     .addBands(RVI)
     .addBands(NDVI)
+    .addBands(NDRE)
     .addBands(GNDVI)
     .addBands(NDGRI)
     .addBands(TVI)
@@ -2451,7 +2470,9 @@ var vegetationIndices = function (img) {
     .addBands(EVI2)
     .addBands(GDVI)
     .addBands(LSWI)
-    .addBands(NDWI);
+    .addBands(NDWI)
+    .addBands(GCI)
+    .addBands(RECI);
 };
 
 
@@ -2595,6 +2616,7 @@ var startDateTextbox = ui.Textbox({
   },
   style: { width: '300px', padding: '0px' }
 });
+
 // End Date BOX
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2690,55 +2712,65 @@ var explained_VI = ui.Panel({
     
     ui.Label({ value: '2. NDVI: Normalized Difference Vegetation Index ', style: vStyle }),
     ui.Label({ value: '-> NDVI = (NIR-RED)/(NIR+RED) ', style: { fontSize: '13px', color: '#727171' } }),
+
+    ui.Label({ value: '3. NDRE: Normalized Difference Red Edge ', style: vStyle }),
+    ui.Label({ value: '-> NDRE = (NIR-RED_EDGE1)/(NIR+RED_EDGE1) ', style: { fontSize: '13px', color: '#727171' } }),
     
-    ui.Label({ value: '3. GNDVI: Green Normalized Difference Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '4. GNDVI: Green Normalized Difference Vegetation Index  ', style: vStyle }),
     ui.Label({ value: '-> GNDVI = (NIR-GREEN)/(NIR+GREEN) ', style: { fontSize: '13px', color: '#727171' } }),
     
-    ui.Label({ value: '4. NDGRI: Normalized Difference Green-Red Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '5. NDGRI: Normalized Difference Green-Red Vegetation Index  ', style: vStyle }),
     ui.Label({ value: '-> NDGRI = (GREEN-RED)/(GREEN+RED) ', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '5. TVI: Triangular Vegetation Index ', style: vStyle }),
+    ui.Label({ value: '6. TVI: Triangular Vegetation Index ', style: vStyle }),
     ui.Label({ value: '-> TVI = √([(NIR-RED)/(NIR+RED)] + 0.5) ', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '6. MTVI: Modiﬁed triangular vegetation index   ', style: vStyle }),
+    ui.Label({ value: '7. MTVI: Modiﬁed triangular vegetation index   ', style: vStyle }),
     ui.Label({ value: '-> MTVI = 1 / (2[1.2(NIR-GREEN)-2.5(RED-GREEN)])   ', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '7. SAVI: Soil Adjusted Vegetation Index', style: vStyle }),
+    ui.Label({ value: '8. SAVI: Soil Adjusted Vegetation Index', style: vStyle }),
     ui.Label({ value: '-> SAVI = ((NIR-RED)/(NIR+RED+L))(1+L);   => default values: L=0.5', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '8. OSAVI: Optimized Soil Adjusted Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '9. OSAVI: Optimized Soil Adjusted Vegetation Index  ', style: vStyle }),
     ui.Label({ value: '-> OSAVI = (NIR-RED)/(NIR+RED+X);   => default values: X=0.16 ', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '9. SAVI2: Modified Soil Adjusted Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '10. SAVI2: Modified Soil Adjusted Vegetation Index  ', style: vStyle }),
     ui.Label({ value: '-> SAVI2 = NIR/(RED + b/a)', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '10. MSAVI: Modified Soil Adjusted Vegetation Index  ', style: vStyle}),
+    ui.Label({ value: '11. MSAVI: Modified Soil Adjusted Vegetation Index  ', style: vStyle}),
     ui.Label({ value: '->  MSAVI = ((2*NIR+1)-√((2*NIR+1)^2 - 8*(NIR-Red)))/2', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '11. EVI: Enhanced Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '12. EVI: Enhanced Vegetation Index  ', style: vStyle }),
     ui.Label({ value: '->  EVI = G*((NIR-RED)/(NIR+C1*RED-C2*BLUE+L));    => default values: G =2.5 C1=6.0; C2=7.5; L=1', style: { fontSize: '13px', color: '#727171' } }),
 
-    ui.Label({ value: '12. EVI2: Enhanced Vegetation Index 2 ', style: vStyle }),
+    ui.Label({ value: '13. EVI2: Enhanced Vegetation Index 2 ', style: vStyle }),
     ui.Label({ value: '->  EVI2 = G*((NIR - RED)/(NIR + C1*RED + L)); => default values: G = 2.5; C1=2.4; L=1  ', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '13. GDVI:  Generalized Difference Vegetation Index ', style: vStyle }),
+    ui.Label({ value: '14. GDVI:  Generalized Difference Vegetation Index ', style: vStyle }),
     ui.Label({ value: '->  GDVI = (SRVI-1)/(SRVI+1) = ((RED/NIR)-1)/((RED/NIR)+1)', style: { fontSize: '13px', color: '#727171' } }),
     
     
-    ui.Label({ value: '14. LSWI: Land Surface Water Index ', style: vStyle }),
+    ui.Label({ value: '15. LSWI: Land Surface Water Index ', style: vStyle }),
     ui.Label({ value: '->  LSWI = (NIR-SWIR)/(NIR+SWIR)', style: { fontSize: '13px', color: '#727171' } }),
     
-    ui.Label({ value: '15. NDWI: Normalized Difference Water Index ', style: vStyle }),
+    ui.Label({ value: '16. NDWI: Normalized Difference Water Index ', style: vStyle }),
     ui.Label({ value: '->  NDWI = (GREEN - SWIR)/(GREEN + SWIR) ', style: { fontSize: '13px', color: '#727171' } }),
+        
+    ui.Label({ value: '17. GCI: Green Chlorophyll Index ', style: vStyle }),
+    ui.Label({ value: '->  GCI =  (NIR/GREEN) - 1 ', style: { fontSize: '13px', color: '#727171' } }),
     
+    
+    ui.Label({ value: '18. RECI: Red Edge Chlorophyll Index ', style: vStyle }),
+    ui.Label({ value: '->  RECI = (NIR/RED) - 1 ', style: { fontSize: '13px', color: '#727171' } }),  
+        
   ],
   style: { position: 'top-center', shown: true, width: '40%', height: '70%', padding: '0%', margin: '0%', }
 });
