@@ -2,6 +2,7 @@
 var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     PUGLIA = 
     /* color: #313131 */
+    /* shown: false */
     /* locked: true */
     ee.Geometry.Polygon(
         [[[17.118888812166976, 40.519155999915746],
@@ -1800,7 +1801,10 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.072839208581076, 40.51842825918073],
           [17.084216158966946, 40.51964578953582],
           [17.10199262214573, 40.52051249571711]]]),
-    Puglia_North = /* color: #40968e */ee.Geometry.Polygon(
+    Puglia_North = 
+    /* color: #40968e */
+    /* locked: true */
+    ee.Geometry.Polygon(
         [[[15.877294325045792, 41.178453811141615],
           [15.99700077807125, 41.30632779721474],
           [16.0876379851025, 41.40477155840121],
@@ -1904,8 +1908,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [15.76628788744625, 41.08777859314557],
           [15.8019934538525, 41.09554104239694]]]),
     Puglia_Central = 
-    /* color: #00c83d */
-    /* shown: false */
+    /* color: #b5d011 */
     /* locked: true */
     ee.Geometry.Polygon(
         [[[16.085866543840062, 41.40327274771228],
@@ -2086,8 +2089,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [16.125558143042987, 41.388100193028464],
           [16.09980893650002, 41.397887395455754]]]),
     Puglia_South = 
-    /* color: #ff0000 */
-    /* shown: false */
+    /* color: #ee9400 */
     /* locked: true */
     ee.Geometry.Polygon(
         [[[16.978845783839027, 40.48679362476579],
