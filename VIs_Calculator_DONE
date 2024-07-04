@@ -2256,7 +2256,7 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
     geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//                                                  VERSION 02/07/2024 15:00                                                            \\
+//                                                  VERSION 04/07/2024 10:00                                                            \\
 
 //Clear the default Map
 ui.root.clear();
@@ -2571,7 +2571,7 @@ var yearLabel = ui.Label({ value: 'Year:', style: dateStyle });
 // Create a dropdown for the year
 var yearSelector = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
-  placeholder: 'Select Year',
+  placeholder: '⌨︎ Select Year',
   value: null,  //Default value
   onChange: function (value) {
     var year = parseInt(value, 10);
@@ -2686,7 +2686,7 @@ var type_T = ui.Panel({
 // Create a dropdown for the year
 var dateTypeSelector = ui.Select({
   items: ['YYYY', 'YYYY-MM-DD'],
-  placeholder: 'Select',
+  placeholder: '▤ Select',
   value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
     print('Date Type: ', value);
@@ -2824,7 +2824,7 @@ var indexSelector = ui.Select({
     { label: "17.GCI", value: 'GCI' },
     { label: "18.RECI", value: 'RECI' }   
   ],
-  placeholder: 'Select an index',
+  placeholder: '▤ Select an index',
   value: null,
   onChange: function (selectedIndex) {
     runButton.setDisabled(false);
@@ -2998,7 +2998,7 @@ var roi_T = ui.Panel({
 // REGION OF INTEREST(ROI) BUTTONS
 // Create a button to run the code and add the layer
 var chooseButton = ui.Button({
-  label: 'SELECT ROI',
+  label: '𖡡 SELECT ROI',
   onClick: function () {
     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
       graphTypeSelector.setValue('default', true),
@@ -3010,7 +3010,7 @@ var chooseButton = ui.Button({
 });
 
 var drawButton = ui.Button({
-  label: 'DRAW ROI',
+  label: '✎ DRAW ROI',
   onClick: function () {
     drawingTools.setDrawModes(['point', 'polygon']);
     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
@@ -3046,7 +3046,7 @@ var graphTypeSelector = ui.Select({
     { label: "3.Different Regions", value: 'differentLands' },
 
   ],
-  placeholder: 'Select the type of graph',
+  placeholder: '▤ Select the type of graph',
   value: null,
   onChange: function (value) {
     
@@ -3823,7 +3823,7 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 
 // Create a button to run the code and add the layer
 var returnButton = ui.Button({  
-  label: 'RETURN',
+  label: '↺ RETURN',
   onClick: function () {
     checkboxPanel.style().set('shown', false),
       roiButtonsPanel.style().set('shown', true),
@@ -3844,7 +3844,7 @@ var returnButton = ui.Button({
 
 // Create a button to run the code and add the MASK layer
 var runButton = ui.Button({
-  label: 'ADD MASK',
+  label: '⎗ ADD MASK',
   onClick: function () {
 
     var selectedIndex = indexSelector.getValue();
@@ -3917,7 +3917,7 @@ runButton.setDisabled(true);
 
 // Create a button to run the code and add the layer
 var graphButton = ui.Button({
-  label: 'ADD GRAPHS',
+  label: '⎘ ADD GRAPHS',
   onClick: function () {
       
     var selectedIndex = indexSelector.getValue();
