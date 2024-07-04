@@ -3057,7 +3057,7 @@ var graphTypeSelector = ui.Select({
       drawEditPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false),
       //graphTypeSelector.setDisabled(true);
-     map.add(title); 
+     map.add(title);  //<----------------------- ERROR ADDED MORE THAN ONE TIME
     }
     print('Selected type of Graph: ', value);
   },
