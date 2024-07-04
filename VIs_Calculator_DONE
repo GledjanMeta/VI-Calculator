@@ -2828,6 +2828,11 @@ var indexSelector = ui.Select({
   value: null,
   onChange: function (selectedIndex) {
     runButton.setDisabled(false);
+    
+    if(isFirstExecution2 === false){ //downloadVI.widgets().contains(downloadButton)
+      controlPanel.remove(downloadVI),
+      downloadVI.remove(downloadButton);
+    }
     if (controlPanel.widgets().contains(animationButton)) {
       controlPanel.remove(animationButton);
     }
@@ -3262,6 +3267,8 @@ var legend = ui.Panel({
 
 // Define the flag outside the function
 var isFirstExecution = true;
+var isFirstExecution2 = true;
+var downloadButton;
 // Var which will conatin the mask layer 
 var layer;
 
@@ -3340,26 +3347,20 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
 }
 
 
+
 // Function that adds the Index Mask layer to a single land
 function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
 
   map.centerObject(selectedLand, 10);
   var index = visParams[selectedIndex];
 
-  // Check if the download button is already in the panel  LEAVE IT IN ORDER TO BE ABLE TO DOWNLOAD the calcualted VIs  CHECK THE REGION???
-  //if (downloadVI.widgets().contains(downloadButton)) {
-  //remove button
-  //   downloadVI.remove(downloadButton);
-  //}
-  
-  
-  
-  if (!isFirstExecution) {
+  if (!isFirstExecution2) {
     // Clear all widgets from the control panel 
     print('Clear');
     legend.clear();
     map.remove(layer);
     map.remove(legend);
+    
   }
 
   //Fuse the simplified pieces into a single geometry and simplify further
@@ -3424,7 +3425,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   
   
   // Add download button
-    var downloadButton = ui.Button({
+    downloadButton = ui.Button({
       label: '⇓ ' + selectedIndex,
       onClick: function() {
         // Export the image to Google Drive
@@ -3447,11 +3448,11 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 
   // Add download button to download VIs panel
   downloadVI.add(downloadButton)
-  
+  controlPanel.add(downloadVI)
   
   map.add(layer);
   map.add(legend);
-  isFirstExecution = false;
+  isFirstExecution2 = false;
 
 }
 
@@ -4057,7 +4058,7 @@ var controlPanel = ui.Panel({
     graphTypePanel,
     endLine_T,
     buttonsPanel,
-    downloadVI],
+    ], 
     
   style: {
     width: '25%',
