@@ -2562,6 +2562,37 @@ var yearSelector = ui.Select({
     var year = parseInt(value, 10);    // string to int
     print('Year: ', year);
     errorMessageDate1.setValue('');    // Clear any previous error message
+    
+    
+    var temps ;
+            
+            switch (year) {
+            case 2017:
+              temps = ['2018','2019','2020','2021','2022','2023'];
+              break;
+            case 2018:
+              temps = ['2019','2020','2021','2022','2023'];
+              break;
+            case 2019:
+              temps = ['2020','2021','2022','2023'];
+              break;
+            case 2020:
+              temps = ['2021','2022','2023'];
+              break;
+            case 2021:
+              temps = ['2022','2023'];
+              break;
+            case 2022:
+              temps = ['2023'];
+              break;
+            default: 
+              variationYearSelector.setDisabled(true);
+            }
+            
+            var varYearSelector = updateVarYearOptions(temps);
+            //variationYearPanel.add(variation_T);
+            variationYearPanel.add(varYearSelector);
+            checkVariation.setDisabled(false);
   },
   style: boxStyle
 });
@@ -2603,7 +2634,7 @@ var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (startDate) {
-    
+
     if(isUpdating) return;  // Needed for the problem of textbox event firing twice
     
     errorMessageDate2.setValue(''); 
@@ -2631,6 +2662,7 @@ var startDateTextbox = ui.Textbox({
             isUpdating = false;
         } else {
             errorMessageDate2.setValue(''); 
+            endDateTextbox.setDisabled(false);
             print('Start date: ', startDate);
         }
         return;
@@ -2641,6 +2673,7 @@ var startDateTextbox = ui.Textbox({
 });
 
 
+var itemsVar = [];
 
 // End Date BOX
 var endDateTextbox = ui.Textbox({
@@ -2660,13 +2693,9 @@ var endDateTextbox = ui.Textbox({
       isUpdating = false;
       return;
     }else{ // if valid
+        var startYear = parseInt(startDateTextbox.getValue().split('-')[0], 10);
         var endYear = parseInt(endDate.split('-')[0], 10);
         
-        var sD = ee.Date(startDateTextbox.getValue()); 
-        var eD = ee.Date(endDate);  
-        var diffMonth = Math.floor(eD.difference(sD, 'month'));
-        
-        print(diffMonth);
         if (endYear < 2017) {
             print('Error: End date cannot be before 2017.');
             errorMessageDate2.setValue('End date cannot be before 2017.'); 
@@ -2679,20 +2708,56 @@ var endDateTextbox = ui.Textbox({
             isUpdating = true;
             endDateTextbox.setValue(''); // Clear the invalid value
             isUpdating = false;
-        } else if ( diffMonth < 3.0 ) {
-            print('Error: Start and End date have to differe at least three months.');
-            errorMessageDate2.setValue('Start and End date have to differe at least three months.'); 
+        } else if (endDate === startDateTextbox.getValue()) {
+            print('Error: Start date and End date cannot be the same.');
+            errorMessageDate2.setValue('Start date same as End date.'); 
             isUpdating = true;
             endDateTextbox.setValue(''); // Clear the invalid value
             isUpdating = false;
+            
+        } else if (endYear < startYear) {
+            print('Error: End Year has to GTE to Start Year.');
+            errorMessageDate2.setValue('End ≥ Start Year.'); 
+            isUpdating = true;
+            endDateTextbox.setValue(''); // Clear the invalid value
+            isUpdating = false;   
         }else {
             errorMessageDate2.setValue(''); 
             print('End date: ', endDate);
+            var temps ;
+            
+            switch (endYear) {
+            case 2017:
+              temps = ['< 2017 ➫ 2018 >','2019','2020','2021','2022','2023'];
+              break;
+            case 2018:
+              temps = ['2019','2020','2021','2022','2023'];
+              break;
+            case 2019:
+              temps = ['2020','2021','2022','2023'];
+              break;
+            case 2020:
+              temps = ['2021','2022','2023'];
+              break;
+            case 2021:
+              temps = ['2022','2023'];
+              break;
+            case 2022:
+              temps = ['2023'];
+              break;
+            default: 
+              variationYearSelector.setDisabled(true);
+            }
+            
+            var varYearSelector = updateVarYearOptions(temps);
+            //variationYearPanel.add(variation_T);
+            variationYearPanel.add(varYearSelector);
             checkVariation.setDisabled(false);
         }
         return;
     }
   },
+  disabled: true,
   style: boxStyle
 });
 
@@ -2724,8 +2789,8 @@ var dateTypeSelector = ui.Select({
   placeholder: '▤ Select',
   value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
+    checkVariation.setDisabled(true);
     print('Date Type: ', value);
-    
     if (value === 'YYYY') {
       datePanel1.style().set('shown', true),
         datePanel2.style().set('shown', false);
@@ -2736,7 +2801,6 @@ var dateTypeSelector = ui.Select({
   },
   style: { width: '60%', padding: '0px 0px 0px 10px' } // <--------- STYLE
 });
-
 
 
 
@@ -2779,23 +2843,38 @@ var variation_T = ui.Panel({
   ]
 });
 
-var itemsVar = ['2017','2018','2019','2020','2021','2022','2023'];
 
-var variationYearSelector = ui.Select({
-  items: itemsVar,
-  placeholder: 'Δ Variation Year',
-  value: null,                            //Default value
-  onChange: function (value) {
-    var year = parseInt(value, 10);    // string to int
-    print('Variation Year: ', year);
-    errorMessageDate1.setValue('');    // Clear any previous error message
-  },
-  style: { width: '60%', padding: '0px 0px 0px 10px' }
-  });
+// function that updates Variation Year
+function updateVarYearOptions(newItems) {
+
+    if (variationYearPanel.widgets().contains(variationYearSelector)) {
+        variationYearPanel.remove(variationYearSelector);
+        //variationYearPanel.clear();
+    }
+  // Recreate the select widget with updated items
+  variationYearSelector = ui.Select({
+    items: newItems,
+    placeholder: 'Δ Variation Year',
+    value: null,                            //Default value
+    onChange: function (value) {
+      var year = parseInt(value, 10);    // string to int
+      print('Variation Year: ', year);
+      errorMessageDate1.setValue('');    // Clear any previous error message
+    },
+    style: { width: '60%', padding: '0px 0px 0px 10px' }
+    });
+    
+  return variationYearSelector;
+
+}
+
+
+var variationYearSelector = ui.Select();
+
 
 // Create a panel to hold the date inputs
 var variationYearPanel = ui.Panel({
-  widgets: [variation_T],
+  widgets: [variation_T, variationYearSelector],
   layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
   style: { position: 'top-center', padding: '0px', shown: false }
 });
@@ -3373,7 +3452,6 @@ var layer;
 
 
 
-
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
   // Filter the Landsat collection
@@ -3389,9 +3467,6 @@ function generateImageCollection(beginDate, lastDate, selected_Land, selected_In
 
   return filteredCollection;
 }
-
-
-
 
 
 // Function that adds the Index Mask layer to all the lands
@@ -3499,9 +3574,8 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     .map(function (image) { return image.clip(selectedLand); })
     .mean()
     .clip(ulivetiRegion);*/
-  print(img);
   
-  if(checkVariation.getValue()){
+  if(checkVariation.getValue()){ // if true/checked
     
     var yearVar = variationYearSelector.getValue();
     var startDateVar;
@@ -3511,8 +3585,8 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
       startDateVar = yearVar + startDate.substring(4);
       endDateVar = yearVar + endDate.substring(4);
     }else{
-      startDateVar = (yearVar-1) + startDate.substring(4);
-      endDateVar = yearVar + endDate.substring(4);
+      startDateVar = (yearVar + 1) + startDate.substring(4);
+      endDateVar = (yearVar + 1) + endDate.substring(4);
     }
     
     
@@ -3520,7 +3594,6 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     print('endDateVar: ', endDateVar);
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
-    print(imgVar);
     img = imgVar.subtract(img) //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
     
     print(img);
