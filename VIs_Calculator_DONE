@@ -3532,20 +3532,18 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     value: "Legend " + selectedIndex,
     style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
   });
-  
   var colorBar = ui.Thumbnail({
     image: ee.Image.pixelLonLat().select(0),
-
-    style: {{
+    params: {
       bbox: [0, 0, 1, 0.1],
       dimensions: '300x10',
       format: 'png',
       min: 0,
       max: 1,
       palette: index.palette
-    } stretch: 'horizontal', margin: '0 8px' }
-  });  legendTitle.setValue('Legend ' + selectedIndex);
-
+    },
+    style: { stretch: 'horizontal', margin: '0 8px' }
+  });
   var legendLabels = ui.Panel({
     widgets: [
       ui.Label(index.min.toString(), { margin: '4px 8px' }),
@@ -3984,7 +3982,6 @@ var returnButton = ui.Button({
   style: executeButtonsStyle
 
 });
-
 
 
 // Create a button to run the code and add the MASK layer
