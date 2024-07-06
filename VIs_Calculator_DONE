@@ -2273,6 +2273,9 @@ var debug = ui.url.get('debug', true);
 var rightsStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };
 // Widget style
 var widgetStyle = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };
+// textBoxStyle
+var boxStyle = { width: '300px', padding: '0px' } 
+// Widget Panel style
 var widgetPanelStyle = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };
 // Download Panel style
 var downloadPanelStyle = { fontSize: '15px', textAlign: 'center',fontWeight: 'bold', color: "#ffffff", backgroundColor: "#3b5703", margin: '15px 8px 8px 8px' };
@@ -2576,10 +2579,10 @@ var today = new Date().toISOString().split('T')[0];
 
 // Function to validate date format
 function isValidDateFormat(dateString) {
-  var regex = /^\d{4}-\d{2}-\d{2}$/;
+  var regex = /^\d{4}-\d{2}-\d{2}$/;  //Regex
   if (!dateString.match(regex)) return false;
-
   var date = new Date(dateString);
+  
   if (date.toString() === 'Invalid Date') return false;
 
   return dateString === date.toISOString().split('T')[0];
@@ -2587,44 +2590,64 @@ function isValidDateFormat(dateString) {
 
 
 var isUpdating = false;
-
 // Start Date BOX
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
-  onChange: function (value) {
+  onChange: function (startDate) {
+    
+    if(isUpdating) return;  // Needed for the problem of textbox event firing twice
     
     errorMessageDate2.setValue(''); 
-
-    //if (isUpdating) return;  // If the flag is set, exit the function
-    
-    if (!isValidDateFormat(value)) {
-      errorMessageDate2.setValue('Date format is not YYYY-MM-DD.'); 
+    if (!isValidDateFormat(startDate)) { // if not valid
+      errorMessageDate2.setValue(''), 
+        errorMessageDate2.setValue('Date format is not YYYY-MM-DD.'); 
       print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
-      
-      //isUpdating = true;  // Set the flag before updating the value
+      isUpdating = true;
       startDateTextbox.setValue(''); // Clear the invalid value
-      //isUpdating = false; // Reset the flag after updating the value
+      isUpdating = false;
       return;
+    }else{ // if valid
+        
+        var startYear = parseInt(startDate.split('-')[0]);
+        if (startYear < 2017) {
+            print('Error: Start date cannot be before 2017.');
+            errorMessageDate2.setValue('Start date cannot be before 2017.'); 
+            isUpdating = true;
+            startDateTextbox.setValue(''); // Clear the invalid value
+            isUpdating = false;
+        } else if (startDate > today) {
+            print('Error: Start date cannot be in the future.');
+            errorMessageDate2.setValue('Start date cannot be in the future.'); 
+            isUpdating = true;
+            startDateTextbox.setValue(''); // Clear the invalid value
+            isUpdating = false;
+        } else {
+            errorMessageDate2.setValue(''); 
+            print('Start date: ', startDate);
+        }
+        return;
+
     }
     
-    var startYear = parseInt(startDate.split('-')[0]);
-    
-    if (startYear < 2017) {
-      print('Error: Start date cannot be before 2017.');
-      errorMessageDate2.setValue('Start date after 2017.'); 
-      startDateTextbox.setValue(''); // Clear the invalid value
-    } else if (startDate > today) {
-      print('Error: Start date cannot be in the future.');
-      errorMessageDate2.setValue('Start date before future.'); 
-      startDateTextbox.setValue(''); // Clear the invalid value
-    } else {
-      errorMessageDate2.setValue(''); 
-      print('Start date: ', startDate);
-    }
   },
-  style: { width: '300px', padding: '0px' }
+  style: boxStyle 
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // End Date BOX
