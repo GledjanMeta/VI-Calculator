@@ -3326,9 +3326,6 @@ var graphTypeSelector = ui.Select({
 
      
 
-
-
-
 // Create a horizontal panel for selct roi Buttons
 var graphTypePanel = ui.Panel({
   widgets: [graph_T, graphTypeSelector],
@@ -3490,6 +3487,8 @@ drawingTools.onDraw(function (event) {
 
 
 
+
+
 // =============================================================================
 // MAP Section
 // =============================================================================
@@ -3627,8 +3626,6 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
   map.add(legend);
   isFirstExecution = false;
 }
-
-
 
 
 // Function that adds the Index Mask layer to a single land
@@ -4150,6 +4147,12 @@ var returnButton = ui.Button({
   style: executeButtonsStyle
 
 });
+
+
+
+
+
+
 
 
 // Create a button to run the code and add the MASK layer
