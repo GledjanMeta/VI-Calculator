@@ -2815,8 +2815,6 @@ var endDateTextbox = ui.Textbox({
 });
 
 
-
-
 // Panel to hold the date YYYY-MM-DD inputs
 var datePanel2 = ui.Panel({
   widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox, errorMessageDate2],
@@ -2843,6 +2841,7 @@ var dateTypeSelector = ui.Select({
   placeholder: '▤ Select',
   value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
+    runButton.setDisabled(true);
     errorMessageDate1.setValue(''); 
     errorMessageDate2.setValue(''); 
     checkVariation.setValue(false),  //checkVariation.setValue(false, true)
@@ -2859,7 +2858,6 @@ var dateTypeSelector = ui.Select({
   },
   style: { width: '60%', padding: '0px 0px 0px 10px' } // <--------- STYLE
 });
-
 
 
 // check Box for the calculation of the variation
@@ -2928,6 +2926,7 @@ function updateVarYearOptions(newItems) {
 }
 
 
+// selector of the variation
 var variationYearSelector = ui.Select();
 
 
@@ -3060,8 +3059,6 @@ var indexSelector = ui.Select({
   placeholder: '▤ Select an index',
   value: null,
   onChange: function (selectedIndex) {
-    runButton.setDisabled(false);  // <----------------------------------------------------- HERE ?
-    
     if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
       controlPanel.remove(downloadVI),
         downloadVI.remove(downloadButton);
@@ -3077,22 +3074,14 @@ var indexSelector = ui.Select({
 });
 
 
-
-
-
-
-
-
-
-
 // HELP Button
 var VIHelp_Button = ui.Button({
   label: 'Help',
   style: helpStyle,
   imageUrl: bootstrap.IconName('help_outline'),
   onClick: function () { 
-    map.add(explained_VI); 
-    VIHelp_Button.setDisabled(true);
+    VIHelp_Button.setDisabled(true),
+     map.add(explained_VI); 
   }
 });
 
@@ -3103,13 +3092,16 @@ var CloseButtonExplainedIndices = ui.Button({
   imageUrl: bootstrap.IconName('close'), 
   style: closeButtonStyle,
   onClick: function () {
-    map.remove(explained_VI);
-    VIHelp_Button.setDisabled(false);
+    VIHelp_Button.setDisabled(false),
+      map.remove(explained_VI);
+
   }
 });
 
+
 // Add close button to the help panel
 explained_VI.add(CloseButtonExplainedIndices);
+
 
 // Help Panel
 var VIHelp_Panel = ui.Panel({
@@ -3118,7 +3110,7 @@ var VIHelp_Panel = ui.Panel({
   style: { position: 'top-center', padding: '10px' },
 });
 
-
+// Panel that contains Name, Selector, Help button
 var indexPanel = ui.Panel({
   widgets: [VIsLabel, VIHelp_Panel, errorMessageIndex],
   layout: ui.Panel.Layout.flow('vertical'),
@@ -3126,13 +3118,13 @@ var indexPanel = ui.Panel({
 });
 
 
-
 // =============================================================================
-var ulivetiRegion;  // Variable which contains the selected olive groves region
-var selectedLand;
+// =============================================================================
+var selectedLand = Puglia_North;
+var ulivetiRegion = uliveti_North; // Variable which contains the selected olive groves region
 
 // Create checkboxes  OG = OLIVE GROVES = ULIVETI
-var checkboxNord = ui.Checkbox({ label: 'OG North', value: false, style: checkboxStyle });
+var checkboxNord = ui.Checkbox({ label: 'OG North', value: true, style: checkboxStyle });
 var checkboxCentrale = ui.Checkbox({ label: 'OG Central', value: false, style: checkboxStyle });
 var checkboxSouth = ui.Checkbox({ label: 'OG South', value: false, style: checkboxStyle });
 
@@ -3151,6 +3143,7 @@ checkboxNord.onChange(function (checked) {
     selectedLand = Puglia_North;
     ulivetiRegion = uliveti_North;
     print("North");
+    runButton.setDisabled(false);
   } else {
     ulivetiRegion = null;
   }
@@ -3161,6 +3154,8 @@ checkboxCentrale.onChange(function (checked) {
     selectedLand = Puglia_Central;
     ulivetiRegion = uliveti_Central;
     print("Central");
+    runButton.setDisabled(false);
+
   } else {
     ulivetiRegion = null;
   }
@@ -3171,6 +3166,8 @@ checkboxSouth.onChange(function (checked) {
     selectedLand = Puglia_South;
     ulivetiRegion = uliveti_South;
     print('South');
+    runButton.setDisabled(false);
+
   } else {
     ulivetiRegion = null;
   }
@@ -3233,6 +3230,8 @@ var drawEditPanel = ui.Panel({
 });
 
 
+
+// =============================================================================
 // =============================================================================
 var roi_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -3248,14 +3247,28 @@ var chooseButton = ui.Button({
   onClick: function () {
     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
       graphTypeSelector.setValue('default', true),
-      graphTypeSelector.setDisabled(true),
-      checkboxPanel.style().set('shown', true),
+       graphTypeSelector.setDisabled(true);
+    checkboxPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false);
+    
+    // Verify if we can activate the ADD MASK Button
+    var isYearSelected = (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null);
+    var isDateRangeSelected = (dateTypeSelector.getValue() !== 'YYYY' && startDateTextbox.getValue() !== null && endDateTextbox.getValue() !== null);
+    var isIndexSelected = (indexSelector.getValue() !== null);
+    
+    if ((isYearSelected || isDateRangeSelected) && isIndexSelected) {
+      runButton.setDisabled(false);
+    }
+    
   },
   style: roiButtonStyle,
 });
 
 
+
+
+
+// Button to Draw ROI
 var drawButton = ui.Button({
   label: '✎ DRAW ROI',
   onClick: function () {
@@ -3327,6 +3340,12 @@ var graphTypePanel = ui.Panel({
 // =============================================================================
 // END LEFT Panel Section
 // =============================================================================
+
+
+
+
+
+
 
 
 
@@ -4115,6 +4134,8 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 var returnButton = ui.Button({  
   label: '↺ RETURN',
   onClick: function () {
+    runButton.setDisabled(true);
+    
     checkboxPanel.style().set('shown', false),
       roiButtonsPanel.style().set('shown', true),
       drawingTools.setDrawModes([]),
@@ -4147,6 +4168,16 @@ var runButton = ui.Button({
     } else {
       startDate = startDateTextbox.getValue();
       endDate = endDateTextbox.getValue();
+    }
+    
+    
+    if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
+      controlPanel.remove(downloadVI),
+        downloadVI.remove(downloadButton);
+      
+      if (controlPanel.widgets().contains(animationButton)) {
+        controlPanel.remove(animationButton);
+      }
     }
 
     if (selectedIndex && startDate && endDate && ulivetiRegion) {
@@ -4249,7 +4280,6 @@ var graphButton = ui.Button({
 });
 
 graphButton.setDisabled(true);
-
 
 // Create a horizontal panel for checkboxes
 var buttonsPanel = ui.Panel({
