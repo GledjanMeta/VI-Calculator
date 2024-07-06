@@ -2641,9 +2641,7 @@ var startDateTextbox = ui.Textbox({
 });
 
 
-var itemsVar = ['2017','2018','2019','2020','2021','2022','2023'];
 
-var variationYearSelector;
 // End Date BOX
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2687,11 +2685,12 @@ var endDateTextbox = ui.Textbox({
             // Generate the items for the dropdown
             var todayYear = parseInt(today.split('-')[0], 10);
             var numYears = todayYear - endYear;
+            var temp = [];
             for (var i = 1; i < numYears; i++) {
               var year = endYear + i;
-              itemsVar.push({ label: year, value: year.toString() });
+              temp.push({ label: year, value: year.toString() });
             }
-            
+            itemsVar = temp;
             print(itemsVar);
             variationYearPanel.add(variationYearSelector);
             checkVariation.setDisabled(false);
@@ -2786,9 +2785,10 @@ var variation_T = ui.Panel({
   ]
 });
 
+var itemsVar = ['2017','2018','2019','2020','2021','2022','2023'];
 
 var variationYearSelector = ui.Select({
-  items: ['','2020'],
+  items: itemsVar,
   placeholder: 'Δ Variation Year',
   value: null,                            //Default value
   onChange: function (value) {
@@ -2796,13 +2796,12 @@ var variationYearSelector = ui.Select({
     print('Variation Year: ', year);
     errorMessageDate1.setValue('');    // Clear any previous error message
   },
-  disabled: true,
   style: { width: '60%', padding: '0px 0px 0px 10px' }
   });
 
 // Create a panel to hold the date inputs
 var variationYearPanel = ui.Panel({
-  widgets: [variation_T, variationYearSelector],
+  widgets: [variation_T],
   layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
   style: { position: 'top-center', padding: '0px', shown: false }
 });
