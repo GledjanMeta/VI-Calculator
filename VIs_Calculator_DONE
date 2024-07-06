@@ -3270,11 +3270,11 @@ var drawButton = ui.Button({
   label: '✎ DRAW ROI',
   onClick: function () {
     drawingTools.setDrawModes(['point', 'polygon']);
-    
-    if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); } //buttonsPanel.add(returnButton);
-      drawEditPanel.style().set('shown', true),
-      roiButtonsPanel.style().set('shown', false);
-    map.add(title);
+    if(graphTypeSelector.getValue() !== 'differentLands'){ graphTypeSelector.setValue('sameLand', true);}
+    if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); map.add(title); } //buttonsPanel.add(returnButton);
+    drawEditPanel.style().set('shown', true),
+    roiButtonsPanel.style().set('shown', false);
+
   },
   style: roiButtonStyle,
 });
@@ -3296,6 +3296,7 @@ var graph_T = ui.Panel({
   style: widgetPanelStyle,    // border: '0.5px solid #000000' 
   widgets: [ui.Label({ value: 'Graph Type', style: widgetStyle })]
 });
+
 
 // Create the dropdown for selecting indices
 var graphTypeSelector = ui.Select({
