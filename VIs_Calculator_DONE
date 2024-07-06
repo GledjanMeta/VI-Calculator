@@ -2667,7 +2667,12 @@ var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (startDate) {
-    errorMessageDate2.setValue(''); 
+    errorMessageDate2.setValue('');
+    endDateTextbox.setValue('',false),
+     endDateTextbox.setDisabled(true);
+
+    //checkVariation.setValue(false),
+    // checkVariation.setDisabled(true); 
     
     if (!isValidDateFormat(startDate)) { // if not valid
       errorMessageDate2.setValue(''), 
@@ -2677,6 +2682,9 @@ var startDateTextbox = ui.Textbox({
       return;
     }else{ // if valid
         var startYear = parseInt(startDate.split('-')[0], 10);
+        
+        //var endYear = endDateTextbox.getValue() !== null ? parseInt(endDateTextbox.getValue().split('-')[0], 10) : 2024;
+
         if (startYear < 2017) {
             print('Error: Start date cannot be before 2017.');
             errorMessageDate2.setValue('Start date cannot be before 2017.'); 
@@ -2685,7 +2693,7 @@ var startDateTextbox = ui.Textbox({
             print('Error: Start date cannot be in the future.');
             errorMessageDate2.setValue('Start date cannot be in the future.'); 
             startDateTextbox.setValue('',false); // Clear the invalid value
-        } else {
+        }else {
             errorMessageDate2.setValue(''); 
             endDateTextbox.setDisabled(false);
             print('Start date: ', startDate);
@@ -2733,7 +2741,7 @@ var endDateTextbox = ui.Textbox({
             errorMessageDate2.setValue('Start date cannot be same as End date.'); 
             endDateTextbox.setValue('',false); // Clear the invalid value
         } else if (endYear < startYear) {
-            print('Error: End Year has to GTE to Start Year.');
+            print('Error: End Year has to be GTE Start Year.');
             errorMessageDate2.setValue('End ≥ Start Year.'); 
             endDateTextbox.setValue('',false); // Clear the invalid value
         }else {
