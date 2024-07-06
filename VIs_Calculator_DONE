@@ -3134,6 +3134,9 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxNord.setValue(selectedCheckbox === 'North');
   checkboxCentrale.setValue(selectedCheckbox === 'Central');
   checkboxSouth.setValue(selectedCheckbox === 'South');
+  if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) {
+    runButton.setDisabled(true);
+  }
 
 }
 // Add event listeners to the checkboxes
@@ -3198,7 +3201,7 @@ function clearAllMarkers() {
   });
 
   // Optionally, you may want to reset the drawing tools to their initial state
-  drawingTools.setDrawModes(['point', 'polygon']);
+  drawingTools.setDrawModes([]);
 }
 
 
@@ -3266,8 +3269,6 @@ var chooseButton = ui.Button({
 
 
 
-
-
 // Button to Draw ROI
 var drawButton = ui.Button({
   label: '✎ DRAW ROI',
@@ -3289,39 +3290,49 @@ var roiButtonsPanel = ui.Panel({
   style: { stretch: 'horizontal', position: 'bottom-center' }
 });
 
+// =============================================================================
+// =============================================================================
 
-
+// Panel of ROI buttons
 var graph_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: widgetPanelStyle,    // border: '0.5px solid #000000' 
   widgets: [ui.Label({ value: 'Graph Type', style: widgetStyle })]
 });
 
-// =============================================================================
 // Create the dropdown for selecting indices
 var graphTypeSelector = ui.Select({
   items: [
     { label: "1.Default", value: 'default' },
-    { label: "2.Same Region ", value: 'sameLand' },
+    { label: "2.One Region ", value: 'sameLand' },
     { label: "3.Different Regions", value: 'differentLands' },
-
   ],
   placeholder: '▤ Select the type of graph',
   value: null,
   onChange: function (value) {
-    
     if(value === 'sameLand' || value === 'differentLands' ){
-     returnButton.setDisabled(true);
-     drawingTools.setDrawModes(['point', 'polygon']);
-     //buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
-      drawEditPanel.style().set('shown', true),
-      roiButtonsPanel.style().set('shown', false),
-      //graphTypeSelector.setDisabled(true);
-     map.add(title);  //<----------------------- ERROR ADDED MORE THAN ONE TIME
+      
+      if(! buttonsPanel.widgets().contains(returnButton)){buttonsPanel.insert(0, returnButton)}      //buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+      
+      checkboxPanel.style().set('shown', false),
+       chooseButton.setDisabled(true),
+       drawButton.setDisabled(false),
+       drawEditPanel.style().set('shown', false),
+       roiButtonsPanel.style().set('shown', true);
+
+    }else if(value === 'default'){
+      checkboxPanel.style().set('shown', false),
+       chooseButton.setDisabled(false),
+       drawButton.setDisabled(true),
+       drawEditPanel.style().set('shown', false),
+       returnButton.setDisabled(false),
+       roiButtonsPanel.style().set('shown', true);
+    }else{
+      print(value);
     }
     print('Selected type of Graph: ', value);
   },
-  style: { width: '65%', padding: '0px 10px' }
+  style: { width: '60%', padding: '0px 10px' }
 });
 
      
@@ -4131,18 +4142,19 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 var returnButton = ui.Button({  
   label: '↺ RETURN',
   onClick: function () {
-    runButton.setDisabled(true);
-    
-    checkboxPanel.style().set('shown', false),
-      roiButtonsPanel.style().set('shown', true),
-      drawingTools.setDrawModes([]),
-      buttonsPanel.remove(returnButton),
+  
+    buttonsPanel.remove(returnButton),
+      checkboxPanel.style().set('shown', false),
+      clearAllMarkers(),
+      chooseButton.setDisabled(false),
       drawEditPanel.style().set('shown', false),
       downloadVI.style().set('shown', false),
+      drawButton.setDisabled(false),
       graphTypeSelector.setDisabled(false),
-      graphTypeSelector.setDisabled(false),
-      clearAllMarkers();
-    map.remove(title);
+      graphTypeSelector.setValue(null),
+      map.remove(title),
+      runButton.setDisabled(true),
+      roiButtonsPanel.style().set('shown', true);
   },
   style: executeButtonsStyle
 
