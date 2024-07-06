@@ -3134,9 +3134,6 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxNord.setValue(selectedCheckbox === 'North');
   checkboxCentrale.setValue(selectedCheckbox === 'Central');
   checkboxSouth.setValue(selectedCheckbox === 'South');
-  if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) {
-    runButton.setDisabled(true);
-  }
 
 }
 // Add event listeners to the checkboxes
@@ -3145,34 +3142,35 @@ checkboxNord.onChange(function (checked) {
     updateCheckboxes('North');
     selectedLand = Puglia_North;
     ulivetiRegion = uliveti_North;
-    print("North");
     runButton.setDisabled(false);
-  } else {
-    ulivetiRegion = null;
+    print("North");
+  }else{
+    if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
   }
 });
+
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
     selectedLand = Puglia_Central;
     ulivetiRegion = uliveti_Central;
-    print("Central");
     runButton.setDisabled(false);
-
-  } else {
-    ulivetiRegion = null;
+    print("Central");
+  }else{
+    if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
   }
+  
 });
+
 checkboxSouth.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('South');
     selectedLand = Puglia_South;
     ulivetiRegion = uliveti_South;
-    print('South');
     runButton.setDisabled(false);
-
-  } else {
-    ulivetiRegion = null;
+    print('South');
+  }else{
+    if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
   }
 });
 
