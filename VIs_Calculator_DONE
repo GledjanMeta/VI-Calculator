@@ -2641,6 +2641,8 @@ var startDateTextbox = ui.Textbox({
 });
 
 
+
+var variationYearSelector;
 // End Date BOX
 var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2681,6 +2683,34 @@ var endDateTextbox = ui.Textbox({
         }else {
             errorMessageDate2.setValue(''); 
             print('End date: ', endDate);
+            // Generate the items for the dropdown
+            var todayYear = parseInt(today.split('-')[0], 10);
+            var numYears = todayYear - endYear;
+            var itemsVar = [];
+            
+            for (var i = 1; i < numYears; i++) {
+              var year = endYear + i;
+              itemsVar.push({ label: year, value: year.toString() });
+            }
+            
+            print(itemsVar);
+            
+            variationYearSelector = ui.Select({
+              items: itemsVar,
+              placeholder: 'Δ Variation Year',
+              value: null,                            //Default value
+              onChange: function (value) {
+                var year = parseInt(value, 10);    // string to int
+                print('Variation Year: ', year);
+                errorMessageDate1.setValue('');    // Clear any previous error message
+              },
+              disabled: true,
+              style: { width: '60%', padding: '0px 0px 0px 10px' }
+            });
+            
+            variationYearPanel.add(variationYearSelector);
+            checkVariation.setDisabled(false);
+
         }
         return;
     }
@@ -2738,6 +2768,7 @@ var checkVariation = ui.Checkbox({
   value: false,
   onChange: function (value) {
     print('Variation Check: ', value);
+    
     if(value){
       variationYearPanel.style().set('shown', true);
     }else{
@@ -2745,6 +2776,7 @@ var checkVariation = ui.Checkbox({
     }
     
   },
+  disabled:true,
   style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'left', padding: '0px' }
 });
 
@@ -2769,24 +2801,10 @@ var variation_T = ui.Panel({
 });
 
 
-// Create a dropdown for the year
-var variationYearSelector = ui.Select({
-  items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
-  placeholder: 'Δ Variation Year',
-  value: null,                            //Default value
-  onChange: function (value) {
-    var year = parseInt(value, 10);    // string to int
-    print('Variation Year: ', year);
-    errorMessageDate1.setValue('');    // Clear any previous error message
-  },
-  style: { width: '60%', padding: '0px 0px 0px 10px' }
-});
-
-
 
 // Create a panel to hold the date inputs
 var variationYearPanel = ui.Panel({
-  widgets: [variation_T, variationYearSelector ],
+  widgets: [variation_T],
   layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
   style: { position: 'top-center', padding: '0px', shown: false }
 });
@@ -3186,7 +3204,7 @@ var graphTypePanel = ui.Panel({
 // =============================================================================
 var longitude;
 var latitude;
-var selectedLands =[];
+var selectedLands = [];
 //var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
 
 // Function to handle the drowing of the ROI
@@ -3495,8 +3513,17 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   if(checkVariation.getValue()){
     
     var yearVar = variationYearSelector.getValue();
-    var startDateVar = yearVar + startDate.substring(4);
-    var endDateVar = yearVar + endDate.substring(4);
+    var startDateVar;
+    var endDateVar;
+    
+    if(dateTypeSelector.getValue() === 'YYYY'){
+      startDateVar = yearVar + startDate.substring(4);
+      endDateVar = yearVar + endDate.substring(4);
+    }else{
+      startDateVar = (yearVar-1) + startDate.substring(4);
+      endDateVar = yearVar + endDate.substring(4);
+    }
+    
     
     print('startDateVar: ', startDateVar);
     print('endDateVar: ', endDateVar);
