@@ -2258,11 +2258,11 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                  VERSION 04/07/2024 10:00                                                            \\
 
-//Clear the default Map
+// Clear the default Map
 ui.root.clear();
 // Ridefinition of a new the Map
 var map = ui.Map();
-//Bootstartp
+// Bootstrap
 var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
 var debug = ui.url.get('debug', true);
 
@@ -2270,17 +2270,14 @@ var debug = ui.url.get('debug', true);
 // STYLE Section
 //==============================================================================
 // Rights style
-var rightStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };//USED
-
+var rightsStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };
 // Widget style
-var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };//USED
+var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };
 var styleDatWiget = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };//USED
-
 // Download Panel style
-var downloadPanelStyle = { fontSize: '15px', textAlign: 'center',fontWeight: 'bold', color: "#ffffff", backgroundColor: "#3b5703", margin: '15px 8px 8px 8px' };//USED
-
+var downloadPanelStyle = { fontSize: '15px', textAlign: 'center',fontWeight: 'bold', color: "#ffffff", backgroundColor: "#3b5703", margin: '15px 8px 8px 8px' };
 // Label style
-var titleWebApp = { fontSize: '24px', fontWeight: 'bold', backgroundColor: "#ffffff", color: "#3b5703", textAlign: 'center', margin: 'auto', padding: '15px 60px 15px 60px' }; //USED
+var titleWebApp = { fontSize: '24px', fontWeight: 'bold', backgroundColor: "#ffffff", color: "#3b5703", textAlign: 'center', margin: 'auto', padding: '15px 60px 15px 60px' }; 
 // Date style
 var dateStyle = { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' };
 // ROI style
@@ -2295,30 +2292,8 @@ var helpStyle = { color: '#000000', fontWeight: 'bold', textAlign: 'top-center',
 var closeButtonStyle = { fontSize: '26px', position: 'top-left', color: '#000000',padding: '5px', margin: '5px', width: '80px'};
 // VIstyle
 var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' }
+
 //Defined visualization parameters with color palettes
-/*var visParams = {
-  RVI: { min: 0, max: 30, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
-  NDVI: { min: 0, max: 1, palette: ['#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  NDRE: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  GNDVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  NDGRI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  TVI: { min: 0, max: 60, palette: ['#f7fbff', '#c6dbef', '#6baed6', '#2171b5', '#08306b'] },
-  MTVI: { min: -0.5, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  SAVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  OSAVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  SAVI2: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  MSAVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  EVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  EVI2: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  GDVI: { min: -1, max: 1, palette: ['#d73027', '#fdae61', '#fee08b', '#d9ef8b', '#91cf60', '#1a9850'] },
-  LSWI: { min: -1, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  NDWI: { min: -1, max: 1, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  GCI: { min: 0, max: 10, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] },
-  RECI: { min: 0, max: 10, palette: ['#f7fcf0', '#ccebc5', '#7bccc4', '#2b8cbe', '#084081'] }
-};*/
-
-// COLORI
-
 var visParams = {
   RVI: { min: 0, max: 30, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#238b45', '#00441b'] },
   NDVI: { min: 0, max: 1, palette: ['#F1B555', '#FF4500', '#99B718', '#023B01'] },
@@ -2498,10 +2473,11 @@ var vegetationIndices = function (img) {
 };
 
 
+
+
 // =============================================================================
 // LEFT Panel Section
 // =============================================================================
-
 
 // Button to close the panel
 var closeButton = ui.Button({
@@ -2509,8 +2485,8 @@ var closeButton = ui.Button({
   imageUrl: bootstrap.IconName('minimize'),
   style: { textAlign: 'top-left' },
   onClick: function () {
-    controlPanel.style().set('shown', false),
-      openButton.style().set('shown', true);
+    controlPanel.style().set('shown', false), // hide the panel
+      openButton.style().set('shown', true); // reveals the open button
   }
 });
 
@@ -2538,19 +2514,18 @@ var thumb = ui.Thumbnail({
 });
 
 // Create a panel and add the thumbnail to it, centering the thumbnail
-var toolPanel = ui.Panel({
+var logoPanel = ui.Panel({  
   widgets: [thumb],
   layout: ui.Panel.Layout.flow('vertical'),
   style: {
     width: '410px',
-    textAlign: 'center', // Center the thumbnail
+    textAlign: 'center',          // Center the thumbnail
     padding: '10px 0px 25px 0px' // Optional: add some padding around the thumbnail
   }
 });
 
-// =============================================================================
 // Rights
-var projectRights = ui.Label({ value: 'All rights reserved © 2024 META Gledjan.', style: rightStyle });
+var projectRights = ui.Label({ value: 'All rights reserved © 2024 META Gledjan.', style: rightsStyle });
 
 // =============================================================================
 // Label to display error messages
@@ -4043,7 +4018,7 @@ var endLine_T = ui.Panel({
 var controlPanel = ui.Panel({
   widgets: [
     closeButton,
-    toolPanel,
+    logoPanel,
     projectRights,
     data_T, 
     datePanel1, 
