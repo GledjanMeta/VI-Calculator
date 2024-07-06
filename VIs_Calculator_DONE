@@ -2651,16 +2651,16 @@ var endDateTextbox = ui.Textbox({
       isUpdating = false;
       return;
     }else{ // if valid
-        var startYear = parseInt(startDate.split('-')[0]);
-        if (startYear < 2017) {
-            print('Error: Start date cannot be before 2017.');
-            errorMessageDate2.setValue('Start date cannot be before 2017.'); 
+        var endYear = parseInt(endDate.split('-')[0]);
+        if (endYear < 2017) {
+            print('Error: End date cannot be before 2017.');
+            errorMessageDate2.setValue('End date cannot be before 2017.'); 
             isUpdating = true;
             endDateTextbox.setValue(''); // Clear the invalid value
             isUpdating = false;
-        } else if (startDate > today) {
-            print('Error: Start date cannot be in the future.');
-            errorMessageDate2.setValue('Start date cannot be in the future.'); 
+        } else if (endDate > today) {
+            print('Error: End date cannot be in the future.');
+            errorMessageDate2.setValue('End date cannot be in the future.'); 
             isUpdating = true;
             endDateTextbox.setValue(''); // Clear the invalid value
             isUpdating = false;
