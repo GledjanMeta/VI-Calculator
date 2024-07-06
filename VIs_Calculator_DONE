@@ -2272,8 +2272,8 @@ var debug = ui.url.get('debug', true);
 // Rights style
 var rightsStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };
 // Widget style
-var styleWiget = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };
-var styleDatWiget = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };//USED
+var widgetStyle = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };
+var widgetPanelStyle = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };
 // Download Panel style
 var downloadPanelStyle = { fontSize: '15px', textAlign: 'center',fontWeight: 'bold', color: "#ffffff", backgroundColor: "#3b5703", margin: '15px 8px 8px 8px' };
 // Label style
@@ -2527,17 +2527,16 @@ var logoPanel = ui.Panel({
 // Rights
 var projectRights = ui.Label({ value: 'All rights reserved © 2024 META Gledjan.', style: rightsStyle });
 
+
 // =============================================================================
 // Label to display error messages
-var errorMessageDate = ui.Label('', { color: 'red' });
+var errorMessageDate1 = ui.Label('', { color: 'red' }); // ui.Label(value, style)
 
 // Box that indicates the Section of date selection
 var data_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: styleDatWiget,
-  widgets: [
-    ui.Label({ value: 'Select Period', style: styleWiget })
-  ]
+  style: widgetPanelStyle,
+  widgets: [ui.Label({ value: 'Select Period', style: widgetStyle })]
 });
 
 //year label
@@ -2547,11 +2546,11 @@ var yearLabel = ui.Label({ value: 'Year:', style: dateStyle });
 var yearSelector = ui.Select({
   items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
   placeholder: '⌨︎ Select Year',
-  value: null,  //Default value
+  value: null,                            //Default value
   onChange: function (value) {
-    var year = parseInt(value, 10);
+    var year = parseInt(value, 10);    // string to int
     print('Year: ', year);
-    errorMessageDate.setValue('');    // Clear any previous error message
+    errorMessageDate1.setValue('');    // Clear any previous error message
   },
   style: { width: '300px', padding: '0px' }
 });
@@ -2559,13 +2558,15 @@ var yearSelector = ui.Select({
 
 // Panel to hold the date YYYY inputs
 var datePanel1 = ui.Panel({
-  widgets: [yearLabel, yearSelector, errorMessageDate],
+  widgets: [yearLabel, yearSelector, errorMessageDate1],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
-  style: { position: 'top-center', padding: '10px', shown: false}
+  style: { position: 'top-center', padding: '10px', shown: false} // hidden by default
 });
 
 
 // =============================================================================
+// Label to display error messages
+var errorMessageDate2 = ui.Label('', { color: 'red' }); // ui.Label(value, style)
 // Create labels for the textboxes
 var startDateLabel = ui.Label({ value: 'Start Date:', style: dateStyle });
 var endDateLabel = ui.Label({ value: 'End Date:', style: dateStyle });
@@ -2584,6 +2585,7 @@ function isValidDateFormat(dateString) {
   return dateString === date.toISOString().split('T')[0];
 }
 
+
 var isUpdating = false;
 
 // Start Date BOX
@@ -2591,28 +2593,39 @@ var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (value) {
-    if (isUpdating) return;  // If the flag is set, exit the function
-    var startDate = value;
-    if (!isValidDateFormat(startDate)) {
+    
+    errorMessageDate2.setValue(''); 
+
+    //if (isUpdating) return;  // If the flag is set, exit the function
+    
+    if (!isValidDateFormat(value)) {
+      errorMessageDate2.setValue('Date format is not YYYY-MM-DD.'); 
       print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
-      isUpdating = true;  // Set the flag before updating the value
+      
+      //isUpdating = true;  // Set the flag before updating the value
       startDateTextbox.setValue(''); // Clear the invalid value
-      isUpdating = false; // Reset the flag after updating the value
+      //isUpdating = false; // Reset the flag after updating the value
       return;
     }
+    
     var startYear = parseInt(startDate.split('-')[0]);
+    
     if (startYear < 2017) {
       print('Error: Start date cannot be before 2017.');
+      errorMessageDate2.setValue('Start date after 2017.'); 
       startDateTextbox.setValue(''); // Clear the invalid value
     } else if (startDate > today) {
       print('Error: Start date cannot be in the future.');
+      errorMessageDate2.setValue('Start date before future.'); 
       startDateTextbox.setValue(''); // Clear the invalid value
     } else {
+      errorMessageDate2.setValue(''); 
       print('Start date: ', startDate);
     }
   },
   style: { width: '300px', padding: '0px' }
 });
+
 
 // End Date BOX
 var endDateTextbox = ui.Textbox({
@@ -2639,9 +2652,10 @@ var endDateTextbox = ui.Textbox({
   style: { width: '300px', padding: '0px' }
 });
 
+
 // Panel to hold the date YYYY-MM-DD inputs
 var datePanel2 = ui.Panel({
-  widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox],
+  widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox, errorMessageDate2],
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px', shown: true }
 });
@@ -2652,9 +2666,9 @@ var datePanel2 = ui.Panel({
 // Section of date type selection
 var type_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: styleDatWiget,
+  style: widgetPanelStyle,
   widgets: [
-    ui.Label({ value: 'Date Type', style: styleWiget })
+    ui.Label({ value: 'Date Type', style: widgetStyle })
   ]
 });
 
@@ -2690,8 +2704,8 @@ var errorMessageIndex = ui.Label('', { color: 'red' });
 
 var index_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: styleDatWiget,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: styleWiget })]
+  style: widgetPanelStyle,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: widgetStyle })]
 });
 
 // =============================================================================
@@ -2965,8 +2979,8 @@ var drawEditPanel = ui.Panel({
 // =============================================================================
 var roi_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: styleDatWiget,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Select Region of Interest', style: styleWiget })]
+  style: widgetPanelStyle,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select Region of Interest', style: widgetStyle })]
 });
 
 // =============================================================================
@@ -3008,8 +3022,8 @@ var roiButtonsPanel = ui.Panel({
 
 var graph_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: styleDatWiget,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Graph Type', style: styleWiget })]
+  style: widgetPanelStyle,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Graph Type', style: widgetStyle })]
 });
 
 // =============================================================================
@@ -3449,9 +3463,9 @@ var downloadVI = ui.Panel({
 // Box that indicates the section of Graph
 var graph_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: styleDatWiget,
+  style: widgetPanelStyle,
   widgets: [
-    ui.Label({ value: 'Graphs', style: styleWiget })
+    ui.Label({ value: 'Graphs', style: widgetStyle })
   ]
 });
 
@@ -3874,12 +3888,12 @@ var runButton = ui.Button({
       chartPanel.style().set('shown', false),
         downloadVI.style().set('shown', true),
         errorMessageIndex.setValue(''), // Clear any previous error message
-        errorMessageDate.setValue('');
+        errorMessageDate1.setValue('');
       
       runButton.setDisabled(true);
     } else {
       errorMessageIndex.setValue('You must select ');
-      errorMessageDate.setValue('You must select ');
+      errorMessageDate1.setValue('You must select ');
     }
   },
   style: executeButtonsStyle
@@ -3924,10 +3938,10 @@ var graphButton = ui.Button({
 
       splitPanel.setSecondPanel(chartPanel),
         chartPanel.style().set('shown', true);
-      errorMessageDate.setValue('');     // Clear any previous error message
+      errorMessageDate1.setValue('');     // Clear any previous error message
 
     } else {
-      errorMessageDate.setValue('You must select Date');
+      errorMessageDate1.setValue('You must select Date');
     }
   },
   style: executeButtonsStyle
@@ -3985,12 +3999,12 @@ var animationButton = ui.Button({
 
       // Add the label to the map
       map.add(gifLabel);
-      errorMessageDate.setValue('');     // Clear any previous error message
+      errorMessageDate1.setValue('');     // Clear any previous error message
       
       animationButton.setDisabled(true);
 
     } else {
-      errorMessageDate.setValue('You must select Date');
+      errorMessageDate1.setValue('You must select Date');
     }
   }
 });
