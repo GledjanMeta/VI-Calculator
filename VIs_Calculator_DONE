@@ -2725,15 +2725,72 @@ var dateTypeSelector = ui.Select({
         datePanel2.style().set('shown', true);
     }
   },
-  style: { width: '65%', padding: '0px 10px' } // <--------- STYLE
+  style: { width: '60%', padding: '0px 0px 0px 10px' } // <--------- STYLE
 });
+
+
+
+
+
+// check Box for the calculation of the variation
+var checkVariation = ui.Checkbox({
+  label: 'Δ',
+  value: false,
+  onChange: function (value) {
+    print('Variation Check: ', value);
+    if(value){
+      variationYearPanel.style().set('shown', true);
+    }else{
+      variationYearPanel.style().set('shown', false);
+    }
+    
+  },
+  style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'left', padding: '0px' }
+});
+
 
 // Create a panel to hold the date inputs
 var dateModePanel = ui.Panel({
-  widgets: [type_T, dateTypeSelector],
+  widgets: [type_T, dateTypeSelector, checkVariation],
   layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
   style: { position: 'top-center', padding: '0px' }
 });
+
+
+
+// =============================== HERE Down ==============================================
+// Section of the year to calculate the variation
+var variation_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,
+  widgets: [
+    ui.Label({ value: 'Var ΔYear', style: widgetStyle })
+  ]
+});
+
+
+// Create a dropdown for the year
+var variationYearSelector = ui.Select({
+  items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+  placeholder: 'Δ Variation Year',
+  value: null,                            //Default value
+  onChange: function (value) {
+    var year = parseInt(value, 10);    // string to int
+    print('Variation Year: ', year);
+    errorMessageDate1.setValue('');    // Clear any previous error message
+  },
+  style: { width: '60%', padding: '0px 0px 0px 10px' }
+});
+
+
+
+// Create a panel to hold the date inputs
+var variationYearPanel = ui.Panel({
+  widgets: [variation_T, variationYearSelector ],
+  layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
+  style: { position: 'top-center', padding: '0px', shown: false }
+});
+
 
 
 // =============================================================================
@@ -3305,6 +3362,29 @@ var downloadButton;
 var layer;
 
 
+
+
+
+function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
+
+  // Filter the Landsat collection
+  var filteredCollection = L2_A.filterBounds(selected_Land)
+                               .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                               .filterDate(beginDate, lastDate)
+                               .select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11'])  // Select only the bands of interest
+                               .map(vegetationIndices)  // Apply vegetation indices function
+                               .select(selected_Index)  // Select the specified vegetation index
+                               .map(function(image) { return image.clip(selected_Land);})
+                               .mean()
+                               .clip(oliveGroves_Region);  // Clip to the region of interest
+
+  return filteredCollection;
+}
+
+
+
+
+
 // Function that adds the Index Mask layer to all the lands
 function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
   
@@ -3380,6 +3460,25 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Function that adds the Index Mask layer to a single land
 function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
 
@@ -3399,7 +3498,8 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
 
   // Filter the image collection
-  var img = L2_A.filterBounds(selectedLand)
+  var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+  /*var img = L2_A.filterBounds(selectedLand)
     .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
     .filterDate(startDate, endDate)
     .select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11'])    // Select only the bands of interest
@@ -3407,10 +3507,21 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     .select(selectedIndex)
     .map(function (image) { return image.clip(selectedLand); })
     .mean()
-    .clip(ulivetiRegion);
+    .clip(ulivetiRegion);*/
 
+  
+  if(checkVariation.getValue()){
+    
+    var yearVar = variationYearSelector.getValue();
+    var startDateVar = yearVar + startDate.substring(4);
+    var endDateVar = yearVar + endDate.substring(4);
+    
+    var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
 
-
+  }
+  
+  
+  
   //Get Year
   var year = startDate.split('-')[0];
 
@@ -3421,18 +3532,20 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     value: "Legend " + selectedIndex,
     style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
   });
+  
   var colorBar = ui.Thumbnail({
     image: ee.Image.pixelLonLat().select(0),
-    params: {
+
+    style: {{
       bbox: [0, 0, 1, 0.1],
       dimensions: '300x10',
       format: 'png',
       min: 0,
       max: 1,
       palette: index.palette
-    },
-    style: { stretch: 'horizontal', margin: '0 8px' }
-  });
+    } stretch: 'horizontal', margin: '0 8px' }
+  });  legendTitle.setValue('Legend ' + selectedIndex);
+
   var legendLabels = ui.Panel({
     widgets: [
       ui.Label(index.min.toString(), { margin: '4px 8px' }),
@@ -4079,7 +4192,8 @@ var controlPanel = ui.Panel({
     projectRights,
     data_T, 
     datePanel1, 
-    datePanel2, 
+    datePanel2,
+    variationYearPanel,
     dateModePanel, 
     index_T, 
     indexPanel, 
