@@ -2641,6 +2641,7 @@ var startDateTextbox = ui.Textbox({
 });
 
 
+var itemsVar = ['2017','2018','2019','2020','2021','2022','2023'];
 
 var variationYearSelector;
 // End Date BOX
@@ -2686,28 +2687,12 @@ var endDateTextbox = ui.Textbox({
             // Generate the items for the dropdown
             var todayYear = parseInt(today.split('-')[0], 10);
             var numYears = todayYear - endYear;
-            var itemsVar = [];
-            
             for (var i = 1; i < numYears; i++) {
               var year = endYear + i;
               itemsVar.push({ label: year, value: year.toString() });
             }
             
             print(itemsVar);
-            
-            variationYearSelector = ui.Select({
-              items: itemsVar,
-              placeholder: 'Δ Variation Year',
-              value: null,                            //Default value
-              onChange: function (value) {
-                var year = parseInt(value, 10);    // string to int
-                print('Variation Year: ', year);
-                errorMessageDate1.setValue('');    // Clear any previous error message
-              },
-              disabled: true,
-              style: { width: '60%', padding: '0px 0px 0px 10px' }
-            });
-            
             variationYearPanel.add(variationYearSelector);
             checkVariation.setDisabled(false);
 
@@ -2717,6 +2702,7 @@ var endDateTextbox = ui.Textbox({
   },
   style: boxStyle
 });
+
 
 
 
@@ -2801,10 +2787,22 @@ var variation_T = ui.Panel({
 });
 
 
+var variationYearSelector = ui.Select({
+  items: ['','2020'],
+  placeholder: 'Δ Variation Year',
+  value: null,                            //Default value
+  onChange: function (value) {
+    var year = parseInt(value, 10);    // string to int
+    print('Variation Year: ', year);
+    errorMessageDate1.setValue('');    // Clear any previous error message
+  },
+  disabled: true,
+  style: { width: '60%', padding: '0px 0px 0px 10px' }
+  });
 
 // Create a panel to hold the date inputs
 var variationYearPanel = ui.Panel({
-  widgets: [variation_T],
+  widgets: [variation_T, variationYearSelector],
   layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
   style: { position: 'top-center', padding: '0px', shown: false }
 });
