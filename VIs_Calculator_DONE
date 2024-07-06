@@ -1,5 +1,6 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
-var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
+var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
+    L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     PUGLIA = 
     /* color: #313131 */
     /* shown: false */
@@ -2249,11 +2250,10 @@ var L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
           [17.269556594517297, 40.64510426121669],
           [17.15258832931376, 40.615433523271726],
           [16.983055860037105, 40.56114687924574]]]),
-    logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
     ROI = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Puglia"),
     uliveti_North = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_North_Puglia"),
-    uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     uliveti_Central = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_Central_Puglia"),
+    uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                  VERSION 04/07/2024 10:00                                                            \\
@@ -2555,6 +2555,7 @@ var yearSelector = ui.Select({
     
     var year = parseInt(value, 10);    // string to int
     print('Year: ', year);
+    
     errorMessageDate1.setValue('');    // Clear any previous error message
     
     if(year !== 2023){
@@ -2666,31 +2667,24 @@ var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (startDate) {
-    if(isUpdating) return;  // Needed for the problem of textbox event firing twice
-    
     errorMessageDate2.setValue(''); 
+    
     if (!isValidDateFormat(startDate)) { // if not valid
       errorMessageDate2.setValue(''), 
-        errorMessageDate2.setValue('Date format is not YYYY-MM-DD.'); 
-      print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
-      isUpdating = true;
-      startDateTextbox.setValue(''); // Clear the invalid value
-      isUpdating = false;
+        errorMessageDate2.setValue('Start Date format is not YYYY-MM-DD.'); 
+      print('Error: Start Date format is incorrect. Please use YYYY-MM-DD.');
+      startDateTextbox.setValue('',false); // Clear the invalid value  (NO trigger)
       return;
     }else{ // if valid
         var startYear = parseInt(startDate.split('-')[0], 10);
         if (startYear < 2017) {
             print('Error: Start date cannot be before 2017.');
             errorMessageDate2.setValue('Start date cannot be before 2017.'); 
-            isUpdating = true;
-            startDateTextbox.setValue(''); // Clear the invalid value
-            isUpdating = false;
+            startDateTextbox.setValue('',false); // Clear the invalid value
         } else if (startDate > today) {
             print('Error: Start date cannot be in the future.');
             errorMessageDate2.setValue('Start date cannot be in the future.'); 
-            isUpdating = true;
-            startDateTextbox.setValue(''); // Clear the invalid value
-            isUpdating = false;
+            startDateTextbox.setValue('',false); // Clear the invalid value
         } else {
             errorMessageDate2.setValue(''); 
             endDateTextbox.setDisabled(false);
@@ -2704,6 +2698,7 @@ var startDateTextbox = ui.Textbox({
 });
 
 
+// Variable which contains the options of the ui.Select() of variations
 var itemsVar = [];
 
 // End Date BOX
@@ -2711,17 +2706,15 @@ var endDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (endDate) {
-
-    if(isUpdating) return;  // Needed for the problem of textbox event firing twice
-
     errorMessageDate2.setValue(''); 
+    checkVariation.setValue(false);
+    checkVariation.setDisabled(true);
+
     if (!isValidDateFormat(endDate)) { // if not valid
       errorMessageDate2.setValue(''), 
-        errorMessageDate2.setValue('Date format is not YYYY-MM-DD.'); 
-      print('Error: Date format is incorrect. Please use YYYY-MM-DD.');
-      isUpdating = true;
-      endDateTextbox.setValue(''); // Clear the invalid value
-      isUpdating = false;
+        errorMessageDate2.setValue('End Date format is not YYYY-MM-DD.'); 
+      print('Error: End Date format is incorrect. Please use YYYY-MM-DD.');
+      endDateTextbox.setValue('',false); // Clear the invalid value
       return;
     }else{ // if valid
         var startYear = parseInt(startDateTextbox.getValue().split('-')[0], 10);
@@ -2730,28 +2723,19 @@ var endDateTextbox = ui.Textbox({
         if (endYear < 2017) {
             print('Error: End date cannot be before 2017.');
             errorMessageDate2.setValue('End date cannot be before 2017.'); 
-            isUpdating = true;
-            endDateTextbox.setValue(''); // Clear the invalid value
-            isUpdating = false;
+            endDateTextbox.setValue('',false); // Clear the invalid value
         } else if (endDate > today) {
             print('Error: End date cannot be in the future.');
             errorMessageDate2.setValue('End date cannot be in the future.'); 
-            isUpdating = true;
-            endDateTextbox.setValue(''); // Clear the invalid value
-            isUpdating = false;
+            endDateTextbox.setValue('',false); // Clear the invalid value
         } else if (endDate === startDateTextbox.getValue()) {
             print('Error: Start date and End date cannot be the same.');
-            errorMessageDate2.setValue('Start date same as End date.'); 
-            isUpdating = true;
-            endDateTextbox.setValue(''); // Clear the invalid value
-            isUpdating = false;
-            
+            errorMessageDate2.setValue('Start date cannot be same as End date.'); 
+            endDateTextbox.setValue('',false); // Clear the invalid value
         } else if (endYear < startYear) {
             print('Error: End Year has to GTE to Start Year.');
             errorMessageDate2.setValue('End ≥ Start Year.'); 
-            isUpdating = true;
-            endDateTextbox.setValue(''); // Clear the invalid value
-            isUpdating = false;   
+            endDateTextbox.setValue('',false); // Clear the invalid value
         }else {
             errorMessageDate2.setValue(''); 
             print('End date: ', endDate);
@@ -2854,6 +2838,7 @@ var dateTypeSelector = ui.Select({
   placeholder: '▤ Select',
   value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
+    checkVariation.setValue(false);
     checkVariation.setDisabled(true);
     print('Date Type: ', value);
     if (value === 'YYYY') {
@@ -2874,6 +2859,7 @@ var checkVariation = ui.Checkbox({
   label: 'Δ',
   value: false,
   onChange: function (value) {
+    
     print('Variation Check: ', value);
     
     if(value){
@@ -2886,6 +2872,8 @@ var checkVariation = ui.Checkbox({
   disabled:true,
   style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'left', padding: '0px' }
 });
+
+
 
 
 // Create a panel to hold the date inputs
