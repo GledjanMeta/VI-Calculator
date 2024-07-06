@@ -3148,7 +3148,6 @@ checkboxNord.onChange(function (checked) {
     if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
   }
 });
-
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
@@ -3161,7 +3160,6 @@ checkboxCentrale.onChange(function (checked) {
   }
   
 });
-
 checkboxSouth.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('South');
@@ -3272,7 +3270,8 @@ var drawButton = ui.Button({
   label: '✎ DRAW ROI',
   onClick: function () {
     drawingTools.setDrawModes(['point', 'polygon']);
-    buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+    
+    if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); } //buttonsPanel.add(returnButton);
       drawEditPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false);
     map.add(title);
