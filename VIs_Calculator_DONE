@@ -2763,62 +2763,67 @@ var endDateTextbox = ui.Textbox({
             print('End date: ', endDate);
             var temps ;
             
-            // Switch statement to handle different cases based on endYear
-            switch (endYear) {
-              case 2017:
-                temps = [
-                  { label: '< 2017 ➫ 2018 >', value: '2018' },
-                  { label: '< 2017 ➫ 2019 >', value: '2019' },
-                  { label: '< 2017 ➫ 2020 >', value: '2020' },
-                  { label: '< 2017 ➫ 2021 >', value: '2021' },
-                  { label: '< 2017 ➫ 2022 >', value: '2022' },
-                  { label: '< 2017 ➫ 2023 >', value: '2023' }
-                ];
-                break;
-              case 2018:
-                temps = [
-                  { label: '< 2018 ➫ 2019 >', value: '2019' },
-                  { label: '< 2018 ➫ 2020 >', value: '2020' },
-                  { label: '< 2018 ➫ 2021 >', value: '2021' },
-                  { label: '< 2018 ➫ 2022 >', value: '2022' },
-                  { label: '< 2018 ➫ 2023 >', value: '2023' }
-                ];
-                break;
-              case 2019:
-                temps = [
-                  { label: '< 2019 ➫ 2020 >', value: '2020' },
-                  { label: '< 2019 ➫ 2021 >', value: '2021' },
-                  { label: '< 2019 ➫ 2022 >', value: '2022' },
-                  { label: '< 2019 ➫ 2023 >', value: '2023' }
-                ];
-                break;
-              case 2020:
-                temps = [
-                  { label: '< 2020 ➫ 2021 >', value: '2021' },
-                  { label: '< 2020 ➫ 2022 >', value: '2022' },
-                  { label: '< 2020 ➫ 2023 >', value: '2023' }
-                ];
-                break;
-              case 2021:
-                temps = [
-                  { label: '< 2021 ➫ 2022 >', value: '2022' },
-                  { label: '< 2021 ➫ 2023 >', value: '2023' }
-                ];
-                break;
-              case 2022:
-                temps = [
-                  { label: '< 2022 ➫ 2023 >', value: '2023' }
-                ];
-                break;
-              default:
-                // Disable variationYearSelector or handle default behavior
-                variationYearSelector.setDisabled(true);
+            if(endYear !== 2023){
+              // Switch statement to handle different cases based on endYear
+              switch (endYear) {
+                case 2017:
+                  temps = [
+                    { label: '< 2017 ➫ 2018 >', value: '2018' },
+                    { label: '< 2017 ➫ 2019 >', value: '2019' },
+                    { label: '< 2017 ➫ 2020 >', value: '2020' },
+                    { label: '< 2017 ➫ 2021 >', value: '2021' },
+                    { label: '< 2017 ➫ 2022 >', value: '2022' },
+                    { label: '< 2017 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2018:
+                  temps = [
+                    { label: '< 2018 ➫ 2019 >', value: '2019' },
+                    { label: '< 2018 ➫ 2020 >', value: '2020' },
+                    { label: '< 2018 ➫ 2021 >', value: '2021' },
+                    { label: '< 2018 ➫ 2022 >', value: '2022' },
+                    { label: '< 2018 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2019:
+                  temps = [
+                    { label: '< 2019 ➫ 2020 >', value: '2020' },
+                    { label: '< 2019 ➫ 2021 >', value: '2021' },
+                    { label: '< 2019 ➫ 2022 >', value: '2022' },
+                    { label: '< 2019 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2020:
+                  temps = [
+                    { label: '< 2020 ➫ 2021 >', value: '2021' },
+                    { label: '< 2020 ➫ 2022 >', value: '2022' },
+                    { label: '< 2020 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2021:
+                  temps = [
+                    { label: '< 2021 ➫ 2022 >', value: '2022' },
+                    { label: '< 2021 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2022:
+                  temps = [
+                    { label: '< 2022 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                default:
+                  // Disable variationYearSelector or handle default behavior
+                  variationYearSelector.setDisabled(true);
+              }
+  
+              var varYearSelector = updateVarYearOptions(temps);
+              //variationYearPanel.add(variation_T);
+              variationYearPanel.add(varYearSelector);
+              checkVariation.setDisabled(false);
+            }else{
+              checkVariation.setValue(false);
+              checkVariation.setDisabled(true);
             }
-
-            var varYearSelector = updateVarYearOptions(temps);
-            //variationYearPanel.add(variation_T);
-            variationYearPanel.add(varYearSelector);
-            checkVariation.setDisabled(false);
         }
         return;
     }
