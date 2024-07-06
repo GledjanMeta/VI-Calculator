@@ -2967,7 +2967,7 @@ var checkboxPanel = ui.Panel({
 
 // controlPanel.add(5,checkboxPanel);    <----------------------------------- HERE
 
-// =============================================================================
+// ============================================================================= UNTIL HERE OK
 // Function to remove all markers and layers
 function clearAllMarkers() {
   // Clear any drawn geometries using the drawing tools
@@ -3009,7 +3009,7 @@ function Edit() {
 var drawEditPanel = ui.Panel({
   widgets: [clearSelection],
   layout: ui.Panel.Layout.flow('horizontal'),
-  style: { stretch: 'horizontal', shown: false, position: 'bottom-center' }
+  style: { stretch: 'horizontal', position: 'bottom-center', shown: false }
 });
 
 
@@ -3034,6 +3034,7 @@ var chooseButton = ui.Button({
   },
   style: roiButtonStyle,
 });
+
 
 var drawButton = ui.Button({
   label: '✎ DRAW ROI',
@@ -3195,13 +3196,10 @@ function handlePoint(geom, isPoint) {
           } else if(graphTypeSelector.getValue() === 'default'){
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
-          }else{
+          } else {
               graphButton.setDisabled(true);
               returnButton.setDisabled(true);
           }
-          
-          
-          
         }
 
         //print(selectedLand.getInfo());
@@ -3257,7 +3255,7 @@ drawingTools.onDraw(function (event) {
 // MAP Section
 // =============================================================================
 
-//Button that opens the panel
+//Button that opens the panel  OK
 var openButton = ui.Button({
   label: 'Open Panel',
   imageUrl: bootstrap.IconName('launch'),
