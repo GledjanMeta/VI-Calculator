@@ -2559,40 +2559,74 @@ var yearSelector = ui.Select({
   placeholder: '⌨︎ Select Year',
   value: null,                            //Default value
   onChange: function (value) {
+    
     var year = parseInt(value, 10);    // string to int
     print('Year: ', year);
     errorMessageDate1.setValue('');    // Clear any previous error message
     
-    
-    var temps ;
-            
-            switch (year) {
-            case 2017:
-              temps = ['2018','2019','2020','2021','2022','2023'];
-              break;
-            case 2018:
-              temps = ['2019','2020','2021','2022','2023'];
-              break;
-            case 2019:
-              temps = ['2020','2021','2022','2023'];
-              break;
-            case 2020:
-              temps = ['2021','2022','2023'];
-              break;
-            case 2021:
-              temps = ['2022','2023'];
-              break;
-            case 2022:
-              temps = ['2023'];
-              break;
-            default: 
-              variationYearSelector.setDisabled(true);
-            }
-            
-            var varYearSelector = updateVarYearOptions(temps);
-            //variationYearPanel.add(variation_T);
-            variationYearPanel.add(varYearSelector);
-            checkVariation.setDisabled(false);
+    if(year !== 2023){
+      var temps ;
+      // Switch statement to handle different cases based on endYear
+      switch (year) {
+        case 2017:
+          temps = [
+            { label: '< 2017 ➫ 2018 >', value: '2018' },
+            { label: '< 2017 ➫ 2019 >', value: '2019' },
+            { label: '< 2017 ➫ 2020 >', value: '2020' },
+            { label: '< 2017 ➫ 2021 >', value: '2021' },
+            { label: '< 2017 ➫ 2022 >', value: '2022' },
+            { label: '< 2017 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2018:
+          temps = [
+            { label: '< 2018 ➫ 2019 >', value: '2019' },
+            { label: '< 2018 ➫ 2020 >', value: '2020' },
+            { label: '< 2018 ➫ 2021 >', value: '2021' },
+            { label: '< 2018 ➫ 2022 >', value: '2022' },
+            { label: '< 2018 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2019:
+          temps = [
+            { label: '< 2019 ➫ 2020 >', value: '2020' },
+            { label: '< 2019 ➫ 2021 >', value: '2021' },
+            { label: '< 2019 ➫ 2022 >', value: '2022' },
+            { label: '< 2019 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2020:
+          temps = [
+            { label: '< 2020 ➫ 2021 >', value: '2021' },
+            { label: '< 2020 ➫ 2022 >', value: '2022' },
+            { label: '< 2020 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2021:
+          temps = [
+            { label: '< 2021 ➫ 2022 >', value: '2022' },
+            { label: '< 2021 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2022:
+          temps = [
+            { label: '< 2022 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        default:
+          // Disable variationYearSelector or handle default behavior
+          variationYearSelector.setDisabled(true);
+      }    
+      
+      var varYearSelector = updateVarYearOptions(temps);
+      //variationYearPanel.add(variation_T);
+      variationYearPanel.add(varYearSelector);
+      checkVariation.setDisabled(false);
+    }else{
+      checkVariation.setValue(false);
+      checkVariation.setDisabled(true);  
+    }
+
   },
   style: boxStyle
 });
@@ -2604,6 +2638,8 @@ var datePanel1 = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
   style: { position: 'top-center', padding: '10px', shown: false} // hidden by default
 });
+
+
 
 
 // =============================================================================
@@ -2627,8 +2663,9 @@ function isValidDateFormat(dateString) {
   return dateString === date.toISOString().split('T')[0];
 }
 
-
+// Variable to avoiud duplication of msg PROBLEM OF ui.Textbox()
 var isUpdating = false;
+
 // Start Date BOX
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2726,29 +2763,58 @@ var endDateTextbox = ui.Textbox({
             print('End date: ', endDate);
             var temps ;
             
+            // Switch statement to handle different cases based on endYear
             switch (endYear) {
-            case 2017:
-              temps = ['< 2017 ➫ 2018 >','2019','2020','2021','2022','2023'];
-              break;
-            case 2018:
-              temps = ['2019','2020','2021','2022','2023'];
-              break;
-            case 2019:
-              temps = ['2020','2021','2022','2023'];
-              break;
-            case 2020:
-              temps = ['2021','2022','2023'];
-              break;
-            case 2021:
-              temps = ['2022','2023'];
-              break;
-            case 2022:
-              temps = ['2023'];
-              break;
-            default: 
-              variationYearSelector.setDisabled(true);
+              case 2017:
+                temps = [
+                  { label: '< 2017 ➫ 2018 >', value: '2018' },
+                  { label: '< 2017 ➫ 2019 >', value: '2019' },
+                  { label: '< 2017 ➫ 2020 >', value: '2020' },
+                  { label: '< 2017 ➫ 2021 >', value: '2021' },
+                  { label: '< 2017 ➫ 2022 >', value: '2022' },
+                  { label: '< 2017 ➫ 2023 >', value: '2023' }
+                ];
+                break;
+              case 2018:
+                temps = [
+                  { label: '< 2018 ➫ 2019 >', value: '2019' },
+                  { label: '< 2018 ➫ 2020 >', value: '2020' },
+                  { label: '< 2018 ➫ 2021 >', value: '2021' },
+                  { label: '< 2018 ➫ 2022 >', value: '2022' },
+                  { label: '< 2018 ➫ 2023 >', value: '2023' }
+                ];
+                break;
+              case 2019:
+                temps = [
+                  { label: '< 2019 ➫ 2020 >', value: '2020' },
+                  { label: '< 2019 ➫ 2021 >', value: '2021' },
+                  { label: '< 2019 ➫ 2022 >', value: '2022' },
+                  { label: '< 2019 ➫ 2023 >', value: '2023' }
+                ];
+                break;
+              case 2020:
+                temps = [
+                  { label: '< 2020 ➫ 2021 >', value: '2021' },
+                  { label: '< 2020 ➫ 2022 >', value: '2022' },
+                  { label: '< 2020 ➫ 2023 >', value: '2023' }
+                ];
+                break;
+              case 2021:
+                temps = [
+                  { label: '< 2021 ➫ 2022 >', value: '2022' },
+                  { label: '< 2021 ➫ 2023 >', value: '2023' }
+                ];
+                break;
+              case 2022:
+                temps = [
+                  { label: '< 2022 ➫ 2023 >', value: '2023' }
+                ];
+                break;
+              default:
+                // Disable variationYearSelector or handle default behavior
+                variationYearSelector.setDisabled(true);
             }
-            
+
             var varYearSelector = updateVarYearOptions(temps);
             //variationYearPanel.add(variation_T);
             variationYearPanel.add(varYearSelector);
@@ -2801,7 +2867,6 @@ var dateTypeSelector = ui.Select({
   },
   style: { width: '60%', padding: '0px 0px 0px 10px' } // <--------- STYLE
 });
-
 
 
 
@@ -3594,7 +3659,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     print('endDateVar: ', endDateVar);
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
-    img = imgVar.subtract(img) //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
+    img = imgVar.subtract(img); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
     
     print(img);
 
@@ -3670,8 +3735,8 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 
 
   // Add download button to download VIs panel
-  downloadVI.add(downloadButton)
-  controlPanel.add(downloadVI)
+  downloadVI.add(downloadButton);
+  controlPanel.add(downloadVI);
   
   map.add(layer);
   map.add(legend);
@@ -4106,7 +4171,7 @@ var runButton = ui.Button({
         }
       }
 
-      print('Adding Mask...')
+      print('Adding Mask...');
       //ADD MASK
       
       if(graphTypeSelector.getValue() === 'differentLands' ){
@@ -4158,7 +4223,7 @@ var graphButton = ui.Button({
 
     if (startDate && endDate && selectedLands && ulivetiRegion) {
       
-      print('Calculating Graphs...')
+      print('Calculating Graphs...');
       //Calculate function
       if(graphTypeSelector.getValue() === 'differentLands' ){
          addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);  // I takes the last land selected
