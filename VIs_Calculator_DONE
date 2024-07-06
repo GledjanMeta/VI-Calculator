@@ -2679,7 +2679,7 @@ var endDateTextbox = ui.Textbox({
             isUpdating = true;
             endDateTextbox.setValue(''); // Clear the invalid value
             isUpdating = false;
-        } else if ( diffMonth < 3 ) {
+        } else if ( diffMonth < 3.0 ) {
             print('Error: Start and End date have to differe at least three months.');
             errorMessageDate2.setValue('Start and End date have to differe at least three months.'); 
             isUpdating = true;
