@@ -2294,7 +2294,7 @@ var helpStyle = { color: '#000000', fontWeight: 'bold', textAlign: 'top-center',
 // Close Button style
 var closeButtonStyle = { fontSize: '26px', position: 'top-left', color: '#000000',padding: '5px', margin: '5px', width: '80px'};
 // VIstyle
-var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' }
+var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' };
 
 
 //Defined visualization parameters with color palettes
@@ -2533,6 +2533,7 @@ var projectRights = ui.Label({ value: 'All rights reserved © 2024 META Gledjan.
 
 
 // =============================================================================
+// =============================================================================
 // Label to display error messages
 var errorMessageDate1 = ui.Label('', { color: 'red' }); // ui.Label(value, style)
 
@@ -2658,10 +2659,6 @@ function isValidDateFormat(dateString) {
 }
 
 
-
-// Variable to avoiud duplication of msg PROBLEM OF ui.Textbox()
-var isUpdating = false;
-
 // Start Date BOX
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2704,7 +2701,6 @@ var startDateTextbox = ui.Textbox({
   },
   style: boxStyle 
 });
-
 
 // Variable which contains the options of the ui.Select() of variations
 var itemsVar = [];
@@ -2830,6 +2826,7 @@ var datePanel2 = ui.Panel({
 
 
 
+
 // =============================================================================
 // Section of date type selection
 var type_T = ui.Panel({
@@ -2846,8 +2843,11 @@ var dateTypeSelector = ui.Select({
   placeholder: '▤ Select',
   value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
-    checkVariation.setValue(false);
-    checkVariation.setDisabled(true);
+    errorMessageDate1.setValue(''); 
+    errorMessageDate2.setValue(''); 
+    checkVariation.setValue(false),  //checkVariation.setValue(false, true)
+     checkVariation.setDisabled(true);
+    
     print('Date Type: ', value);
     if (value === 'YYYY') {
       datePanel1.style().set('shown', true),
@@ -2867,7 +2867,6 @@ var checkVariation = ui.Checkbox({
   label: 'Δ',
   value: false,
   onChange: function (value) {
-    
     print('Variation Check: ', value);
     
     if(value){
@@ -2893,7 +2892,7 @@ var dateModePanel = ui.Panel({
 
 
 
-// =============================== HERE Down ==============================================
+// =============================================================================
 // Section of the year to calculate the variation
 var variation_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
@@ -2917,9 +2916,9 @@ function updateVarYearOptions(newItems) {
     placeholder: 'Δ Variation Year',
     value: null,                            //Default value
     onChange: function (value) {
+      errorMessageDate1.setValue('');    // Clear any previous error message
       var year = parseInt(value, 10);    // string to int
       print('Variation Year: ', year);
-      errorMessageDate1.setValue('');    // Clear any previous error message
     },
     style: { width: '60%', padding: '0px 0px 0px 10px' }
     });
@@ -2941,6 +2940,8 @@ var variationYearPanel = ui.Panel({
 
 
 
+
+// =============================================================================
 // =============================================================================
 // Label to display error messages
 var errorMessageIndex = ui.Label('', { color: 'red' });
@@ -3059,12 +3060,11 @@ var indexSelector = ui.Select({
   placeholder: '▤ Select an index',
   value: null,
   onChange: function (selectedIndex) {
-    runButton.setDisabled(false);
+    runButton.setDisabled(false);  // <----------------------------------------------------- HERE ?
     
-    if(!isFirstExecution2){          //downloadVI.widgets().contains(downloadButton)
-     print('hyra......')
+    if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
       controlPanel.remove(downloadVI),
-      downloadVI.remove(downloadButton);
+        downloadVI.remove(downloadButton);
       
       if (controlPanel.widgets().contains(animationButton)) {
         controlPanel.remove(animationButton);
@@ -3075,6 +3075,13 @@ var indexSelector = ui.Select({
   },
   style: boxStyle
 });
+
+
+
+
+
+
+
 
 
 
