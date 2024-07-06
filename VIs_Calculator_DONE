@@ -2608,7 +2608,7 @@ var startDateTextbox = ui.Textbox({
       isUpdating = false;
       return;
     }else{ // if valid
-        var startYear = parseInt(startDate.split('-')[0]);
+        var startYear = parseInt(startDate.split('-')[0], 10);
         if (startYear < 2017) {
             print('Error: Start date cannot be before 2017.');
             errorMessageDate2.setValue('Start date cannot be before 2017.'); 
@@ -2639,8 +2639,8 @@ var endDateTextbox = ui.Textbox({
   value: null,
   onChange: function (endDate) {
 
-   if(isUpdating) return;  // Needed for the problem of textbox event firing twice
-    
+    if(isUpdating) return;  // Needed for the problem of textbox event firing twice
+
     errorMessageDate2.setValue(''); 
     if (!isValidDateFormat(endDate)) { // if not valid
       errorMessageDate2.setValue(''), 
@@ -2651,7 +2651,7 @@ var endDateTextbox = ui.Textbox({
       isUpdating = false;
       return;
     }else{ // if valid
-        var endYear = parseInt(endDate.split('-')[0]);
+        var endYear = parseInt(endDate.split('-')[0], 10);
         if (endYear < 2017) {
             print('Error: End date cannot be before 2017.');
             errorMessageDate2.setValue('End date cannot be before 2017.'); 
@@ -2708,6 +2708,7 @@ var dateTypeSelector = ui.Select({
   value: 'YYYY-MM-DD',  //Default value
   onChange: function (value) {
     print('Date Type: ', value);
+    
     if (value === 'YYYY') {
       datePanel1.style().set('shown', true),
         datePanel2.style().set('shown', false);
@@ -2716,7 +2717,7 @@ var dateTypeSelector = ui.Select({
         datePanel2.style().set('shown', true);
     }
   },
-  style: { width: '65%', padding: '0px 10px' }
+  style: { width: '65%', padding: '0px 10px' } // <--------- STYLE
 });
 
 // Create a panel to hold the date inputs
@@ -2847,17 +2848,21 @@ var indexSelector = ui.Select({
   onChange: function (selectedIndex) {
     runButton.setDisabled(false);
     
-    if(isFirstExecution2 === false){ //downloadVI.widgets().contains(downloadButton)
+    if(!isFirstExecution2){          //downloadVI.widgets().contains(downloadButton)
+     print('hyra......')
       controlPanel.remove(downloadVI),
       downloadVI.remove(downloadButton);
+      
+      if (controlPanel.widgets().contains(animationButton)) {
+        controlPanel.remove(animationButton);
+      }
     }
-    if (controlPanel.widgets().contains(animationButton)) {
-      controlPanel.remove(animationButton);
-    }
+    
     print('Selected index: ', selectedIndex);
   },
-  style: { width: '300px', padding: '0px' }
+  style: boxStyle
 });
+
 
 
 // HELP Button
@@ -2871,6 +2876,7 @@ var VIHelp_Button = ui.Button({
   }
 });
 
+
 //Close HELP Button
 var CloseButtonExplainedIndices = ui.Button({
   label: 'Close', 
@@ -2882,7 +2888,10 @@ var CloseButtonExplainedIndices = ui.Button({
   }
 });
 
+// Add close button to the help panel
+explained_VI.add(CloseButtonExplainedIndices);
 
+// Help Panel
 var VIHelp_Panel = ui.Panel({
   widgets: [indexSelector, VIHelp_Button],
   layout: ui.Panel.Layout.flow('horizontal'),
@@ -2896,7 +2905,6 @@ var indexPanel = ui.Panel({
   style: { position: 'top-center', padding: '10px 0px' },
 });
 
-explained_VI.add(CloseButtonExplainedIndices);
 
 
 // =============================================================================
