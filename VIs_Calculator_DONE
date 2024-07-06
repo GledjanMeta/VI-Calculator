@@ -2274,7 +2274,7 @@ var rightsStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", bac
 // Widget style
 var widgetStyle = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };
 // textBoxStyle
-var boxStyle = { width: '300px', padding: '0px' } 
+var boxStyle = { width: '300px', padding: '0px' };
 // Widget Panel style
 var widgetPanelStyle = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };
 // Download Panel style
@@ -2318,13 +2318,6 @@ var visParams = {
   GCI:   { min: 0, max: 10, palette: ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#969696', '#737373', '#1a9641'] },
   RECI:  { min: 0, max: 10, palette: ['#f7f7f7', '#d9d9d9', '#bdbdbd', '#969696', '#737373', '#1a9641'] }
 };
-
-
-
-
-
-
-
 
 //==============================================================================
 // END STYLE Section
@@ -2663,6 +2656,8 @@ function isValidDateFormat(dateString) {
   return dateString === date.toISOString().split('T')[0];
 }
 
+
+
 // Variable to avoiud duplication of msg PROBLEM OF ui.Textbox()
 var isUpdating = false;
 
@@ -2671,7 +2666,6 @@ var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
   value: null,
   onChange: function (startDate) {
-
     if(isUpdating) return;  // Needed for the problem of textbox event firing twice
     
     errorMessageDate2.setValue(''); 
