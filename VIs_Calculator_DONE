@@ -3454,7 +3454,7 @@ function handlePoint(geom, isPoint) {
           selectedLand = geom; //???
           selectedLands.push(geom);
           
-          if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
+          if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length > 2) {
               graphButton.setDisabled(false);
               runButton.setDisabled(false);
               returnButton.setDisabled(false);
@@ -3861,12 +3861,12 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
       
       img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
       //Add
-      layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + ' Land_' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+      layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + ' Land ' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
       map.add(layer);
       
     }else{
       
-      layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land ' + (landCounter + 1));   
+      layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + ' Land ' + (landCounter + 1));   
       map.add(layer);
     }
       
@@ -3884,18 +3884,14 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
   // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
   // Function to union all polygons in the list iteratively.
 
-   // Convert FeatureCollection to ee.List
-  var eeSelectedLands = selectedLands.toList(selectedLands.size());
+   // Reduce the FeatureCollection to a single MultiPolygon
+  var combinedLands = ee.FeatureCollection(selected_Lands)
+    .geometry()
+    .geometries()
+    .iterate(function(geometry, accumulator) {
+      return ee.Geometry(accumulator).union(geometry);
+    }, ee.Geometry.MultiPolygon([]));
 
-  // Initialize an empty MultiPolygon geometry
-  var initialGeometry = ee.Geometry.MultiPolygon([]);
-
-  // Iterate through the selectedLands and combine them
-  var combinedLands = eeSelectedLands.iterate(function(feature, result) {//var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
-    var polygon = ee.Feature(feature).geometry();
-    return ee.Geometry(result).union(polygon);
-  }, initialGeometry);
-  
   
   // Calculate the min and the max values of img
   getMinMax(img, combinedLands, selectedIndex, handleMinMax);
@@ -3922,12 +3918,11 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
   controlPanel.add(downloadVI);
   
   // Add the properties in the legend panel called legend
-  legend.add(legendTitle);
-  legend.add(colorBar);
-  legend.add(legendLabels);
   map.add(legend);
   isFirstExecution = false;
 }
+
+
 
 // ==================================<< END MASK FUNCTIONS >>===================================================
 
