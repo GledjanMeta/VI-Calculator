@@ -3183,7 +3183,7 @@ var checkboxPanel = ui.Panel({
 
 // controlPanel.add(5,checkboxPanel);    <----------------------------------- HERE
 
-// ============================================================================= UNTIL HERE OK
+// ============================================================================= 
 // Function to remove all markers and layers
 function clearAllMarkers() {
   // Clear any drawn geometries using the drawing tools
@@ -3206,20 +3206,19 @@ function clearAllMarkers() {
 var clearSelection = ui.Button('Clear ROI Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
 
 function Edit() {
-  map.clear();
-  clearAllMarkers();
-  drawingTools.setDrawModes(['point', 'polygon']);
-  map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); });
-  // MAYBE I WILL REMOVE 
-  map.style().set('cursor', 'hand');
-  map.add(positionButton);
-  map.add(openButton);
-  map.style().set('cursor', 'hand');
-  openButton.style().set('shown', false);
-  map.add(site_puglia);
-  map.setOptions('TERRAIN');
-  map.add(title); 
+  clearAllMarkers(),
+    drawingTools.setDrawModes(['point', 'polygon']),
+    openButton.style().set('shown', false),
+    map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
+    map.style().set('cursor', 'hand'),
+    map.add(positionButton),
+    map.add(openButton),
+    map.add(site_puglia),
+    map.add(title),
+    map.clear(),
+    map.setOptions('TERRAIN');
 }
+
 
 // Create a horizontal panel for Edit Button
 var drawEditPanel = ui.Panel({
@@ -3263,18 +3262,15 @@ var chooseButton = ui.Button({
   style: roiButtonStyle,
 });
 
-
-
 // Button to Draw ROI
 var drawButton = ui.Button({
   label: '✎ DRAW ROI',
   onClick: function () {
-    drawingTools.setDrawModes(['point', 'polygon']);
+    drawingTools.setDrawModes(['point', 'polygon']),
+    drawEditPanel.style().set('shown', true);
     if(landTypeSelector.getValue() !== 'differentLands'){ landTypeSelector.setValue('sameLand', true);}
     if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); map.add(title); } //buttonsPanel.add(returnButton);
-    drawEditPanel.style().set('shown', true),
     roiButtonsPanel.style().set('shown', false);
-
   },
   style: roiButtonStyle,
 });
@@ -3286,6 +3282,7 @@ var roiButtonsPanel = ui.Panel({
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal', position: 'bottom-center' }
 });
+
 
 // =============================================================================
 // =============================================================================
@@ -3302,10 +3299,10 @@ var land_T = ui.Panel({
 var landTypeSelector = ui.Select({
   items: [
     { label: "1.Default", value: 'default' },
-    { label: "2.One Region ", value: 'sameLand' },
-    { label: "3.Different Regions", value: 'differentLands' },
+    { label: "2.One Land ", value: 'sameLand' },
+    { label: "3.Different Lands", value: 'differentLands' },
   ],
-  placeholder: '▤ Select the type of graph',
+  placeholder: '▤ Select the type of Land',
   value: null,
   onChange: function (value) {
     if(value === 'sameLand' || value === 'differentLands' ){
@@ -3328,7 +3325,7 @@ var landTypeSelector = ui.Select({
     }else{
       print(value);
     }
-    print('Selected type of Graph: ', value);
+    print('Selected type of Land: ', value);
   },
   style: { width: '60%', padding: '0px 10px' }
 });
@@ -3346,14 +3343,6 @@ var landTypePanel = ui.Panel({
 // =============================================================================
 // END LEFT Panel Section
 // =============================================================================
-
-
-
-
-
-
-
-
 
 
 
@@ -3395,7 +3384,6 @@ function handlePoint(geom, isPoint) {
     regions.map(function (reg) { return reg.polygon.contains(pointGeometry); })
   );
 
-  print(containmentResults);
   // Evaluate all containment results in a single pass
   containmentResults.evaluate(function (results) {
     
@@ -3413,7 +3401,8 @@ function handlePoint(geom, isPoint) {
         // Update checkboxes 
         if (isPoint) {
           updateCheckboxes(regionName);
-           print('Hello');
+           print('Point.');
+           
           switch (regionName) {
             case 'North':
               selectedLand = Puglia_North;
@@ -3461,6 +3450,7 @@ function handlePoint(geom, isPoint) {
   });
 }
 
+
 // Function to handle drawn geometries
 function handleDrawnGeometries(geom) {
   var geomType = geom.type().getInfo();
@@ -3485,17 +3475,13 @@ function handleDrawnGeometries(geom) {
 
 // Handle the drawing event
 drawingTools.onDraw(function (event) {
-  // Continue drawing without stopping the drawing tools
-  handleDrawnGeometries(event);
+  handleDrawnGeometries(event);  // Continue drawing without stopping the drawing tools
 });
+
 
 // =============================================================================
 //  END: ADD Point | Draw Polygon  FUNCTIONALITY
 // =============================================================================
-
-
-
-
 
 
 
@@ -3545,7 +3531,8 @@ var downloadButton;
 var layer;
 
 
-// FUNCTIONS
+// ==================================<< BEGIN FUNCTIONS >>================================================
+
 // Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
@@ -3576,129 +3563,8 @@ function getLabelForValue(itemsList, value) {
 }
 
 
-
-// Function that adds the Index Mask layer to all the lands
-function addIndexLayer(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion) {
-  
-  // Clear previous layers and legends if it's not the first execution
-  if (!isFirstExecution) {
-    map.clear(); // Clear all layers from the map
-    legend.clear(); // Clear the legend
-  }
-  
-  var index = visParams[selectedIndex];
-  
- //Get Year
-  var year = startDate.split('-')[0];
-  var varSet = false;
-  
-  if(checkVariation.getValue()){ // if true/checked
-      var yearVar = variationYearSelector.getValue();
-      var activeList = variationYearSelector.items();
-      var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
-      
-      var startDateVar;
-      var endDateVar;
-      
-      if(dateTypeSelector.getValue() === 'YYYY'){
-        startDateVar = yearVar + startDate.substring(4);
-        endDateVar = yearVar + endDate.substring(4);
-      }else{
-        if(startDate.split('-')[0] === endDate.split('-')[0]){
-           startDateVar = yearVar + startDate.substring(4);
-           endDateVar = yearVar + endDate.substring(4);
-        }else{
-            // Convert yearVar to integer and subtract 1 for startDateVar
-            var startYearVar = parseInt(yearVar, 10) - 1;
-            
-            // Ensure the start date and end date have the correct year part
-            startDateVar = startYearVar.toString() + startDate.substring(4);
-            endDateVar = yearVar + endDate.substring(4);
-        }
-      }
-      
-      
-      print('startDateVar: ', startDateVar);
-      print('endDateVar: ', endDateVar);
-      varSet = true;
-  }
-
-
-
-  // Loop through each selected land area
-  selectedLands.forEach(function(selectedLand, landCounter) {
-    
-
-      // Filter the image collection for the selected land area and time range
-    var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
-    
-    if(varSet){
-      var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
-      img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
-      //Add
-      layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + 'Land ' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
-      map.add(layer);
-
-    }else{
-      
-      layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land ' + (landCounter + 1));   
-      map.add(layer);
-    }
-      
-    
-  });
-
-
-
-  //---------------  Create the Legend for the selected Index -----------------\\
-
-  // Variable which conatins the title of the Legend
-  var legendTitle = ui.Label({
-    value: "Legend " + selectedIndex,
-    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
-  });
-  var colorBar = ui.Thumbnail({
-    image: ee.Image.pixelLonLat().select(0),
-    params: {
-      bbox: [0, 0, 1, 0.1],
-      dimensions: '300x10',
-      format: 'png',
-      min: 0,
-      max: 1,
-      palette: index.palette
-    },
-    style: { stretch: 'horizontal', margin: '0 8px' }
-  });
-  var legendLabels = ui.Panel({
-    widgets: [
-      ui.Label(index.min.toString(), { margin: '4px 8px' }),
-      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(index.max.toString(), { margin: '4px 8px' })
-    ],
-    layout: ui.Panel.Layout.flow('horizontal')
-  });
-
-  // Add the properties in the legend panel called legend
-  legend.add(legendTitle);
-  legend.add(colorBar);
-  legend.add(legendLabels);
-  map.add(legend);
-  isFirstExecution = false;
-}
-
-
-
-
-
-
-
-
 // Function that adds the Index Mask layer to a single land
-function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
+function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
 
   map.centerObject(selectedLand, 10);
   var index = visParams[selectedIndex];
@@ -3711,9 +3577,6 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
     map.remove(legend);
     
   }
-
-  //Fuse the simplified pieces into a single geometry and simplify further
-  //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
 
   // Filter the image collection
   var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
@@ -3764,13 +3627,15 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
   
   }
   
-
+  // Check if varSet is defined and set the legend value accordingly
+  var valueLegend = checkVariation.getValue() ? ("Legend Δ" + selectedIndex) : ("Legend " + selectedIndex);
+  //legendTitle.setValue(valueLegend);
 
   //---------------  Create the Legend for the selected Index -----------------\\
 
   // Variable which conatins the title of the Legend
   var legendTitle = ui.Label({
-    value: "Legend " + selectedIndex,
+    value: valueLegend,
     style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
   });
   var colorBar = ui.Thumbnail({
@@ -3779,8 +3644,8 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
       bbox: [0, 0, 1, 0.1],
       dimensions: '300x10',
       format: 'png',
-      min: 0,
-      max: 1,
+      min: index.min,
+      max: index.max,
       palette: index.palette
     },
     style: { stretch: 'horizontal', margin: '0 8px' }
@@ -3802,9 +3667,15 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
   legend.add(legendTitle);
   legend.add(colorBar);
   legend.add(legendLabels);
+  map.add(layer);
+  map.add(legend);
 
 
 
+   
+  //Fuse the simplified pieces into a single geometry and simplify further
+  //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
+  
   
   // Add download button
     downloadButton = ui.Button({
@@ -3832,11 +3703,167 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
   downloadVI.add(downloadButton);
   controlPanel.add(downloadVI);
   
-  map.add(layer);
-  map.add(legend);
   isFirstExecution2 = false;
 
 }
+// Function that adds the Index Mask layer to all the lands
+function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion) {
+  
+
+  
+  map.centerObject(selectedLand[0], 10);
+  var index = visParams[selectedIndex];
+  
+  // Clear previous layers and legends if it's not the first execution
+  if (!isFirstExecution) {
+    map.clear(); // Clear all layers from the map   ?? Devo lasciare a scegliere
+    legend.clear(); // Clear the legend
+  }
+  
+  //Get Year
+  var year = startDate.split('-')[0];
+
+
+  // Ceck if the checkbox of calculation the variation is checked
+  if(checkVariation.getValue()){ // if true/checked
+      var yearVar = variationYearSelector.getValue();
+      var activeList = variationYearSelector.items();
+      var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
+      
+      var startDateVar;
+      var endDateVar;
+      
+      if(dateTypeSelector.getValue() === 'YYYY'){
+        startDateVar = yearVar + startDate.substring(4);
+        endDateVar = yearVar + endDate.substring(4);
+      }else{
+        if(startDate.split('-')[0] === endDate.split('-')[0]){
+           startDateVar = yearVar + startDate.substring(4);
+           endDateVar = yearVar + endDate.substring(4);
+        }else{
+            // Convert yearVar to integer and subtract 1 for startDateVar
+            var startYearVar = parseInt(yearVar, 10) - 1;
+            // Ensure the start date and end date have the correct year part
+            startDateVar = startYearVar.toString() + startDate.substring(4);
+            endDateVar = yearVar + endDate.substring(4);
+        }
+      }
+      
+      print('startDateVar: ', startDateVar);
+      print('endDateVar: ', endDateVar);
+  }
+
+
+
+  // Loop through each selected land area
+  selectedLands.forEach(function(selectedLand, landCounter) {
+    
+      // Filter the image collection for the selected land area and time range
+    var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+    
+    if(checkVariation.getValue()){
+      var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
+      img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
+      //Add
+      layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + ' Land_' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+      map.add(layer);
+      
+    }else{
+      
+      layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land ' + (landCounter + 1));   
+      map.add(layer);
+    }
+      
+    
+  });
+
+    // Check if varSet is defined and set the legend value accordingly
+  var valueLegend = checkVariation.getValue() ? ("Legend Δ" + selectedIndex) : ("Legend " + selectedIndex);
+  //legendTitle.setValue(valueLegend);
+
+
+  //---------------  Create the Legend for the selected Index -----------------\\
+
+  // Variable which conatins the title of the Legend
+  var legendTitle = ui.Label({
+    value: valueLegend,
+    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
+  });
+  var colorBar = ui.Thumbnail({
+    image: ee.Image.pixelLonLat().select(0),
+    params: {
+      bbox: [0, 0, 1, 0.1],
+      dimensions: '300x10',
+      format: 'png',
+      min: index.min, // 
+      max: index.max, // 
+      palette: index.palette
+    },
+    style: { stretch: 'horizontal', margin: '0 8px' }
+  });
+  var legendLabels = ui.Panel({
+    widgets: [
+      ui.Label(index.min.toString(), { margin: '4px 8px' }),
+      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(index.max.toString(), { margin: '4px 8px' })
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+
+  
+  
+  // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
+  
+  //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
+
+  // Function to union all polygons in the list iteratively.
+  var combinedLands = ee.Geometry(selectedLands.iterate(function(polygon, result) {
+    return ee.Geometry(result).union(ee.Geometry(polygon));
+  }, ee.Geometry.Polygon([])));
+  
+  
+    // Add download button
+    downloadButton = ui.Button({
+      label: '⇓ ' + selectedIndex,
+      onClick: function() {
+        // Export the image to Google Drive
+        Export.image.toDrive({
+          image: img.visualize(index).clip(ulivetiRegion),
+          description: selectedIndex + '_RGB',
+          scale: 10,
+          region: combinedLands,
+          maxPixels: 1e13
+        });
+      },
+      style: {
+        margin: '10px 5px 10px 100px',
+        fontWeight: 'bold',
+        fontSize: '14px',
+        color: "#ff0000"
+      }
+    });
+
+
+  // Add download button to download VIs panel
+  downloadVI.add(downloadButton);
+  controlPanel.add(downloadVI);
+  
+  
+  
+  // Add the properties in the legend panel called legend
+  legend.add(legendTitle);
+  legend.add(colorBar);
+  legend.add(legendLabels);
+  map.add(legend);
+  isFirstExecution = false;
+}
+
+// ==================================<< END FUNCTIONS >>===================================================
+
 
 
 
@@ -4291,13 +4318,13 @@ var runButton = ui.Button({
       print('Adding Mask...');
       
       if(landTypeSelector.getValue() === 'differentLands' ){ 
-         addIndexLayer(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);
+         addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);
          
       }else if(landTypeSelector.getValue() === 'sameLand'){
         selectedLand = selectedLands[0]; //select the first land by default
-        addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+        addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
       }else if(landTypeSelector.getValue() === 'default'){
-        addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+        addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
       }else{
         errorMessageLandType.setValue('Select the Type of Land.');
         landTypePanel.add(errorMessageLandType);
