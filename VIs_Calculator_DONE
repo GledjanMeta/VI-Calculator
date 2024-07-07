@@ -2552,7 +2552,8 @@ var yearSelector = ui.Select({
   value: null,                            //Default value
   onChange: function (value) {
     if(value === null) return;
-    if(landTypeSelector.getValue() === 'sameLand'){runButton.setDisabled(false)}
+    if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
+
     var year = parseInt(value, 10);    // string to int
     print('Year: ', year);
     
@@ -2744,6 +2745,8 @@ var endDateTextbox = ui.Textbox({
             endDateTextbox.setValue('',false); // Clear the invalid value
         }else {
             errorMessageDate2.setValue(''); 
+            if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
+
             print('End date: ', endDate);
             
             var temps ;
@@ -3078,9 +3081,10 @@ var indexSelector = ui.Select({
         controlPanel.remove(animationPanel);
       }
     }
-    if(landTypeSelector.getValue() === 'sameLand'){runButton.setDisabled(false)}
+    if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
     print('Selected index: ', selectedIndex);
     errorMessageIndex.setValue('');
+    
   },
   style: boxStyle
 });
