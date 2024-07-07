@@ -3544,7 +3544,7 @@ var downloadButton;
 var layer;
 
 
-
+// FUNCTIONS
 // Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
@@ -3575,6 +3575,7 @@ function getLabelForValue(itemsList, value) {
 }
 
 
+
 // Function that adds the Index Mask layer to all the lands
 function addIndexLayer(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion) {
   
@@ -3588,15 +3589,65 @@ function addIndexLayer(startDate, endDate, selectedLands, selectedIndex, uliveti
   
  //Get Year
   var year = startDate.split('-')[0];
+  var varSet = false;
+  
+  if(checkVariation.getValue()){ // if true/checked
+      var yearVar = variationYearSelector.getValue();
+      var activeList = variationYearSelector.items();
+      var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
+      
+      var startDateVar;
+      var endDateVar;
+      
+      if(dateTypeSelector.getValue() === 'YYYY'){
+        startDateVar = yearVar + startDate.substring(4);
+        endDateVar = yearVar + endDate.substring(4);
+      }else{
+        if(startDate.split('-')[0] === endDate.split('-')[0]){
+           startDateVar = yearVar + startDate.substring(4);
+           endDateVar = yearVar + endDate.substring(4);
+        }else{
+            // Convert yearVar to integer and subtract 1 for startDateVar
+            var startYearVar = parseInt(yearVar, 10) - 1;
+            
+            // Ensure the start date and end date have the correct year part
+            startDateVar = startYearVar.toString() + startDate.substring(4);
+            endDateVar = yearVar + endDate.substring(4);
+        }
+      }
+      
+      
+      print('startDateVar: ', startDateVar);
+      print('endDateVar: ', endDateVar);
+      varSet = true;
+  }
+
+
 
   // Loop through each selected land area
   selectedLands.forEach(function(selectedLand, landCounter) {
+    
+
       // Filter the image collection for the selected land area and time range
     var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
     
-    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land ' + (landCounter + 1));   
-    map.add(layer);
+    if(varSet){
+      var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
+      img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
+      //Add
+      layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + 'Land ' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+      map.add(layer);
+
+    }else{
+      
+      layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land ' + (landCounter + 1));   
+      map.add(layer);
+    }
+      
+    
   });
+
+
 
   //---------------  Create the Legend for the selected Index -----------------\\
 
@@ -3639,6 +3690,12 @@ function addIndexLayer(startDate, endDate, selectedLands, selectedIndex, uliveti
 }
 
 
+
+
+
+
+
+
 // Function that adds the Index Mask layer to a single land
 function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
 
@@ -3664,8 +3721,7 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
     
     var yearVar = variationYearSelector.getValue();
     var activeList = variationYearSelector.items();
-    // Recupera la label corrispondente al valore corrente
-    var currentLabel = getLabelForValue(activeList, yearVar);
+    var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
     
     var startDateVar;
     var endDateVar;
@@ -3674,7 +3730,6 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
       startDateVar = yearVar + startDate.substring(4);
       endDateVar = yearVar + endDate.substring(4);
     }else{
-      
       if(startDate.split('-')[0] === endDate.split('-')[0]){
          startDateVar = yearVar + startDate.substring(4);
          endDateVar = yearVar + endDate.substring(4);
@@ -3695,9 +3750,9 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
     img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
     
-    print(img);
+    //print(img);
     //Add
-    layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ ' + selectedIndex + ' ' + currentLabel);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+    layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   
   }else{
     
