@@ -3817,8 +3817,12 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
   
   // Clear previous layers and legends if it's not the first execution
   if (!isFirstExecution) {
-    map.clear(); // Clear all layers from the map   ?? Devo lasciare a scegliere
+    // Clear all widgets from the control panel 
+    print('Clear');
     legend.clear(); // Clear the legend
+    minMaxPanel.clear();
+    map.remove(layer);
+    map.remove(legend);
   }
   
   //Get Year
