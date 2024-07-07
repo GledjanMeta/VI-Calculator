@@ -2619,9 +2619,7 @@ var yearSelector = ui.Select({
     }else{
       checkVariation.setValue(false);
       checkVariation.setDisabled(true);  
-    };
-    
-    errorMessageIndex.setValue(''),
+    }
       errorMessageDate1.setValue(''),
       errorMessageDate2.setValue(''),
       errorMessageLandType.setValue('');
@@ -2810,10 +2808,9 @@ var endDateTextbox = ui.Textbox({
               checkVariation.setValue(false);
               checkVariation.setDisabled(true);
             }
-            errorMessageIndex.setValue(''),
               errorMessageDate1.setValue(''),
-              errorMessageDate2.setValue(''),
-              errorMessageLandType.setValue('');
+               errorMessageDate2.setValue(''),
+               errorMessageLandType.setValue('');
         }
         
         
@@ -3079,10 +3076,7 @@ var indexSelector = ui.Select({
     }
     
     print('Selected index: ', selectedIndex);
-    errorMessageIndex.setValue(''),
-      errorMessageDate1.setValue(''),
-      errorMessageDate2.setValue(''),
-      errorMessageLandType.setValue('');
+    errorMessageIndex.setValue('');
   },
   style: boxStyle
 });
