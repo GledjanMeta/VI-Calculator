@@ -3447,7 +3447,7 @@ function handlePoint(geom, isPoint) {
           }
         } else {
           updateCheckboxes(regionName);  // Check Again
-          selectedLand = geom; //?
+          selectedLand = geom; //???
           selectedLands.push(geom);
           
           if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
@@ -3506,6 +3506,7 @@ function handleDrawnGeometries(geom) {
 
 // Handle the drawing event
 drawingTools.onDraw(function (event) {
+  landTypeSelector.setDisabled(true);
   handleDrawnGeometries(event);  // Continue drawing without stopping the drawing tools
 });
 
@@ -4082,6 +4083,11 @@ function addGraphs(startDate, endDate, selectedLands,selectedIndex, ulivetiRegio
 }
 
 
+
+
+
+
+
 // Function to indicate how VIs change over tim in a choosen Land
 function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
 
@@ -4348,7 +4354,7 @@ var runButton = ui.Button({
       errorMessageLandType.setValue('');
       checkboxMinMax.setValue(false);
       checkboxMinMax.setDisabled(true);
-
+      landTypeSelector.setDisabled(true);
       //check if the animated button is added
       if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationPanel)) {
           controlPanel.add(animationPanel);
