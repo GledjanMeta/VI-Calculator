@@ -4253,6 +4253,8 @@ var returnButton = ui.Button({
       map.remove(title),
       runButton.setDisabled(true),
       roiButtonsPanel.style().set('shown', true);
+      //Remove Animation Button
+      if (controlPanel.widgets().contains(animationButton)) { controlPanel.remove(animationButton);}
   },
   style: executeButtonsStyle
 
