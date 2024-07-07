@@ -3570,7 +3570,33 @@ function getLabelForValue(itemsList, value) {
   return foundLabel;
 }
 
-
+function getMinMax(image, land, index){
+    
+  // img = img.resample('nearest-neighbor'|'bilinear'|'bicubic');   // Different types of iterpolation in our CASE by default it uses nearest-neighbor: https://rb.gy/6aoiql
+  
+  // Get the minimum and maximum values using reduceRegion
+  var minMax = image.reduceRegion({ 
+    reducer: ee.Reducer.minMax(),
+    geometry: land,
+    scale: 30, // Adjust the scale to match your data's resolution
+    maxPixels: 1e9
+  });
+  
+  // Print the dictionary of min and max values
+  //print('MinMax Dictionary:', minMax);
+  
+  // Extract min and max values from the dictionary
+  var max = minMax.get(index + '_max'); // Replace 'MAX_band' with the actual band name
+  var min = minMax.get(index + '_min'); // Replace 'MIN_band' with the actual band name
+  
+  print('Maximum value:', max);
+  print('Minimum value:', min);
+    
+  return [max, min];
+      
+}
+    
+    
 // Function that adds the Index Mask layer to a single land
 function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
 
@@ -3622,41 +3648,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
     img = imgVar.subtract(img);//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
     
-  
-    // img = img.resample('nearest-neighbor'|'bilinear'|'bicubic');   // Different types of iterpolation in our CASE by default it uses nearest-neighbor: https://rb.gy/6aoiql
-    
-        // Get the minimum and maximum values using reduceRegion
-    var minMax = img.reduceRegion({ 
-      reducer: ee.Reducer.minMax(),
-      geometry: selectedLand,
-      scale: 30, // Adjust the scale to match your data's resolution
-      maxPixels: 1e9
-    });
-    
-    // Print the dictionary of min and max values
-    print('MinMax Dictionary:', minMax);
-    
-    // Extract min and max values from the dictionary
-    var max = minMax.get(selectedIndex + '_max'); // Replace 'MAX_band' with the actual band name
-    var min = minMax.get(selectedIndex + '_min'); // Replace 'MIN_band' with the actual band name
-    
-    print('Maximum value:', max);
-    print('Minimum value:', min);
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     print(img);
     print(img.getInfo());
     //Add
@@ -3713,12 +3705,13 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   legend.add(legendLabels);
   map.add(layer);
   map.add(legend);
-
-
-
    
   //Fuse the simplified pieces into a single geometry and simplify further
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
+  
+  
+  var minMax = getMinMax(img, selectedLand, selectedIndex);
+  
   
   
   // Add download button
@@ -3750,11 +3743,30 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   isFirstExecution2 = false;
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // Function that adds the Index Mask layer to all the lands
 function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion) {
   
 
-  
   map.centerObject(selectedLand[0], 10);
   var index = visParams[selectedIndex];
   
@@ -3806,7 +3818,9 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
     var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
     
     if(checkVariation.getValue()){
+      
       var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
+      
       img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
       //Add
       layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + ' Land_' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
@@ -3858,7 +3872,9 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
     layout: ui.Panel.Layout.flow('horizontal')
   });
 
-  
+
+
+   getMinMax(img, selectedIndex, land)
   
   // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
   
@@ -3870,26 +3886,28 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
   }, ee.Geometry.Polygon([])));
   
   
-    // Add download button
-    downloadButton = ui.Button({
-      label: '⇓ ' + selectedIndex,
-      onClick: function() {
-        // Export the image to Google Drive
-        Export.image.toDrive({
-          image: img.visualize(index).clip(ulivetiRegion),
-          description: selectedIndex + '_RGB',
-          scale: 10,
-          region: combinedLands,
-          maxPixels: 1e13
-        });
-      },
-      style: {
-        margin: '10px 5px 10px 100px',
-        fontWeight: 'bold',
-        fontSize: '14px',
-        color: "#ff0000"
-      }
-    });
+  var minMax = getMinMax(img, combinedLands, selectedIndex);
+
+  // Add download button
+  downloadButton = ui.Button({
+    label: '⇓ ' + selectedIndex,
+    onClick: function() {
+      // Export the image to Google Drive
+      Export.image.toDrive({
+        image: img.visualize(index).clip(ulivetiRegion),
+        description: selectedIndex + '_RGB',
+        scale: 10,
+        region: combinedLands,
+        maxPixels: 1e13
+      });
+    },
+    style: {
+      margin: '10px 5px 10px 100px',
+      fontWeight: 'bold',
+      fontSize: '14px',
+      color: "#ff0000"
+    }
+  });
 
 
   // Add download button to download VIs panel
