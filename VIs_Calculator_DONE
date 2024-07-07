@@ -2256,7 +2256,7 @@ var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//                                                  VERSION 07/07/2024 03:00                                                            \\
+//                                                  VERSION 07/07/2024 13:00                                                            \\
 
 // Clear the default Map
 ui.root.clear();
@@ -3620,7 +3620,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     print('endDate_Δ: ', endDateVar);
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
-    img = imgVar.subtract(img)//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
+    img = imgVar.subtract(img);//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
     
   
     // img = img.resample('nearest-neighbor'|'bilinear'|'bicubic');   // Different types of iterpolation in our CASE by default it uses nearest-neighbor: https://rb.gy/6aoiql
