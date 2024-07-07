@@ -3531,7 +3531,7 @@ var downloadButton;
 var layer;
 
 
-// ==================================<< BEGIN FUNCTIONS >>================================================
+// ==================================<< BEGIN MASK FUNCTIONS >>================================================
 
 // Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
@@ -3862,7 +3862,7 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
   isFirstExecution = false;
 }
 
-// ==================================<< END FUNCTIONS >>===================================================
+// ==================================<< END MASK FUNCTIONS >>===================================================
 
 
 
@@ -3874,20 +3874,6 @@ var downloadVI = ui.Panel({
   style: { backgroundColor: "#3b5703", position: 'top-center', shown: false },
   widgets: [ui.Label('Download Vegetation index MAP ', downloadPanelStyle)]
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -3936,6 +3922,10 @@ var splitPanel = ui.SplitPanel({
 //ui.root.insert(5, splitPanel);  //static
 ui.root.add(splitPanel);
 
+
+
+
+// ==================================<< BEGIN GRAPH FUNCTIONS >>===================================================
 
 
 // Function to add a specific layer to the map based on the chosen index
@@ -4233,6 +4223,8 @@ function addGraphs2(startDate, endDate, selectedLand, ulivetiRegion) {
   //isFirstExecutionChart = false;
 }
 
+// ==================================<< END GRAPH FUNCTIONS >>===================================================
+
 // -----------------------------------------------------------------------------
 // END RIGHT Panel Section
 // -----------------------------------------------------------------------------
@@ -4265,11 +4257,6 @@ var returnButton = ui.Button({
   style: executeButtonsStyle
 
 });
-
-
-
-
-
 
 
 // Create a button to run the code and add the MASK layer
@@ -4345,11 +4332,10 @@ var runButton = ui.Button({
 
     }
   },
+  disabled: true,
   style: executeButtonsStyle
 });
 
-
-runButton.setDisabled(true);
 
 
 
@@ -4436,7 +4422,7 @@ var animationButton = ui.Button({
       endDate = endDateTextbox.getValue();
     }
 
-    if (selectedLand && startDate && endDate && selectedIndex) {
+    if (startDate && endDate && selectedLand && selectedIndex) {
       //var index = visParams[selectedIndex];
 
       //Calculate function
@@ -4447,17 +4433,18 @@ var animationButton = ui.Button({
 
       // Add the label to the map
       map.add(gifLabel);
-      errorMessageDate1.setValue('');     // Clear any previous error message
       
+      errorMessageDate1.setValue('');     // Clear any previous error message
+      errorMessageDate2.setValue('');     // Clear any previous error message
       animationButton.setDisabled(true);
 
     } else {
       errorMessageDate1.setValue('You must select Date');
+      errorMessageDate2.setValue('You must select Date');
+
     }
   }
 });
-
-
 
 
 // END LINE
@@ -4470,6 +4457,9 @@ var endLine_T = ui.Panel({
     stretch: 'horizontal'  // Stretch the panel horizontally to span the entire width
   }
 });
+
+
+
 
 
 // =============================================================================
