@@ -3697,7 +3697,7 @@ function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, uliveti
     
     print(img);
     //Add
-    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + 'Δ ' + currentLabel);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+    layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ ' + selectedIndex + ' ' + currentLabel);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   
   }else{
     
