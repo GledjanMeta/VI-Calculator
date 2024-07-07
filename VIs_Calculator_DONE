@@ -3063,8 +3063,8 @@ var indexSelector = ui.Select({
       controlPanel.remove(downloadVI),
         downloadVI.remove(downloadButton);
       
-      if (controlPanel.widgets().contains(animationButton)) {
-        controlPanel.remove(animationButton);
+      if (controlPanel.widgets().contains(animationPanel)) {
+        controlPanel.remove(animationPanel);
       }
     }
     
@@ -4253,7 +4253,7 @@ var returnButton = ui.Button({
       runButton.setDisabled(true),
       roiButtonsPanel.style().set('shown', true);
       //Remove Animation Button
-      if (controlPanel.widgets().contains(animationButton)) { controlPanel.remove(animationButton);}
+      if (controlPanel.widgets().contains(animationPanel)) { controlPanel.remove(animationPanel);}
   },
   style: executeButtonsStyle
 
@@ -4284,8 +4284,8 @@ var runButton = ui.Button({
       controlPanel.remove(downloadVI),
         downloadVI.remove(downloadButton);
       
-      if (controlPanel.widgets().contains(animationButton)) {
-        controlPanel.remove(animationButton);
+      if (controlPanel.widgets().contains(animationPanel)) {
+        controlPanel.remove(animationPanel);
       }
     }
 
@@ -4297,8 +4297,8 @@ var runButton = ui.Button({
       errorMessageLandType.setValue('');
 
       //check if the animated button is added
-      if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationButton)) {
-          controlPanel.add(animationButton);
+      if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationPanel)) {
+          controlPanel.add(animationPanel);
           animationButton.setDisabled(false);
       }
 
@@ -4338,9 +4338,7 @@ var runButton = ui.Button({
 });
 
 
-
-
-// Create a button to run the code and add the layer
+// Create a button to run the code and add Graphs
 var graphButton = ui.Button({
   label: '⎘ ADD GRAPHS',
   onClick: function () {
@@ -4380,11 +4378,12 @@ var graphButton = ui.Button({
       errorMessageDate1.setValue('You must select Date');
     }
   },
+  disabled: true,
   style: executeButtonsStyle
 
 });
 
-graphButton.setDisabled(true);
+
 
 // Create a horizontal panel for checkboxes
 var buttonsPanel = ui.Panel({
@@ -4444,8 +4443,41 @@ var animationButton = ui.Button({
       errorMessageDate2.setValue('You must select Date');
 
     }
-  }
+  },
+  disabled:false,
+  style: executeButtonsStyle
 });
+
+
+
+var clearAll = ui.Button({
+  label: 'CLEAR ALL', 
+  onClick: function (event) {
+    clearAllMarkers(),
+      drawingTools.setDrawModes([]),
+      openButton.style().set('shown', false),
+      map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
+      map.style().set('cursor', 'hand'),
+      map.clear(),
+      map.setOptions('Hybrid');
+      map.add(positionButton);
+      //returnButton.onClick();
+    }, 
+  disabled: false, 
+  style: executeButtonsStyle,
+  
+  });
+
+
+
+
+// Create a horizontal panel for checkboxes
+var animationPanel = ui.Panel({
+  widgets: [animationButton, clearAll],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal' }
+});
+
 
 
 // END LINE
