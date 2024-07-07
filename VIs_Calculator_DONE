@@ -2256,7 +2256,7 @@ var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
     uliveti_South = ee.FeatureCollection("projects/tree-progression-drying-data/assets/uliveti_South_Puglia"),
     geometry = /* color: #d63000 */ee.FeatureCollection([]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
-//                                                  VERSION 04/07/2024 10:00                                                            \\
+//                                                  VERSION 07/07/2024 03:00                                                            \\
 
 // Clear the default Map
 ui.root.clear();
