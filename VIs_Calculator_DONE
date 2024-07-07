@@ -3616,8 +3616,8 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     }
     
     
-    print('startDateVar: ', startDateVar);
-    print('endDateVar: ', endDateVar);
+    print('startDate_Δ: ', startDateVar);
+    print('endDate_Δ: ', endDateVar);
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
     img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
