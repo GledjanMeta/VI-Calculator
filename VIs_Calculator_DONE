@@ -3342,7 +3342,7 @@ var landTypeSelector = ui.Select({
 // Panel to show min max
 var minMaxPanel = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
-  style: { position: 'top-center', shown: true, padding: '18px 50px' }
+  style: { position: 'top-center', shown: true, padding: '5px 10px', margin: 'auto' }
 });
 
 
@@ -3625,13 +3625,13 @@ function handleMinMax(minMaxValues) {
   var max = minMaxValues.max;
   var min = minMaxValues.min;
   
-  var minMaxTitle = ui.Label({value: ' ⬆ MAX & MIN ⬇ ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '20px', margin: 'auto' }});
+  var minMaxTitle = ui.Label({value: ' ⬆ MAX & MIN ⬇ ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
   var minMaxLabels = ui.Panel({
     widgets: [
-      ui.Label("Max Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', margin: '0px 0px 0px 0px' }),
-      ui.Label((Math.floor(max * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: '0px 10px' }),
-      ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', margin: '0px 0px 0px 0px' }),
-      ui.Label((Math.floor(min * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: '0px 10px' }),
+      ui.Label("Max Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding:'6px',  margin: 'auto' }),
+      ui.Label((Math.floor(max * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 25px 0px 0px' }),
+      ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center',padding:'6px', margin: 'auto' }),
+      ui.Label((Math.floor(min * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 6px 0px 0px'}),
     ],
     layout: ui.Panel.Layout.flow('horizontal')
   });
