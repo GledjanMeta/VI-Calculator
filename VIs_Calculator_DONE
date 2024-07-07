@@ -2614,13 +2614,17 @@ var yearSelector = ui.Select({
       }    
       
       var varYearSelector = updateVarYearOptions(temps);
-      //variationYearPanel.add(variation_T);
       variationYearPanel.add(varYearSelector);
       checkVariation.setDisabled(false);
     }else{
       checkVariation.setValue(false);
       checkVariation.setDisabled(true);  
-    }
+    };
+    
+    errorMessageIndex.setValue(''),
+      errorMessageDate1.setValue(''),
+      errorMessageDate2.setValue(''),
+      errorMessageLandType.setValue('');
 
   },
   style: boxStyle
@@ -2743,8 +2747,8 @@ var endDateTextbox = ui.Textbox({
         }else {
             errorMessageDate2.setValue(''); 
             print('End date: ', endDate);
-            var temps ;
             
+            var temps ;
             if(endYear !== 2023){
               // Switch statement to handle different cases based on endYear
               switch (endYear) {
@@ -2806,8 +2810,14 @@ var endDateTextbox = ui.Textbox({
               checkVariation.setValue(false);
               checkVariation.setDisabled(true);
             }
+            errorMessageIndex.setValue(''),
+              errorMessageDate1.setValue(''),
+              errorMessageDate2.setValue(''),
+              errorMessageLandType.setValue('');
         }
-        return;
+        
+        
+        return; // when the poperties were not satisfied
     }
   },
   disabled: true,
@@ -3069,6 +3079,10 @@ var indexSelector = ui.Select({
     }
     
     print('Selected index: ', selectedIndex);
+    errorMessageIndex.setValue(''),
+      errorMessageDate1.setValue(''),
+      errorMessageDate2.setValue(''),
+      errorMessageLandType.setValue('');
   },
   style: boxStyle
 });
@@ -4327,9 +4341,9 @@ var runButton = ui.Button({
       runButton.setDisabled(true);
       
     } else {
-      errorMessageIndex.setValue('You must select ');
-      errorMessageDate1.setValue('You must select ');
-      errorMessageDate2.setValue('You must select ');
+      errorMessageIndex.setValue('You must select.');
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
 
     }
   },
