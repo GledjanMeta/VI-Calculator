@@ -3383,8 +3383,6 @@ var landTypePanel = ui.Panel({
 
 
 
-
-
 // =============================================================================
 //  ADD Point | Draw Polygon  FUNCTIONALITY
 // =============================================================================
@@ -3404,11 +3402,7 @@ function handlePoint(geom, isPoint) {
   }
 
   // Define the regions and their names
-  var regions = [
-    { name: 'North', polygon: Puglia_North },
-    { name: 'Central', polygon: Puglia_Central },
-    { name: 'South', polygon: Puglia_South }
-  ];
+  var regions = [{ name: 'North', polygon: Puglia_North }, { name: 'Central', polygon: Puglia_Central },{ name: 'South', polygon: Puglia_South }];
 
   // Get the coordinates of the point
   var coords = pointGeometry.coordinates().getInfo();
@@ -3423,6 +3417,7 @@ function handlePoint(geom, isPoint) {
   containmentResults.evaluate(function (results) {
     
     var isPointWithinAnyRegion = false;
+    
     for (var regionName in results) {
      
       if (results[regionName]) {  //  This is evaluated in True
@@ -3437,7 +3432,6 @@ function handlePoint(geom, isPoint) {
         if (isPoint) {
           updateCheckboxes(regionName);
            print('Point.');
-           
           switch (regionName) {
             case 'North':
               selectedLand = Puglia_North;
@@ -3453,7 +3447,7 @@ function handlePoint(geom, isPoint) {
           }
         } else {
           updateCheckboxes(regionName);  // Check Again
-          selectedLand = geom;
+          selectedLand = geom; //?
           selectedLands.push(geom);
           
           if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
@@ -3599,6 +3593,49 @@ function getLabelForValue(itemsList, value) {
   return foundLabel;
 }
 
+// Function to Create the legend
+function createLegend(index, valueLegend) {
+  
+  // Variable which contains the title of the Legend
+  var legendTitle = ui.Label({
+    value: valueLegend,
+    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
+  });
+  
+  var colorBar = ui.Thumbnail({
+    image: ee.Image.pixelLonLat().select(0),
+    params: {
+      bbox: [0, 0, 1, 0.1],
+      dimensions: '300x10',
+      format: 'png',
+      min: index.min,
+      max: index.max,
+      palette: index.palette
+    },
+    style: { stretch: 'horizontal', margin: '0 8px' }
+  });
+  
+  var legendLabels = ui.Panel({
+    widgets: [
+      ui.Label(index.min.toString(), { margin: '4px 8px' }),
+      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(index.max.toString(), { margin: '4px 8px' })
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+
+  // Create a panel for the legend and add the components
+  legend.add(legendTitle);
+  legend.add(colorBar);
+  legend.add(legendLabels);
+
+}
+
+// Function to calcualte Min & Max
 function getMinMax(image, land, index, callback) {
   // Get the minimum and maximum values using reduceRegion
   var minMax = image.reduceRegion({ 
@@ -3620,7 +3657,6 @@ function getMinMax(image, land, index, callback) {
     callback({max: max, min: min});
   });
 }
-    
     
 // Function to create a panel for the Maximum and the Minimum value present in the image
 function handleMinMax(minMaxValues) {
@@ -3647,9 +3683,9 @@ function handleMinMax(minMaxValues) {
     
     
 // Function that adds the Index Mask layer to a single land
-function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
+function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, uliveti_Region) {
 
-  map.centerObject(selectedLand, 10);
+  map.centerObject(selected_Land, 10);
   var index = visParams[selectedIndex];
 
   if (!isFirstExecution2) {
@@ -3663,7 +3699,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   }
 
   // Filter the image collection
-  var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+  var img = generateImageCollection(startDate, endDate, selected_Land, selectedIndex, uliveti_Region);
 
   if(checkVariation.getValue()){ // if true/checked
     
@@ -3695,7 +3731,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     print('startDate_Δ: ', startDateVar);
     print('endDate_Δ: ', endDateVar);
     
-    var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
+    var imgVar = generateImageCollection(startDateVar, endDateVar, selected_Land, selectedIndex, uliveti_Region);
     img = imgVar.subtract(img);//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
     
 
@@ -3708,60 +3744,21 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     
     //Get Year
     var year = startDate.split('-')[0];
-    //Add
     layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
-  
   }
   
   // Check if varSet is defined and set the legend value accordingly
   var valueLegend = checkVariation.getValue() ? ("Legend Δ" + selectedIndex) : ("Legend " + selectedIndex);
+ 
   //legendTitle.setValue(valueLegend);
-
-  //---------------  Create the Legend for the selected Index -----------------\\
-
-  // Variable which conatins the title of the Legend
-  var legendTitle = ui.Label({
-    value: valueLegend,
-    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
-  });
-  var colorBar = ui.Thumbnail({
-    image: ee.Image.pixelLonLat().select(0),
-    params: {
-      bbox: [0, 0, 1, 0.1],
-      dimensions: '300x10',
-      format: 'png',
-      min: index.min,
-      max: index.max,
-      palette: index.palette
-    },
-    style: { stretch: 'horizontal', margin: '0 8px' }
-  });
+  createLegend(index, valueLegend);
   
-  var legendLabels = ui.Panel({
-    widgets: [
-      ui.Label(index.min.toString(), { margin: '4px 8px' }),
-      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(index.max.toString(), { margin: '4px 8px' })
-    ],
-    layout: ui.Panel.Layout.flow('horizontal')
-  });
-
-  // Add the properties in the legend panel called legend
-  legend.add(legendTitle);
-  legend.add(colorBar);
-  legend.add(legendLabels);
   map.add(layer);
   map.add(legend);
    
   //Fuse the simplified pieces into a single geometry and simplify further
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
-  
-  
-  getMinMax(img, selectedLand, selectedIndex, handleMinMax);
+  getMinMax(img, selected_Land, selectedIndex, handleMinMax);
   
 
   // Add download button
@@ -3770,10 +3767,10 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
       onClick: function() {
         // Export the image to Google Drive
         Export.image.toDrive({
-          image: img.visualize(index).clip(ulivetiRegion),
+          image: img.visualize(index).clip(uliveti_Region),
           description: selectedIndex + '_RGB',
           scale: 10,
-          region: selectedLand,
+          region: selected_Land,
           maxPixels: 1e13
         });
       },
@@ -3795,13 +3792,11 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
 
 
 
-
-
 // Function that adds the Index Mask layer to all the lands
-function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion) {
+function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedIndex, uliveti_Region) {
   
 
-  map.centerObject(selectedLand[0], 10);
+  map.centerObject(selected_Lands[0], 10);
   var index = visParams[selectedIndex];
   
   // Clear previous layers and legends if it's not the first execution
@@ -3846,14 +3841,14 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
   var img;
 
   // Loop through each selected land area
-  selectedLands.forEach(function(selectedLand, landCounter) {
+  selected_Lands.forEach(function(selected_Land, landCounter) {
     
     // Filter the image collection for the selected land area and time range
-    img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+    img = generateImageCollection(startDate, endDate, selected_Land, selectedIndex, uliveti_Region);
     
     if(checkVariation.getValue()){
       
-      var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
+      var imgVar = generateImageCollection(startDateVar, endDateVar, selected_Land, selectedIndex, uliveti_Region);
       
       img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
       //Add
@@ -3912,7 +3907,7 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
   
   
   // Function to union all polygons in the list iteratively.
-  var combinedLands = ee.Geometry(selectedLands.iterate(function(polygon, result) { //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
+  var combinedLands = ee.Geometry(selected_Lands.iterate(function(polygon, result) { //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
     return ee.Geometry(result).union(ee.Geometry(polygon));
   }, ee.Geometry.Polygon([])));
   
@@ -3934,20 +3929,13 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
         maxPixels: 1e13
       });
     },
-    style: {
-      margin: '10px 5px 10px 100px',
-      fontWeight: 'bold',
-      fontSize: '14px',
-      color: "#ff0000"
-    }
+    style: {margin: '10px 5px 10px 100px', fontWeight: 'bold', fontSize: '14px', color: "#ff0000"}
   });
 
 
   // Add download button to download VIs panel
   downloadVI.add(downloadButton);
   controlPanel.add(downloadVI);
-  
-  
   
   // Add the properties in the legend panel called legend
   legend.add(legendTitle);
@@ -3960,9 +3948,6 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
 // ==================================<< END MASK FUNCTIONS >>===================================================
 
 
-
-
-
 //Download pannel
 var downloadVI = ui.Panel({
   layout: ui.Panel.Layout.flow("horizontal"),
@@ -3970,6 +3955,7 @@ var downloadVI = ui.Panel({
   widgets: [ui.Label('Download Vegetation index MAP ', downloadPanelStyle)]
 });
 
+// =============================================================================================================
 
 
 // -----------------------------------------------------------------------------
@@ -4013,9 +3999,11 @@ var splitPanel = ui.SplitPanel({
   }
 });
 
+
 // Insert the chartPanel and resize button into the ui.root
 //ui.root.insert(5, splitPanel);  //static
 ui.root.add(splitPanel);
+
 
 
 
