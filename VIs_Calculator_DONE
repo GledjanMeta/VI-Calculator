@@ -3713,7 +3713,6 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   var minMax = getMinMax(img, selectedLand, selectedIndex);
   
   
-  
   // Add download button
     downloadButton = ui.Button({
       label: '⇓ ' + selectedIndex,
@@ -3743,24 +3742,6 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   isFirstExecution2 = false;
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // Function that adds the Index Mask layer to all the lands
@@ -3809,13 +3790,13 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
       print('endDateVar: ', endDateVar);
   }
 
-
+  var img;
 
   // Loop through each selected land area
   selectedLands.forEach(function(selectedLand, landCounter) {
     
-      // Filter the image collection for the selected land area and time range
-    var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+    // Filter the image collection for the selected land area and time range
+    img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
     
     if(checkVariation.getValue()){
       
@@ -3874,18 +3855,17 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
 
 
 
-   getMinMax(img, selectedIndex, land)
-  
   // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
   
   //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
-
   // Function to union all polygons in the list iteratively.
   var combinedLands = ee.Geometry(selectedLands.iterate(function(polygon, result) {
     return ee.Geometry(result).union(ee.Geometry(polygon));
   }, ee.Geometry.Polygon([])));
   
   
+  
+  // Calculate the min and the max values of img
   var minMax = getMinMax(img, combinedLands, selectedIndex);
 
   // Add download button
