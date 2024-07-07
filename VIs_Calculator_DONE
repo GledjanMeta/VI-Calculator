@@ -3283,7 +3283,7 @@ var drawButton = ui.Button({
     if(landTypeSelector.getValue() !== 'differentLands'){ landTypeSelector.setValue('sameLand', true);}
     if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); map.add(title); } //buttonsPanel.add(returnButton);
     roiButtonsPanel.style().set('shown', false);
-    map.centerObject(PUGLIA, 10);
+    map.centerObject(PUGLIA, 7);
   },
   style: roiButtonStyle,
 });
