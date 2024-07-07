@@ -3623,7 +3623,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     img = imgVar.subtract(img)//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
     
   
-    // img = img.resample('bilinear'|'bicubic');   // https://rb.gy/6aoiql
+    // img = img.resample('nearest-neighbor'|'bilinear'|'bicubic');   // Different types of iterpolation in our CASE by default it uses nearest-neighbor: https://rb.gy/6aoiql
     
         // Get the minimum and maximum values using reduceRegion
     var minMax = img.reduceRegion({ 
