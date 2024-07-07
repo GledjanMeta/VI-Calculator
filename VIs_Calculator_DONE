@@ -3338,11 +3338,38 @@ var landTypeSelector = ui.Select({
   style: { width: '60%', padding: '0px 10px' }
 });
 
-     
+
+// Panel to show min max
+var minMaxPanel = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: { position: 'top-center', shown: true, padding: '18px 50px' }
+});
+
+
+// check Box for the calculation of the variation
+var checkboxMinMax = ui.Checkbox({
+  label: '⇅',
+  value: false,
+  onChange: function (value) {
+   
+    print('Max_Min Check: ', value);
+    
+    if(value){
+      map.add(minMaxPanel);
+    }else{
+      map.remove(minMaxPanel);
+    }
+    
+  },
+  disabled:true,
+  style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'left', padding: '0px' }
+});
+
+
 
 // Create a horizontal panel for selct roi Buttons
 var landTypePanel = ui.Panel({
-  widgets: [land_T, landTypeSelector],
+  widgets: [land_T, landTypeSelector,checkboxMinMax],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal', position: 'bottom-center', margin: '15px 0px'}
 });
@@ -3570,10 +3597,7 @@ function getLabelForValue(itemsList, value) {
   return foundLabel;
 }
 
-function getMinMax(image, land, index){
-    
-  // img = img.resample('nearest-neighbor'|'bilinear'|'bicubic');   // Different types of iterpolation in our CASE by default it uses nearest-neighbor: https://rb.gy/6aoiql
-  
+function getMinMax(image, land, index, callback) {
   // Get the minimum and maximum values using reduceRegion
   var minMax = image.reduceRegion({ 
     reducer: ee.Reducer.minMax(),
@@ -3582,19 +3606,46 @@ function getMinMax(image, land, index){
     maxPixels: 1e9
   });
   
-  // Print the dictionary of min and max values
-  //print('MinMax Dictionary:', minMax);
-  
-  // Extract min and max values from the dictionary
-  var max = minMax.get(index + '_max'); // Replace 'MAX_band' with the actual band name
-  var min = minMax.get(index + '_min'); // Replace 'MIN_band' with the actual band name
-  
-  print('Maximum value:', max);
-  print('Minimum value:', min);
+  // Evaluate the result to get the actual values
+  minMax.evaluate(function(result) {
+    var max = result[index + '_max']; // Replace 'MAX_band' with the actual band name
+    var min = result[index + '_min']; // Replace 'MIN_band' with the actual band name
     
-  return [max, min];
-      
+    print('Maximum value:', max);
+    print('Minimum value:', min);
+    
+    // Return the result through the callback function
+    callback({max: max, min: min});
+  });
 }
+    
+    
+// Function to create a panel for the Maximum and the Minimum value present in the image
+function handleMinMax(minMaxValues) {
+  var max = minMaxValues.max;
+  var min = minMaxValues.min;
+  
+  var minMaxTitle = ui.Label({value: ' ⬆ MAX & MIN ⬇ ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '20px', margin: 'auto' }});
+  var minMaxLabels = ui.Panel({
+    widgets: [
+      ui.Label("Max Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', margin: '0px 0px 0px 0px' }),
+      ui.Label((Math.floor(max * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: '0px 10px' }),
+      ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', margin: '0px 0px 0px 0px' }),
+      ui.Label((Math.floor(min * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: '0px 10px' }),
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+  
+  minMaxPanel.add(minMaxTitle);
+  minMaxPanel.add(minMaxLabels);
+  checkboxMinMax.setValue(false);
+  checkboxMinMax.setDisabled(false);
+ }
+    
+    
+    
+    
+    
     
     
 // Function that adds the Index Mask layer to a single land
@@ -3607,6 +3658,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     // Clear all widgets from the control panel 
     print('Clear');
     legend.clear();
+    minMaxPanel.clear();
     map.remove(layer);
     map.remove(legend);
     
@@ -3686,6 +3738,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     },
     style: { stretch: 'horizontal', margin: '0 8px' }
   });
+  
   var legendLabels = ui.Panel({
     widgets: [
       ui.Label(index.min.toString(), { margin: '4px 8px' }),
@@ -3710,9 +3763,9 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
   
   
-  var minMax = getMinMax(img, selectedLand, selectedIndex);
+  var minMax = getMinMax(img, selectedLand, selectedIndex, handleMinMax);
   
-  
+
   // Add download button
     downloadButton = ui.Button({
       label: '⇓ ' + selectedIndex,
@@ -3740,8 +3793,10 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   controlPanel.add(downloadVI);
   
   isFirstExecution2 = false;
-
 }
+
+
+
 
 
 // Function that adds the Index Mask layer to all the lands
@@ -4337,6 +4392,8 @@ var runButton = ui.Button({
       errorMessageDate1.setValue('');
       errorMessageDate2.setValue('');
       errorMessageLandType.setValue('');
+      checkboxMinMax.setValue(false);
+      checkboxMinMax.setDisabled(true);
 
       //check if the animated button is added
       if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationPanel)) {
