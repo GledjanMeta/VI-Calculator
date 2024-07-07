@@ -3468,6 +3468,7 @@ function handlePoint(geom, isPoint) {
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
           } else {
+              runButton.setDisabled(true);
               graphButton.setDisabled(true);
               returnButton.setDisabled(true);
           }
@@ -3881,12 +3882,19 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
   createLegend(index, valueLegend);
 
   // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
-  
   // Function to union all polygons in the list iteratively.
-  var combinedLands = ee.Geometry(selected_Lands.iterate(function(polygon, result) { //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
-    return ee.Geometry(result).union(ee.Geometry(polygon));
-  }, ee.Geometry.Polygon([])));
-  
+
+   // Convert FeatureCollection to ee.List
+  var eeSelectedLands = selectedLands.toList(selectedLands.size());
+
+  // Initialize an empty MultiPolygon geometry
+  var initialGeometry = ee.Geometry.MultiPolygon([]);
+
+  // Iterate through the selectedLands and combine them
+  var combinedLands = eeSelectedLands.iterate(function(feature, result) {//var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
+    var polygon = ee.Feature(feature).geometry();
+    return ee.Geometry(result).union(polygon);
+  }, initialGeometry);
   
   
   // Calculate the min and the max values of img
