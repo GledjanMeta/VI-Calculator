@@ -3927,9 +3927,8 @@ ui.root.add(splitPanel);
 
 // ==================================<< BEGIN GRAPH FUNCTIONS >>===================================================
 
-
 // Function to add a specific layer to the map based on the chosen index
-function addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
+function addGraphs(startDate, endDate, selectedLands,selectedIndex, ulivetiRegion) {
 
 
   // Extract the year from the start date for the title
@@ -4365,7 +4364,7 @@ var graphButton = ui.Button({
       print('Calculating Graphs...');
       //Calculate function
       if(landTypeSelector.getValue() === 'differentLands' ){
-         addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);  // I takes the last land selected
+         addGraphs(startDate, endDate, selectedLands,selectedIndex, ulivetiRegion);  // I takes the last land selected
       }else if(landTypeSelector.getValue() === 'sameLand'){
         selectedLand = selectedLands[0];
         addGraphs2(startDate, endDate, selectedLand, ulivetiRegion);
