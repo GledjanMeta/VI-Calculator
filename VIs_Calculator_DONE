@@ -3434,6 +3434,7 @@ function handlePoint(geom, isPoint) {
           
           if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
               graphButton.setDisabled(false);
+              runButton.setDisabled(false);
               returnButton.setDisabled(false);
           } else if(landTypeSelector.getValue() === 'sameLand' && selectedLands.length === 1 ) {
               graphButton.setDisabled(false);
@@ -4289,7 +4290,7 @@ var runButton = ui.Button({
       //ADD MASK
       print('Adding Mask...');
       
-      if(landTypeSelector.getValue() === 'differentLands' ){
+      if(landTypeSelector.getValue() === 'differentLands' ){ 
          addIndexLayer(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);
          
       }else if(landTypeSelector.getValue() === 'sameLand'){
