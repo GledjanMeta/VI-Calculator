@@ -3620,9 +3620,45 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     print('endDate_Δ: ', endDateVar);
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
-    img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
+    img = imgVar.subtract(img).divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
     
-    //print(img);
+    
+    
+    
+        // Get the minimum and maximum values using reduceRegion
+    var minMax = img.reduceRegion({
+      reducer: ee.Reducer.minMax(),
+      geometry: selectedLand,
+      scale: 30, // Adjust the scale to match your data's resolution
+      maxPixels: 1e9
+    });
+    
+    // Print the dictionary of min and max values
+    print('MinMax Dictionary:', minMax);
+    
+    // Extract min and max values from the dictionary
+    var min = minMax.get(selectedIndex); // Replace 'MIN_band' with the actual band name
+    var max = minMax.get(selectedIndex); // Replace 'MAX_band' with the actual band name
+    
+    print('Minimum value:', min);
+    print('Maximum value:', max);
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    print(img);
+    print(img.getInfo());
     //Add
     layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   
