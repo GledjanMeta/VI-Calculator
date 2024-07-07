@@ -2477,8 +2477,6 @@ var vegetationIndices = function (img) {
 };
 
 
-
-
 // =============================================================================
 // LEFT Panel Section
 // =============================================================================
@@ -2553,7 +2551,8 @@ var yearSelector = ui.Select({
   placeholder: '⌨︎ Select Year',
   value: null,                            //Default value
   onChange: function (value) {
-    
+    if(value === null) return;
+    if(landTypeSelector.getValue() === 'sameLand'){runButton.setDisabled(false)}
     var year = parseInt(value, 10);    // string to int
     print('Year: ', year);
     
@@ -2660,7 +2659,6 @@ function isValidDateFormat(dateString) {
   return dateString === date.toISOString().split('T')[0];
 }
 
-
 // Start Date BOX
 var startDateTextbox = ui.Textbox({
   placeholder: 'YYYY-MM-DD',
@@ -2669,6 +2667,7 @@ var startDateTextbox = ui.Textbox({
     errorMessageDate2.setValue('');
     endDateTextbox.setValue('',false),
      endDateTextbox.setDisabled(true);
+    if(startDate === null) return;
 
     //checkVariation.setValue(false),
     // checkVariation.setDisabled(true); 
@@ -2715,6 +2714,7 @@ var endDateTextbox = ui.Textbox({
     errorMessageDate2.setValue(''); 
     checkVariation.setValue(false);
     checkVariation.setDisabled(true);
+    if(endDate === null) return;
 
     if (!isValidDateFormat(endDate)) { // if not valid
       errorMessageDate2.setValue(''), 
@@ -2853,8 +2853,12 @@ var dateTypeSelector = ui.Select({
     errorMessageDate2.setValue(''); 
     checkVariation.setValue(false),  //checkVariation.setValue(false, true)
      checkVariation.setDisabled(true);
+    startDateTextbox.setValue(null),
+    endDateTextbox.setValue(null),
+    yearSelector.setValue(null);
     
     print('Date Type: ', value);
+    
     if (value === 'YYYY') {
       datePanel1.style().set('shown', true),
         datePanel2.style().set('shown', false);
@@ -3074,7 +3078,7 @@ var indexSelector = ui.Select({
         controlPanel.remove(animationPanel);
       }
     }
-    
+    if(landTypeSelector.getValue() === 'sameLand'){runButton.setDisabled(false)}
     print('Selected index: ', selectedIndex);
     errorMessageIndex.setValue('');
   },
@@ -4317,6 +4321,7 @@ var returnButton = ui.Button({
 });
 
 
+
 // Create a button to run the code and add the MASK layer
 var runButton = ui.Button({
   label: '⎗ ADD MASK',
@@ -4355,6 +4360,7 @@ var runButton = ui.Button({
       checkboxMinMax.setValue(false);
       checkboxMinMax.setDisabled(true);
       landTypeSelector.setDisabled(true);
+      
       //check if the animated button is added
       if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationPanel)) {
           controlPanel.add(animationPanel);
@@ -4384,6 +4390,7 @@ var runButton = ui.Button({
         errorMessageDate1.setValue('');
       
       runButton.setDisabled(true);
+      selectedLands = [];
       
     } else {
       errorMessageIndex.setValue('You must select.');
