@@ -3215,7 +3215,7 @@ function clearAllMarkers() {
 
 // =============================================================================
 //Button to edit the drawn Polygon
-var clearSelection = ui.Button('Clear ROI Selection', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
+var clearSelection = ui.Button('Clear ROI Selections', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
 
 function Edit() {
   clearAllMarkers(),
@@ -3229,6 +3229,8 @@ function Edit() {
     map.add(title),
     map.clear(),
     map.setOptions('TERRAIN');
+    selectedLands = [];
+
 }
 
 
@@ -3283,7 +3285,7 @@ var drawButton = ui.Button({
     if(landTypeSelector.getValue() !== 'differentLands'){ landTypeSelector.setValue('sameLand', true);}
     if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); map.add(title); } //buttonsPanel.add(returnButton);
     roiButtonsPanel.style().set('shown', false);
-    map.centerObject(PUGLIA, 7);
+    map.centerObject(PUGLIA, 9);
   },
   style: roiButtonStyle,
 });
@@ -4321,6 +4323,7 @@ var returnButton = ui.Button({
       runButton.setDisabled(true),
       roiButtonsPanel.style().set('shown', true);
       //Remove Animation Button
+      selectedLands = [];
       if (controlPanel.widgets().contains(animationPanel)) { controlPanel.remove(animationPanel);}
   },
   style: executeButtonsStyle
@@ -4397,7 +4400,6 @@ var runButton = ui.Button({
         errorMessageDate1.setValue('');
       
       runButton.setDisabled(true);
-      selectedLands = [];
       
     } else {
       errorMessageIndex.setValue('You must select.');
