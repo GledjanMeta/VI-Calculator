@@ -3458,6 +3458,9 @@ function handlePoint(geom, isPoint) {
               graphButton.setDisabled(false);
               runButton.setDisabled(false);
               returnButton.setDisabled(false);
+              
+              
+              
           } else if(landTypeSelector.getValue() === 'sameLand' && selectedLands.length === 1 ) {
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
