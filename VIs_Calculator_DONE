@@ -3245,8 +3245,8 @@ var chooseButton = ui.Button({
   label: '𖡡 SELECT ROI',
   onClick: function () {
     buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
-      graphTypeSelector.setValue('default', true),
-       graphTypeSelector.setDisabled(true);
+      landTypeSelector.setValue('default', true),
+       landTypeSelector.setDisabled(true);
     checkboxPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false);
     
@@ -3270,7 +3270,7 @@ var drawButton = ui.Button({
   label: '✎ DRAW ROI',
   onClick: function () {
     drawingTools.setDrawModes(['point', 'polygon']);
-    if(graphTypeSelector.getValue() !== 'differentLands'){ graphTypeSelector.setValue('sameLand', true);}
+    if(landTypeSelector.getValue() !== 'differentLands'){ landTypeSelector.setValue('sameLand', true);}
     if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); map.add(title); } //buttonsPanel.add(returnButton);
     drawEditPanel.style().set('shown', true),
     roiButtonsPanel.style().set('shown', false);
@@ -3289,17 +3289,17 @@ var roiButtonsPanel = ui.Panel({
 
 // =============================================================================
 // =============================================================================
-
+var errorMessageLandType = ui.Label('', { color: 'red' }); // ui.Label(value, style)
 // Panel of ROI buttons
-var graph_T = ui.Panel({
+var land_T = ui.Panel({
   layout: ui.Panel.Layout.flow('vertical'),
   style: widgetPanelStyle,    // border: '0.5px solid #000000' 
-  widgets: [ui.Label({ value: 'Graph Type', style: widgetStyle })]
+  widgets: [ui.Label({ value: 'Land Type', style: widgetStyle })]
 });
 
 
 // Create the dropdown for selecting indices
-var graphTypeSelector = ui.Select({
+var landTypeSelector = ui.Select({
   items: [
     { label: "1.Default", value: 'default' },
     { label: "2.One Region ", value: 'sameLand' },
@@ -3336,8 +3336,8 @@ var graphTypeSelector = ui.Select({
      
 
 // Create a horizontal panel for selct roi Buttons
-var graphTypePanel = ui.Panel({
-  widgets: [graph_T, graphTypeSelector],
+var landTypePanel = ui.Panel({
+  widgets: [land_T, landTypeSelector],
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal', position: 'bottom-center', margin: '15px 0px'}
 });
@@ -3432,13 +3432,13 @@ function handlePoint(geom, isPoint) {
           selectedLand = geom;
           selectedLands.push(geom);
           
-          if (graphTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
+          if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length >= 2) {
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
-          } else if(graphTypeSelector.getValue() === 'sameLand' && selectedLands.length === 1 ) {
+          } else if(landTypeSelector.getValue() === 'sameLand' && selectedLands.length === 1 ) {
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
-          } else if(graphTypeSelector.getValue() === 'default'){
+          } else if(landTypeSelector.getValue() === 'default'){
               graphButton.setDisabled(false);
               returnButton.setDisabled(false);
           } else {
@@ -3538,17 +3538,16 @@ var legend = ui.Panel({
 
 // Define the flag outside the function
 var isFirstExecution = true;
-var isFirstExecution2 = true;
+var isFirstExecution2 = true;  //????
 var downloadButton;
 // Var which will conatin the mask layer 
 var layer;
 
 
 
-
+// Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
-  // Filter the Landsat collection
   var filteredCollection = L2_A.filterBounds(selected_Land)
                                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                                .filterDate(beginDate, lastDate)
@@ -3563,8 +3562,9 @@ function generateImageCollection(beginDate, lastDate, selected_Land, selected_In
 }
 
 
+
 // Function that adds the Index Mask layer to all the lands
-function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion) {
+function addIndexLayer(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion) {
   
   // Clear previous layers and legends if it's not the first execution
   if (!isFirstExecution) {
@@ -3572,29 +3572,17 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
     legend.clear(); // Clear the legend
   }
   var index = visParams[selectedIndex];
+  
  //Get Year
   var year = startDate.split('-')[0];
 
   // Loop through each selected land area
   selectedLands.forEach(function(selectedLand, landCounter) {
-    // Filter the image collection for the selected land area and time range
-    var img = L2_A.filterBounds(selectedLand)
-      .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-      .filterDate(startDate, endDate)
-      .select(['B2', 'B3', 'B4','B5', 'B8', 'B11'])
-      .map(vegetationIndices)
-      .select(selectedIndex)
-      .map(function (image) { return image.clip(selectedLand); })
-      .mean()
-      .clip(ulivetiRegion);
-
-    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+      // Filter the image collection for the selected land area and time range
+    var img = function generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion)
+    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + 'Land ' + (landCounter + 1));   
     map.add(layer);
-
-
-   
   });
-
 
   //---------------  Create the Legend for the selected Index -----------------\\
 
@@ -3637,8 +3625,10 @@ function addIndexLayer(selectedIndex, startDate, endDate, selectedLands, uliveti
 }
 
 
+
+
 // Function that adds the Index Mask layer to a single land
-function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion) {
+function addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
 
   map.centerObject(selectedLand, 10);
   var index = visParams[selectedIndex];
@@ -3657,15 +3647,9 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
 
   // Filter the image collection
   var img = generateImageCollection(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
-  /*var img = L2_A.filterBounds(selectedLand)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
-    .filterDate(startDate, endDate)
-    .select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11'])    // Select only the bands of interest
-    .map(vegetationIndices)
-    .select(selectedIndex)
-    .map(function (image) { return image.clip(selectedLand); })
-    .mean()
-    .clip(ulivetiRegion);*/
+  
+    //Add
+  layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   
   if(checkVariation.getValue()){ // if true/checked
     
@@ -3689,9 +3673,11 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
     img = imgVar.subtract(img); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
     
     print(img);
-
-  }
+    //Add
+    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   
+
+  }else
   
   
   //Get Year
@@ -3735,9 +3721,7 @@ function addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, uliveti
   legend.add(legendLabels);
 
 
-  //Add
-  layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
-  
+
   
   // Add download button
     downloadButton = ui.Button({
@@ -4148,8 +4132,8 @@ var returnButton = ui.Button({
       drawEditPanel.style().set('shown', false),
       downloadVI.style().set('shown', false),
       drawButton.setDisabled(false),
-      graphTypeSelector.setDisabled(false),
-      graphTypeSelector.setValue(null),
+      landTypeSelector.setDisabled(false),
+      landTypeSelector.setValue(null),
       map.remove(title),
       runButton.setDisabled(true),
       roiButtonsPanel.style().set('shown', true);
@@ -4164,16 +4148,16 @@ var returnButton = ui.Button({
 
 
 
-
 // Create a button to run the code and add the MASK layer
 var runButton = ui.Button({
   label: '⎗ ADD MASK',
   onClick: function () {
-
-    var selectedIndex = indexSelector.getValue();
+ 
+    var selectedIndex = indexSelector.getValue(); // VI index
     var startDate;
     var endDate;
 
+    // Checks which Data Type is selected
     if (dateTypeSelector.getValue() === 'YYYY') {
       var year = yearSelector.getValue();
       startDate = year + '-01-01';
@@ -4193,41 +4177,35 @@ var runButton = ui.Button({
       }
     }
 
+    
     if (selectedIndex && startDate && endDate && ulivetiRegion) {
-      /*if (longitude) {
-        clearAllMarkers();
-        map.setCenter(longitude, latitude, 12); // Center the map on the extracted coordinates
-      }*/
-      //Calculate function
-      
+      errorMessageIndex.setValue('');
+      errorMessageDate1.setValue('');
+      errorMessageDate2.setValue('');
+      errorMessageLandType.setValue('');
+
       //check if the animated button is added
-      if (selectedIndex === 'NDVI') {
-        var widgets = controlPanel.widgets();
-        var animationButtonAdded = false;
-
-        widgets.forEach(function (w) {
-          if (w === animationButton) {
-            animationButtonAdded = true;
-          }
-        });
-
-        if (!animationButtonAdded) {
+      if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationButton)) {
           controlPanel.add(animationButton);
           animationButton.setDisabled(false);
-        }
       }
 
-      print('Adding Mask...');
       //ADD MASK
+      print('Adding Mask...');
       
-      if(graphTypeSelector.getValue() === 'differentLands' ){
-         addIndexLayer(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);
-      }else if(graphTypeSelector.getValue() === 'sameLand'){
+      if(landTypeSelector.getValue() === 'differentLands' ){
+         addIndexLayer(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);
+         
+      }else if(landTypeSelector.getValue() === 'sameLand'){
         selectedLand = selectedLands[0]; //select the first land by default
-        addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
+        addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+      }else if(landTypeSelector.getValue() === 'default'){
+        addIndexLayer2(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
       }else{
-        addIndexLayer2(selectedIndex, startDate, endDate, selectedLand, ulivetiRegion);
+        errorMessageLandType.setValue('Select the Type of Land.');
+        landTypePanel.add(errorMessageLandType);
       }
+
       
       chartPanel.style().set('shown', false),
         downloadVI.style().set('shown', true),
@@ -4235,9 +4213,12 @@ var runButton = ui.Button({
         errorMessageDate1.setValue('');
       
       runButton.setDisabled(true);
+      
     } else {
       errorMessageIndex.setValue('You must select ');
       errorMessageDate1.setValue('You must select ');
+      errorMessageDate2.setValue('You must select ');
+
     }
   },
   style: executeButtonsStyle
@@ -4271,9 +4252,9 @@ var graphButton = ui.Button({
       
       print('Calculating Graphs...');
       //Calculate function
-      if(graphTypeSelector.getValue() === 'differentLands' ){
+      if(landTypeSelector.getValue() === 'differentLands' ){
          addGraphs(selectedIndex, startDate, endDate, selectedLands, ulivetiRegion);  // I takes the last land selected
-      }else if(graphTypeSelector.getValue() === 'sameLand'){
+      }else if(landTypeSelector.getValue() === 'sameLand'){
         selectedLand = selectedLands[0];
         addGraphs2(startDate, endDate, selectedLand, ulivetiRegion);
       }else{
@@ -4388,7 +4369,7 @@ var controlPanel = ui.Panel({
     checkboxPanel, 
     drawEditPanel, 
     roiButtonsPanel,
-    graphTypePanel,
+    landTypePanel,
     endLine_T,
     buttonsPanel,
     ], 
