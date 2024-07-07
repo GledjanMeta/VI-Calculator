@@ -3644,10 +3644,6 @@ function handleMinMax(minMaxValues) {
     
     
     
-    
-    
-    
-    
 // Function that adds the Index Mask layer to a single land
 function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion) {
 
@@ -3767,7 +3763,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   
 
   // Add download button
-    downloadButton = ui.Button({
+  downloadButton = ui.Button({
       label: '⇓ ' + selectedIndex,
       onClick: function() {
         // Export the image to Google Drive
@@ -3921,8 +3917,8 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
   
   
   // Calculate the min and the max values of img
-  var minMax = getMinMax(img, combinedLands, selectedIndex);
-
+  var minMax = getMinMax(img, combinedLands, selectedIndex, handleMinMax);
+  
   // Add download button
   downloadButton = ui.Button({
     label: '⇓ ' + selectedIndex,
