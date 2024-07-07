@@ -3483,6 +3483,8 @@ function handlePoint(geom, isPoint) {
       print(geomType, coords, 'is outside all regions.');
     }
   });
+  
+  
 }
 
 
@@ -3759,7 +3761,7 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
   
   
-  var minMax = getMinMax(img, selectedLand, selectedIndex, handleMinMax);
+  getMinMax(img, selectedLand, selectedIndex, handleMinMax);
   
 
   // Add download button
@@ -3908,16 +3910,16 @@ function addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex
 
   // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
   
-  //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
+  
   // Function to union all polygons in the list iteratively.
-  var combinedLands = ee.Geometry(selectedLands.iterate(function(polygon, result) {
+  var combinedLands = ee.Geometry(selectedLands.iterate(function(polygon, result) { //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
     return ee.Geometry(result).union(ee.Geometry(polygon));
   }, ee.Geometry.Polygon([])));
   
   
   
   // Calculate the min and the max values of img
-  var minMax = getMinMax(img, combinedLands, selectedIndex, handleMinMax);
+  getMinMax(img, combinedLands, selectedIndex, handleMinMax);
   
   // Add download button
   downloadButton = ui.Button({
