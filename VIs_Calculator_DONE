@@ -3620,13 +3620,13 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     print('endDate_Δ: ', endDateVar);
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selectedLand, selectedIndex, ulivetiRegion);
-    img = imgVar.subtract(img).divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
+    img = imgVar.subtract(img)//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
     
-    
-    
+  
+    // img = img.resample('bilinear'|'bicubic');   // https://rb.gy/6aoiql
     
         // Get the minimum and maximum values using reduceRegion
-    var minMax = img.reduceRegion({
+    var minMax = img.reduceRegion({ 
       reducer: ee.Reducer.minMax(),
       geometry: selectedLand,
       scale: 30, // Adjust the scale to match your data's resolution
@@ -3637,12 +3637,12 @@ function addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ul
     print('MinMax Dictionary:', minMax);
     
     // Extract min and max values from the dictionary
-    var min = minMax.get(selectedIndex); // Replace 'MIN_band' with the actual band name
-    var max = minMax.get(selectedIndex); // Replace 'MAX_band' with the actual band name
+    var max = minMax.get(selectedIndex + '_max'); // Replace 'MAX_band' with the actual band name
+    var min = minMax.get(selectedIndex + '_min'); // Replace 'MIN_band' with the actual band name
     
-    print('Minimum value:', min);
     print('Maximum value:', max);
-    
+    print('Minimum value:', min);
+
     
     
     
