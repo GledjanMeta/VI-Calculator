@@ -3870,41 +3870,9 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
 
 
   //---------------  Create the Legend for the selected Index -----------------\\
-
-  // Variable which conatins the title of the Legend
-  var legendTitle = ui.Label({
-    value: valueLegend,
-    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
-  });
-  var colorBar = ui.Thumbnail({
-    image: ee.Image.pixelLonLat().select(0),
-    params: {
-      bbox: [0, 0, 1, 0.1],
-      dimensions: '300x10',
-      format: 'png',
-      min: index.min, // 
-      max: index.max, // 
-      palette: index.palette
-    },
-    style: { stretch: 'horizontal', margin: '0 8px' }
-  });
-  var legendLabels = ui.Panel({
-    widgets: [
-      ui.Label(index.min.toString(), { margin: '4px 8px' }),
-      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(index.max.toString(), { margin: '4px 8px' })
-    ],
-    layout: ui.Panel.Layout.flow('horizontal')
-  });
-
-
+  createLegend(index, valueLegend);
 
   // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
-  
   
   // Function to union all polygons in the list iteratively.
   var combinedLands = ee.Geometry(selected_Lands.iterate(function(polygon, result) { //var combinedLands = ee.Geometry.MultiPolygon(selectedLands).union();
