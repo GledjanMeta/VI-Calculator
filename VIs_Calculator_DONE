@@ -2302,7 +2302,7 @@ var chartStyle = {
       titleTextStyle: {
         bold: true,
         color: 'black',
-        fontWeight: 'bold',,
+        fontWeight: 'bold',
         fontSize: 24, // Increase title font size
         italic: false,
         textAlign: 'center'
