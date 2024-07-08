@@ -3848,6 +3848,8 @@ function handleHistogram(histogramResult) {
 }
 */
 
+
+///  ATTENZINE THIS IS NOT HISTOGRAM 
 // Function to calculate the histogram of an image within a region
 function calculateHistogram(image, band, region, callback) {
   var histogram = image.reduceRegion({
