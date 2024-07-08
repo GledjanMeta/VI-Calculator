@@ -2311,14 +2311,14 @@ var chartStyle = {
         //title: selectedIndex,  // Y-axis label
         //minValue: -1,        // Minimum Y-axis value
         //maxValue: 1,         // Maximum Y-axis value
-        titleTextStyle: { color: 'black'},
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
         textStyle: { color: 'black' },// Set text color for the y-axis
         gridlines: { color: 'lightgray' }, // Add vertical grid lines
       },
       hAxis: {
         title: 'Date',
         format: 'MMM-yyyy', // Display only the month on the x-axis
-        titleTextStyle: { color: 'black'},
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
         gridlines: { color: 'lightgray', count: -1},                  // Add orizonatal grid lines,  // Default number of gridlines
       },
       series: {
@@ -2346,6 +2346,7 @@ var chartStyle = {
       //lineWidth: 1.2,
       //pointSize: 2,
     };
+
 
 
 //Defined visualization parameters with color palettes
@@ -3859,44 +3860,61 @@ function calculateHistogram(image, band, region, callback) {
     maxPixels: 1e9
   });
 
+
+
   // Evaluate the result to get the actual values
   histogram.evaluate(function(result) {
-    callback(result[band]);
+    callback(result[band], band);
   });
 }
 
 // Function to handle the histogram result and create a UI chart
-function handleHistogram(histogramResult) {
+function handleHistogram(histogramResult, band) {
   // Print the histogram result
   print('Histogram:', histogramResult);
 
- 
-
   var options = {
-    title: 'NDVI Histogram',
-    legend: { position: 'none' },
-    colors: ['#4285F4'],
+      title: band + ' Histogram',
+      titleTextStyle: {
+          bold: true,
+          color: 'black',
+          fontWeight: 'bold',
+          fontSize: 24, // Increase title font size
+          italic: false,
+          textAlign: 'center'
+        },
+      vAxis: { title: 'Normalized Frequency',
+               titleTextStyle: { color: 'black', fontWeight: 'bold'},
+               textStyle: { color: 'black' },// Set text color for the y-axis
+               gridlines: { color: 'lightgray' }, // Add vertical grid lines
+      },
+      hAxis: {
+        title: band + ' Values',
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
+        gridlines: { color: 'lightgray', count: -1}, 
+        
+        //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
+      },
+      series: { 0: { color: 'red'} },
+      legend: {     
+        position: 'right',     // Position of the legend
+        textStyle: { color: 'black', fontWeight: 'bold' }, // legend fontweight
+        backgroundColor: '#FFFFFF',    // Legend background color
+         },
+      colors: ['#3b5703'],
+      //chartArea: { width: 45 },
+      bar: { gap: 0 },
+      histogram: {
+        bucketSize: 0.1,
+        maxNumBuckets: 20, // nr max of cans
+        //minValue: -1,
+        //maxValue: 1
+      }
+    };
 
-    //chartArea: { width: 45 },
-    hAxis: {
-      title: 'NDVI Values',
-      //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
-    },
-    vAxis: { title: 'Frequency' },
-    bar: { gap: 0 },
 
-    histogram: {
-      bucketSize: 0.1,
-      maxNumBuckets: 20,
-      //minValue: -1,
-      //maxValue: 1
-    }
-  };
-
-
- // Create a histogram chart using the result
-  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans).setChartType('ColumnChart')
-    .setOptions(options);
+  // Create a histogram chart using the result
+  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans).setChartType('ColumnChart').setOptions(options);
 
   // Add the chart to the UI
   chartPanel.add(chartHistogram);
