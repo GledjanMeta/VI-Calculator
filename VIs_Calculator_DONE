@@ -2319,10 +2319,7 @@ var chartStyle = {
         title: 'Date',
         format: 'MMM-yyyy', // Display only the month on the x-axis
         titleTextStyle: { color: 'black'},
-        gridlines: { // Add vertical grid lines
-          color: 'lightgray',
-          count: -1 // Default number of gridlines
-        },
+        gridlines: { color: 'lightgray', count: -1},                  // Add orizonatal grid lines,  // Default number of gridlines
       },
       series: {
         0: { lineWidth: 1, color: 'green', pointSize: 2 },
@@ -3756,20 +3753,21 @@ function handleMinMax(minMaxValues) {
  }
     
     
-    
-    
+/*
 // Function to calculate the histogram of an image within a region
-function calculateHistogram(image, band, region, scale, callback) {
+function calculateHistogram(image, band, region, callback) {
   var histogram = image.reduceRegion({
     reducer: ee.Reducer.histogram({
       maxBuckets: 20,  // Increase or decrease this value as needed
       minBucketWidth: 0.01  // Adjust this value to define the bin width
     }),
     geometry: region,
-    scale: scale,
+    scale: 10,
     maxPixels: 1e9
   });
-
+  
+  chartStyle.title = band + ' Histogram';
+  chartStyle.hAxis.title = band + ' Values';
   // Evaluate the result to get the actual values
   histogram.evaluate(function(result) {
     callback(result[band]);
@@ -3786,24 +3784,104 @@ function handleHistogram(histogramResult) {
   var data = histogramResult.histogram.map(function(count, index) {
     return [histogramResult.bucketMeans[index], count];
   });
+  
+  
+  chartStyle.vAxis.title = 'Frequency';
+  // Create a histogram chart using the result
+  var chartHistogram = ui.Chart.array.values(data, 1).setChartType('ColumnChart').setOptions(chartStyle);
+
+
+  // Add the chart to the UI
+  chartPanel.add(chartHistogram);
+}
+
+
+
+
+
+
+
+// Function to calculate the histogram of an image within a region
+function calculateHistogram(image, band, region, callback) {
+  var histogram = image.reduceRegion({
+    reducer: ee.Reducer.histogram(),
+    geometry: region,
+    scale: 10,
+    maxPixels: 1e9
+  });
+
+  // Evaluate the result to get the actual values
+  histogram.evaluate(function(result) {
+    callback(result[band]);
+  });
+}
+
+
+// Function to handle the histogram result and create a UI chart
+function handleHistogram(histogramResult) {
+  if (!histogramResult) {
+    print('No histogram result returned...');
+    return;
+  }
+
+  // Print the histogram result
+  print('Histogram:', histogramResult);
+
+  // Prepare data for the chart
+  var data = histogramResult.histogram.map(function(count, index) {
+    return [histogramResult.bucketMeans[index], count];
+  });
 
   // Create a histogram chart using the result
-  var chart18 = ui.Chart.array.values(data, 1)
+  var chartHistogram = ui.Chart.array.values(data, 1)
     .setChartType('ColumnChart')
     .setOptions({
       title: 'NDVI Histogram',
       hAxis: { title: 'NDVI Values' },
       vAxis: { title: 'Frequency' },
-      series: { 0: { color: 'green' } },
-      legend: { position: 'none' }
+      legend: { position: 'none' },
+      series: { 0: { color: 'green' } }
+    });
+  
+  // Add the chart to the UI
+  chartPanel.add(chartHistogram);
+}
+*/
+// Function to calculate the histogram of an image within a region
+function calculateHistogram(image, band, region, callback) {
+  var histogram = image.reduceRegion({
+    reducer: ee.Reducer.histogram({
+      maxBuckets: 20,  // Increase or decrease this value as needed
+      minBucketWidth: 0.1  // Adjust this value to define the bin width
+    }),
+    geometry: region,
+    scale: 10,
+    maxPixels: 1e9
+  });
+
+  // Evaluate the result to get the actual values
+  histogram.evaluate(function(result) {
+    callback(result[band]);
+  });
+}
+
+// Function to handle the histogram result and create a UI chart
+function handleHistogram(histogramResult) {
+  // Print the histogram result
+  print('Histogram:', histogramResult);
+
+  // Create a histogram chart using the result
+  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans)
+    .setOptions({
+      title: 'NDVI Histogram',
+      hAxis: { title: 'NDVI Values' },
+      vAxis: { title: 'Frequency' },
+      series: { 0: { color: 'green' } }
     });
 
   // Add the chart to the UI
-  chartPanel.add(chart18);
-
+  chartPanel.add(chartHistogram);
 }
-
-
 
 
 
@@ -3885,10 +3963,9 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   //Fuse the simplified pieces into a single geometry and simplify further
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
   getMinMax(img, selected_Land, selectedIndex, handleMinMax);
-  
-  var scale = 30;
+
   // Calculate the histogram with a callback to handle the result
-  calculateHistogram(img, selectedIndex, selected_Land, scale, handleHistogram);
+  calculateHistogram(img, selectedIndex, selected_Land, handleHistogram);
 
   
 
@@ -4156,44 +4233,6 @@ function getTimeSeriesForLand(beginDate, lastDate, chosenLand, chosenIndex, oliv
   return timeSeries;
 }
 
-
-// Function to add a specific layer to the map based on the chosen index
-function addMultipleGraphs(start_Date, end_Date, selected_Lands, selectedIndex, uliveti_Region) {
-
-
-  // zoom in
-  map.centerObject(selected_Lands[0], 10);
-  // Extract the year from the start date for the title
-  var year = start_Date.split('-')[0];
-
-
-  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
-  var combinedTimeSeries = ee.FeatureCollection(
-    selected_Lands.map(function (selectedLand, counter) {
-      return getTimeSeriesForLand(start_Date, end_Date, selectedLand, selectedIndex, uliveti_Region, counter);
-    }).reduce(function (previous, current) {
-      return previous.merge(current);
-    }, geometry)
-  );
-  
-  // change some style
-  chartStyle.title = 'Vegetation Indices Over Time' ;
-  chartStyle.vAxis.title = selectedIndex ;
-
-  // Create a chart
-  var chart0 = ui.Chart.feature.groups({
-    features: combinedTimeSeries, // inserts all the graphs
-    xProperty: 'date',
-    yProperty: 'mean',   //the average VI value for the selected region.
-    seriesProperty: 'land'
-  }).setChartType('LineChart').setOptions(chartStyle);
-
-  // Add the chart to the panel
-  chartPanel.add(chart0);
-
-}
-
-
 // Function to indicate how VIs change over tim in a choosen Land
 function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region) {
 
@@ -4268,6 +4307,46 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
 
   //isFirstExecutionChart = false;
 }
+
+
+// Function to add a specific layer to the map based on the chosen index
+function addMultipleGraphs(start_Date, end_Date, selected_Lands, selectedIndex, uliveti_Region) {
+
+
+  // zoom in
+  map.centerObject(selected_Lands[0], 10);
+  // Extract the year from the start date for the title
+  var year = start_Date.split('-')[0];
+
+
+  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
+  var combinedTimeSeries = ee.FeatureCollection(
+    selected_Lands.map(function (selectedLand, counter) {
+      return getTimeSeriesForLand(start_Date, end_Date, selectedLand, selectedIndex, uliveti_Region, counter);
+    }).reduce(function (previous, current) {
+      return previous.merge(current);
+    }, geometry)
+  );
+  
+  // change some style
+  chartStyle.title = 'Vegetation Indices Over Time' ;
+  chartStyle.vAxis.title = selectedIndex ;
+
+  // Create a chart
+  var chart0 = ui.Chart.feature.groups({
+    features: combinedTimeSeries, // inserts all the graphs
+    xProperty: 'date',
+    yProperty: 'mean',   //the average VI value for the selected region.
+    seriesProperty: 'land'
+  }).setChartType('LineChart').setOptions(chartStyle);
+
+  // Add the chart to the panel
+  chartPanel.add(chart0);
+
+}
+
+
+
 
 // ==================================<< END GRAPH FUNCTIONS >>===================================================
 
