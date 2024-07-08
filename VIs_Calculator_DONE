@@ -3699,6 +3699,57 @@ function handleMinMax(minMaxValues) {
     
     
     
+    
+// Function to calculate the histogram of an image within a region
+function calculateHistogram(image, band, region, scale, callback) {
+  var histogram = image.reduceRegion({
+    reducer: ee.Reducer.histogram({
+      maxBuckets: 20,  // Increase or decrease this value as needed
+      minBucketWidth: 0.01  // Adjust this value to define the bin width
+    }),
+    geometry: region,
+    scale: scale,
+    maxPixels: 1e9
+  });
+
+  // Evaluate the result to get the actual values
+  histogram.evaluate(function(result) {
+    callback(result[band]);
+  });
+}
+
+
+// Function to handle the histogram result and create a UI chart
+function handleHistogram(histogramResult) {
+    // Print the histogram result
+  print('Histogram:', histogramResult);
+
+  // Prepare data for the chart
+  var data = histogramResult.histogram.map(function(count, index) {
+    return [histogramResult.bucketMeans[index], count];
+  });
+
+  // Create a histogram chart using the result
+  var chart18 = ui.Chart.array.values(data, 1)
+    .setChartType('ColumnChart')
+    .setOptions({
+      title: 'NDVI Histogram',
+      hAxis: { title: 'NDVI Values' },
+      vAxis: { title: 'Frequency' },
+      series: { 0: { color: 'green' } },
+      legend: { position: 'none' }
+    });
+
+  // Add the chart to the UI
+  chartPanel.add(chart18);
+
+}
+
+
+
+
+
+    
 // Function that adds the Index Mask layer to a single land
 function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, uliveti_Region) {
 
@@ -3777,6 +3828,11 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
   getMinMax(img, selected_Land, selectedIndex, handleMinMax);
   
+  var scale = 30;
+  // Calculate the histogram with a callback to handle the result
+  calculateHistogram(img, selectedIndex, selected_Land, scale, handleHistogram);
+
+  
 
   // Add download button
   downloadButton = ui.Button({
@@ -3806,6 +3862,12 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   
   isFirstExecution2 = false;
 }
+
+
+
+
+
+
 
 
 
@@ -4101,6 +4163,7 @@ function addGraphs(startDate, endDate, selectedLands,selectedIndex, ulivetiRegio
 
   // Add the chart to the panel
   chartPanel.add(chart1);
+  
 
 }
 
@@ -4386,6 +4449,9 @@ var runButton = ui.Button({
           animationButton.setDisabled(false);
       }
 
+        splitPanel.setSecondPanel(chartPanel),
+        chartPanel.style().set('shown', true);
+        
       //ADD MASK
       print('Adding Mask...');
       
@@ -4403,8 +4469,8 @@ var runButton = ui.Button({
       }
 
       
-      chartPanel.style().set('shown', false),
-        downloadVI.style().set('shown', true),
+      //chartPanel.style().set('shown', false),
+      downloadVI.style().set('shown', true),
         errorMessageIndex.setValue(''), // Clear any previous error message
         errorMessageDate1.setValue('');
       
