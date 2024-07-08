@@ -2325,11 +2325,11 @@ var chartStyle = {
         },
       },
       series: {
-        0: { lineWidth: 1.2, color: 'green', pointSize: 2 },
-        1: { lineWidth: 1.2, color: 'red', pointSize: 2 },
-        2: { lineWidth: 1.2, color: 'blue', pointShape: 'square', pointSize: 2 },
-        3: { lineWidth: 1.2, color: 'orange', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
-        4: { lineWidth: 1.2, color: 'purple', pointSize: 2 },
+        0: { lineWidth: 1, color: 'green', pointSize: 2 },
+        1: { lineWidth: 1, color: 'red', pointSize: 2 },
+        2: { lineWidth: 1, color: 'blue', pointShape: 'square', pointSize: 2 },
+        3: { lineWidth: 1, color: 'orange', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
+        4: { lineWidth: 1, color: 'purple', pointSize: 2 },
       },
       legend: {
         position: 'right',     // Position of the legend
@@ -3213,6 +3213,7 @@ checkboxNord.onChange(function (checked) {
     selectedLand = Puglia_North;
     ulivetiRegion = uliveti_North;
     runButton.setDisabled(false);
+    graphButton.setDisabled(false);
     print("North");
   }else{
     if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
@@ -3224,6 +3225,7 @@ checkboxCentrale.onChange(function (checked) {
     selectedLand = Puglia_Central;
     ulivetiRegion = uliveti_Central;
     runButton.setDisabled(false);
+    graphButton.setDisabled(false);
     print("Central");
   }else{
     if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
@@ -3236,6 +3238,7 @@ checkboxSouth.onChange(function (checked) {
     selectedLand = Puglia_South;
     ulivetiRegion = uliveti_South;
     runButton.setDisabled(false);
+    graphButton.setDisabled(false);
     print('South');
   }else{
     if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
@@ -4174,8 +4177,8 @@ function addMultipleGraphs(start_Date, end_Date, selected_Lands, selectedIndex, 
   );
   
   // change some style
-  chartStyle.title = ( landTypeSelector === 'differentLands')? 'Vegetation Indices Over Time' : 'Vegetation Indices Over Time during ' + year ;
-  chartStyle.vAxis.title = ( landTypeSelector === 'differentLands')? 'selectedIndex' : ' Index Value ' ;
+  chartStyle.title = 'Vegetation Indices Over Time' ;
+  chartStyle.vAxis.title = selectedIndex ;
 
   // Create a chart
   var chart0 = ui.Chart.feature.groups({
@@ -4191,12 +4194,11 @@ function addMultipleGraphs(start_Date, end_Date, selected_Lands, selectedIndex, 
 }
 
 
-
 // Function to indicate how VIs change over tim in a choosen Land
 function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region) {
 
-
-  map.centerObject(selectedLands[0], 10);
+  
+  map.centerObject(selected_Land, 10);
 
   /*if (!isFirstExecutionChart) {
     // Clear all widgets from the control panel 
@@ -4220,12 +4222,11 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
 
 
   print(img);
-  var year = startDate.split('-')[0];
+  var year = start_Date.split('-')[0];
   
 
-
-  chartStyle.title = ( landTypeSelector === 'differentLands')? 'Vegetation Indices Over Time' : 'Vegetation Indices Over Time during ' + year ;
-  chartStyle.vAxis.title = ( landTypeSelector === 'differentLands')? 'selectedIndex' : ' Index Value ' ;
+  chartStyle.title = ' Vegetation Indices Over Time during ' + year ;
+  chartStyle.vAxis.title = ' Index Value ' ;
 
   //var simplifiedROI = selectedLand.geometry().simplify(100); // Adjust tolerance as needed
 
@@ -4238,7 +4239,7 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
     reducer: ee.Reducer.mean(),
     scale: 100,                // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
-  }).setOptions(chartStyle);
+  }).setOptions(chartStyle).setChartType('LineChart');
   
 
   // Create a chart using ui.Chart.image.regions
