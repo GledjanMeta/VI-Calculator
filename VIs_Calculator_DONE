@@ -3324,6 +3324,7 @@ var landTypeSelector = ui.Select({
   placeholder: '▤ Select the type of Land',
   value: null,
   onChange: function (value) {
+    
     if(value === 'sameLand' || value === 'differentLands' ){
       
       if(! buttonsPanel.widgets().contains(returnButton)){buttonsPanel.insert(0, returnButton)}      //buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
@@ -3331,7 +3332,7 @@ var landTypeSelector = ui.Select({
       checkboxPanel.style().set('shown', false),
        chooseButton.setDisabled(true),
        drawButton.setDisabled(false),
-       drawEditPanel.style().set('shown', false),
+       drawEditPanel.style().set('shown', true),
        roiButtonsPanel.style().set('shown', true);
 
     }else if(value === 'default'){
@@ -3679,13 +3680,13 @@ function handleMinMax(minMaxValues) {
   var max = minMaxValues.max;
   var min = minMaxValues.min;
   
-  var minMaxTitle = ui.Label({value: ' ⬆ MAX & MIN ⬇ ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
+  var minMaxTitle = ui.Label({value: ' MIN ⬇ & ⬆ MAX ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
   var minMaxLabels = ui.Panel({
     widgets: [
-      ui.Label("Max Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding:'6px',  margin: 'auto' }),
-      ui.Label((Math.floor(max * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 25px 0px 0px' }),
-      ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center',padding:'6px', margin: 'auto' }),
-      ui.Label((Math.floor(min * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 6px 0px 0px'}),
+      ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding:'6px',  margin: 'auto' }),
+      ui.Label((Math.floor(min * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 25px 0px 0px' }),
+      ui.Label("Max Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center',padding:'6px', margin: 'auto' }),
+      ui.Label((Math.floor(max * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 6px 0px 0px'}),
     ],
     layout: ui.Panel.Layout.flow('horizontal')
   });
@@ -3818,11 +3819,11 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
   // Clear previous layers and legends if it's not the first execution
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
-    print('Clear');
+    print('Clear...');
     legend.clear(); // Clear the legend
     minMaxPanel.clear();
-    map.remove(layer);
     map.remove(legend);
+    map.clear();  // removes all the layers
   }
   
   //Get Year
