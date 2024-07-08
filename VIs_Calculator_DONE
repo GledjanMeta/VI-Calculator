@@ -3847,13 +3847,11 @@ function handleHistogram(histogramResult) {
   chartPanel.add(chartHistogram);
 }
 */
+
 // Function to calculate the histogram of an image within a region
 function calculateHistogram(image, band, region, callback) {
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram({
-      maxBuckets: 20,  // Increase or decrease this value as needed
-      minBucketWidth: 0.1  // Adjust this value to define the bin width
-    }),
+    reducer: ee.Reducer.histogram(),//{ maxBuckets: 20, minBucketWidth: 0.1}),   // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
     scale: 10,
     maxPixels: 1e9
@@ -3870,18 +3868,40 @@ function handleHistogram(histogramResult) {
   // Print the histogram result
   print('Histogram:', histogramResult);
 
-  // Create a histogram chart using the result
-  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans)
-    .setOptions({
-      title: 'NDVI Histogram',
-      hAxis: { title: 'NDVI Values' },
-      vAxis: { title: 'Frequency' },
-      series: { 0: { color: 'green' } }
-    });
+ 
+
+  var options = {
+    title: 'NDVI Histogram',
+    legend: { position: 'none' },
+    colors: ['#4285F4'],
+
+    //chartArea: { width: 45 },
+    hAxis: {
+      title: 'NDVI Values',
+      //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
+    },
+    vAxis: { title: 'Frequency' },
+    bar: { gap: 0 },
+
+    histogram: {
+      bucketSize: 0.1,
+      maxNumBuckets: 20,
+      //minValue: -1,
+      //maxValue: 1
+    }
+  };
+
+
+ // Create a histogram chart using the result
+  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans).setChartType('ColumnChart')
+    .setOptions(options);
 
   // Add the chart to the UI
   chartPanel.add(chartHistogram);
 }
+
+
+
 
 
 
