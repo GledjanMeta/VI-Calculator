@@ -3912,7 +3912,6 @@ function handleHistogram(histogramResult, band) {
       }
     };
 
-
   // Create a histogram chart using the result
   var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans).setChartType('ColumnChart').setOptions(options);
 
