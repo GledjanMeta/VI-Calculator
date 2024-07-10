@@ -4836,7 +4836,7 @@ function generateGIF(region, startDate, endDate, palette, index) {
 
 /* WORKS 
 
-button.setImageUrl('')
+button.setImageUrl('')         https://fonts.gstatic.com/s/i/materialiconsoutlined/{NOME_GIF}/v12/24px.svg    V12 Funziona con tutte
 
 
 Full Screen Exit       EXIT => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg
@@ -4853,6 +4853,7 @@ Open in New Tab Icon:  Open => https://fonts.gstatic.com/s/i/materialiconsoutlin
 Expand More Icon:      v    => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg  
 
 Arrow Back Icon:       <-   => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+Arrow Back Icon:       ->   => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_forward/v12/24px.svg
 
 My Location:          GPS  => https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg
 
