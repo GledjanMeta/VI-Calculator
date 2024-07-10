@@ -2352,7 +2352,7 @@ var chartStyle = {
 
 //Defined visualization parameters with color palettes
 var visParams = {
-  RVI:   { min: 0, max: 30, palette: ['#f7fcf5', '#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b', '#00200e'] },
+  RVI:   { min: 0, max: 1000, palette: ['#f7fcf5', '#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b', '#00200e'] },
   NDVI:  { min: -1, max: 1, palette: ['#00FFFF', '#FFA500', '#000000', '#0000FF', '#FF0000', '#40E0D0', '#4B0082', '#8B4513', '#006400'] },
   NDRE:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   GNDVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
@@ -3682,22 +3682,46 @@ function createLegend(index, valueLegend) {
   image: ee.Image.pixelLonLat().select(0),//.multiply(ee.Number(index.max).subtract(index.min)).add(index.min),
     params: {
       bbox: [index.min, 0, index.max, 0.1],
-      dimensions: '350x15',
+      dimensions: '350x10',
       format: 'png',
       min: index.min,
       max: index.max,
-      palette: ['#00FFFF', '#FFA500', '#000000', '#0000FF', '#FF0000', '#40E0D0', '#4B0082', '#8B4513', '#006400']
+      palette: ['#0000FF', '#0040FF', '#0080FF', '#00BFFF','#00FFFF','#40E0D0','#80C080','#C0C0C0','#FF0000', '#FF4000', '#FF8000', '#FFBF00', '#FFFF00','#80FF00', '#006400']
+      
     },
     style: { stretch: 'horizontal', margin: '0 8px' }
   });
 
   
+  /*var legendLabels = ui.Panel({
+    widgets: [
+      ui.Label(index.min.toString(), { margin: '4px 8px' }),
+      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(index.max.toString(), { margin: '4px 8px' })
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });*/
   var legendLabels = ui.Panel({
     widgets: [
       ui.Label(index.min.toString(), { margin: '4px 8px' }),
-      ui.Label(((index.min * 3 + index.max) / 4).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min * 2 + index.max * 2) / 4).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
-      ui.Label(((index.min + index.max * 3) / 4).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 14 + index.max) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 13 + index.max * 2) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 12 + index.max * 3) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 11 + index.max * 4) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 10 + index.max * 5) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 9 + index.max * 6) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 8 + index.max * 7) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 7 + index.max * 8) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 6 + index.max * 9) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 5 + index.max * 10) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 4 + index.max * 11) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 3 + index.max * 12) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 2 + index.max * 13) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min * 1 + index.max * 14) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
       ui.Label(index.max.toString(), { margin: '4px 8px' })
     ],
     layout: ui.Panel.Layout.flow('horizontal')
