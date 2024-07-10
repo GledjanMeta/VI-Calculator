@@ -4604,7 +4604,7 @@ var animationButton = ui.Button({
       var palette_VI = visParams[selectedIndex].palette;
       var animationLink = generateGIF(selectedLand, startDate, endDate, palette_VI, selectedIndex);
       gifLabel.setUrl(animationLink); // Set the URL for the label
-      gifLabel.setImageUrl(''); // Replace with your actual image URL <----------------------------------------
+      gifLabel.setImageUrl('https://fonts.gstatic.com/s/i/materialiconsoutlined/launch/v12/24px.svg'); 
 
       // Add the label to the map
       map.add(gifLabel);
