@@ -3126,6 +3126,7 @@ var indexSelector = ui.Select({
   placeholder: '▤ Select an index',
   value: null,
   onChange: function (selectedIndex) {
+    
     if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
       controlPanel.remove(downloadVI),
         downloadVI.remove(downloadButton);
@@ -3133,6 +3134,7 @@ var indexSelector = ui.Select({
       if (controlPanel.widgets().contains(animationPanel)) {
         controlPanel.remove(animationPanel);
       }
+      runButton.setDisabled(false);
     }
     if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
     print('Selected index: ', selectedIndex);
@@ -3735,7 +3737,7 @@ function getMinMax(image, land, index, callback) {
 // Function to create a panel for the Maximum and the Minimum value present in the image
 function handleMinMax(minMaxValues) {
   var max = minMaxValues.max;
-  var min = minMaxValues.min;
+  var min = minMaxValues.min; 
   
   var minMaxTitle = ui.Label({value: ' MIN ⬇ & ⬆ MAX ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
   var minMaxLabels = ui.Panel({
@@ -4427,6 +4429,8 @@ var returnButton = ui.Button({
 
 });
 
+
+
 // Create a button to run the code and add the MASK layer
 var runButton = ui.Button({
   label: '⎗ ADD MASK',
@@ -4437,13 +4441,18 @@ var runButton = ui.Button({
     var endDate;
 
     // Checks which Data Type is selected
-    if (dateTypeSelector.getValue() === 'YYYY') {
+    if (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null) {
       var year = yearSelector.getValue();
       startDate = year + '-01-01';
       endDate = year + '-12-31';
-    } else {
+    } else if(dateTypeSelector.getValue() === 'YYYY-MM-DD' && startDateTextbox.getValue() !== null && endDateTextbox.getValue() !== null) {
       startDate = startDateTextbox.getValue();
       endDate = endDateTextbox.getValue();
+    }else{
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
+      runButton.setDisabled(true);
+      return;
     }
     
     
@@ -4455,9 +4464,17 @@ var runButton = ui.Button({
         controlPanel.remove(animationPanel);
       }
     }
+    
+    
+    //check if the va
+    if(checkVariation.getValue() && variationYearSelector.getValue()) {
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
+      return;
+    }
 
     
-    if (selectedIndex && startDate && endDate && ulivetiRegion) {
+    if (selectedIndex && ulivetiRegion) {
       errorMessageIndex.setValue('');
       errorMessageDate1.setValue('');
       errorMessageDate2.setValue('');
@@ -4501,14 +4518,25 @@ var runButton = ui.Button({
       
     } else {
       errorMessageIndex.setValue('You must select.');
-      errorMessageDate1.setValue('You must select.');
-      errorMessageDate2.setValue('You must select.');
-
     }
   },
   disabled: true,
   style: executeButtonsStyle
 });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // Create a button to run the code and add Graphs
