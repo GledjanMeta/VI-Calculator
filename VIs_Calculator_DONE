@@ -3609,7 +3609,7 @@ var openButton = ui.Button({
 //Button that center the map over the PUGLIA region
 var positionButton = ui.Button({
   label: 'Get Current Position',
-  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg ',
   onClick: function () {
     //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
     map.centerObject(PUGLIA, 8.5);
@@ -4836,7 +4836,9 @@ function generateGIF(region, startDate, endDate, palette, index) {
 
 
 
-/* WORKS
+/* WORKS 
+
+button.setImageUrl('')
 
 
 Close Icon:            x    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
