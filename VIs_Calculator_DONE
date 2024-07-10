@@ -2264,7 +2264,7 @@ ui.root.clear();
 var map = ui.Map();
 // Bootstrap
 var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
-//var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
+// Debug
 var debug = ui.url.get('debug', true);
 
 
