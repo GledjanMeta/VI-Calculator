@@ -4606,7 +4606,7 @@ var animationButton = ui.Button({
       var palette_VI = visParams[selectedIndex].palette;
       var animationLink = generateGIF(selectedLand, startDate, endDate, palette_VI, selectedIndex);
       gifLabel.setUrl(animationLink); // Set the URL for the label
-      //gifLabel.setImageUrl(bootstrap.IconName('launch')); // Replace with your actual image URL
+      gifLabel.setImageUrl(''); // Replace with your actual image URL <----------------------------------------
 
       // Add the label to the map
       map.add(gifLabel);
@@ -4827,6 +4827,39 @@ function generateGIF(region, startDate, endDate, palette, index) {
 
 // SI SUPPONE CHE QUANDO SCEGLIAMO LE LANDS DEVONO ESSERE TUTTE PRESENTE ALLA STESSA PARTE DELLA REGIONE
 // Bisogna aggiungere anche l'anno dopo agli grafici Prova con tutte due i casi
+
+
+
+
+
+
+
+
+
+/* WORKS
+
+
+X => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+_ => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+
+
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
