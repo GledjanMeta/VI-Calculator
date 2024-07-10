@@ -2357,13 +2357,13 @@ var visParams = {
   NDRE:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   GNDVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   NDGRI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  TVI:   { min: 0, max: 60, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
+  TVI:   { min: 0, max: 2, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   MTVI:  { min:-0.5, max:1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   SAVI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   OSAVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   SAVI2: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   MSAVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  EVI:   { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
+  EVI:   { min: -1100, max: 1100, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   EVI2:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   GDVI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   LSWI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
@@ -3679,21 +3679,21 @@ function createLegend(index, valueLegend) {
   });
   
   var colorBar = ui.Thumbnail({
-  image: ee.Image.pixelLonLat().select(0),//.multiply(ee.Number(index.max).subtract(index.min)).add(index.min),
+  image: ee.Image.pixelLonLat().select(0).multiply(ee.Number(index.max).subtract(index.min)).add(index.min),
     params: {
       bbox: [index.min, 0, index.max, 0.1],
       dimensions: '350x10',
       format: 'png',
       min: index.min,
       max: index.max,
-      palette: ['#0000FF', '#0040FF', '#0080FF', '#00BFFF','#00FFFF','#40E0D0','#80C080','#C0C0C0','#FF0000', '#FF4000', '#FF8000', '#FFBF00', '#FFFF00','#80FF00', '#006400']
+      palette: ['#0000FF', '#0040FF','#FF0000', '#FF4000', '#FF8000', '#FFBF00', '#FFFF00','#80FF00', '#006400']
       
     },
     style: { stretch: 'horizontal', margin: '0 8px' }
   });
 
   
-  /*var legendLabels = ui.Panel({
+  var legendLabels = ui.Panel({
     widgets: [
       ui.Label(index.min.toString(), { margin: '4px 8px' }),
       ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
@@ -3704,8 +3704,8 @@ function createLegend(index, valueLegend) {
       ui.Label(index.max.toString(), { margin: '4px 8px' })
     ],
     layout: ui.Panel.Layout.flow('horizontal')
-  });*/
-  var legendLabels = ui.Panel({
+  });
+  /*var legendLabels = ui.Panel({
     widgets: [
       ui.Label(index.min.toString(), { margin: '4px 8px' }),
       ui.Label(((index.min * 14 + index.max) / 15).toFixed(2), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
@@ -3725,7 +3725,7 @@ function createLegend(index, valueLegend) {
       ui.Label(index.max.toString(), { margin: '4px 8px' })
     ],
     layout: ui.Panel.Layout.flow('horizontal')
-  });
+  });*/
 
   // Create a panel for the legend and add the components
   legend.add(legendTitle);
@@ -3755,15 +3755,15 @@ function getMinMax(image, land, index, callback) {
     print('Minimum value:', min);
     
     // Return the result through the callback function
-    callback({max: max, min: min});
+    callback({max: max, min: min}, index);
   });
 }
 // Function to create a panel for the Maximum and the Minimum value present in the image
-function handleMinMax(minMaxValues) {
+function handleMinMax(minMaxValues, index) {
   var max = minMaxValues.max;
   var min = minMaxValues.min; 
   
-  var minMaxTitle = ui.Label({value: ' MIN ⬇ & ⬆ MAX ', style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
+  var minMaxTitle = ui.Label({value: ' MIN ⬇ & ⬆ MAX '+ index , style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
   var minMaxLabels = ui.Panel({
     widgets: [
       ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding:'6px',  margin: 'auto' }),
@@ -4454,6 +4454,7 @@ var returnButton = ui.Button({
       landTypeSelector.setDisabled(false),
       landTypeSelector.setValue(null),
       map.remove(title),
+      minMaxPanel.clear(),
       runButton.setDisabled(true),
       roiButtonsPanel.style().set('shown', true);
       //Remove Animation Button
