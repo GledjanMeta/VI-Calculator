@@ -2263,7 +2263,7 @@ ui.root.clear();
 // Ridefinition of a new the Map
 var map = ui.Map();
 // Bootstrap
-var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
+//var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
 // Debug
 var debug = ui.url.get('debug', true);
 
@@ -2538,8 +2538,8 @@ var vegetationIndices = function (img) {
 
 // Button to close the panel
 var closeButton = ui.Button({
-  label: 'close Panel',
-  imageUrl: bootstrap.IconName('minimize'),
+  label: 'minimize Panel',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/remove/v14/24px.svg',
   style: { textAlign: 'top-left' },
   onClick: function () {
     controlPanel.style().set('shown', false), // hide the panel
@@ -3149,7 +3149,7 @@ var indexSelector = ui.Select({
 var VIHelp_Button = ui.Button({
   label: 'Help',
   style: helpStyle,
-  imageUrl: bootstrap.IconName('help_outline'),
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/help_outline/v12/24px.svg',
   onClick: function () { 
     VIHelp_Button.setDisabled(true),
      map.add(explained_VI); 
@@ -3160,7 +3160,7 @@ var VIHelp_Button = ui.Button({
 //Close HELP Button
 var CloseButtonExplainedIndices = ui.Button({
   label: 'Close', 
-  imageUrl: bootstrap.IconName('close'), 
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/close/v14/24px.svg', 
   style: closeButtonStyle,
   onClick: function () {
     VIHelp_Button.setDisabled(false),
@@ -3598,7 +3598,7 @@ drawingTools.onDraw(function (event) {
 //Button that opens the panel  OK
 var openButton = ui.Button({
   label: 'Open Panel',
-  imageUrl: bootstrap.IconName('launch'),
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg',
   style: { position: 'top-left' },
   onClick: function () {
     controlPanel.style().set('shown', true),
@@ -3609,7 +3609,7 @@ var openButton = ui.Button({
 //Button that center the map over the PUGLIA region
 var positionButton = ui.Button({
   label: 'Get Current Position',
-  imageUrl: bootstrap.IconName('my_location'),
+  //imageUrl: bootstrap.IconName('my_location'),
   onClick: function () {
     //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
     map.centerObject(PUGLIA, 8.5);
@@ -4606,7 +4606,7 @@ var animationButton = ui.Button({
       var palette_VI = visParams[selectedIndex].palette;
       var animationLink = generateGIF(selectedLand, startDate, endDate, palette_VI, selectedIndex);
       gifLabel.setUrl(animationLink); // Set the URL for the label
-      gifLabel.setImageUrl(bootstrap.IconName('launch')); // Replace with your actual image URL
+      //gifLabel.setImageUrl(bootstrap.IconName('launch')); // Replace with your actual image URL
 
       // Add the label to the map
       map.add(gifLabel);
