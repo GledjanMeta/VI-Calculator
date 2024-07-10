@@ -4839,10 +4839,17 @@ function generateGIF(region, startDate, endDate, palette, index) {
 /* WORKS
 
 
-X => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
-_ => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+Close Icon:            x    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
 
+Minimize Icon:         _    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
 
+Help Icon:            Help  => 
+
+Open in New Tab Icon:  Open => https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg
+
+Expand More Icon:      v    => https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg  
+
+Arrow Back Icon:       <-   => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
 
 */
 
