@@ -4836,32 +4836,32 @@ function generateGIF(region, startDate, endDate, palette, index) {
 
 /* WORKS 
 
-button.setImageUrl('')         https://fonts.gstatic.com/s/i/materialiconsoutlined/{NOME_GIF}/v12/24px.svg    V12 Funziona con tutte 
+button.setImageUrl('')            https://fonts.gstatic.com/s/i/materialiconsoutlined/{NOME_GIF}/v12/24px.svg    V12 Funziona con tutte 
 
 
-Full Screen Exit       Full => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen/v12/24px.svg
+Full Screen Exit       Full    => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen/v12/24px.svg
+  
+Full Screen Exit       EXIT    => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg
 
-Full Screen Exit       EXIT => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg
+Close Icon:            x       => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
 
-Close Icon:            x    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+Minimize Icon:         _       => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
 
-Minimize Icon:         _    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+Help Icon:            Help     => https://fonts.gstatic.com/s/i/materialiconsoutlined/help_outline/v12/24px.svg
 
-Help Icon:            Help  => https://fonts.gstatic.com/s/i/materialiconsoutlined/help_outline/v12/24px.svg
+Launch Icon:   Launch  Open    => https://fonts.gstatic.com/s/i/materialiconsoutlined/launch/v12/24px.svg
+Open in New Tab Icon:  Open    => https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg
 
-Launch Icon:   Launch  Open => https://fonts.gstatic.com/s/i/materialiconsoutlined/launch/v12/24px.svg
-Open in New Tab Icon:  Open => https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg
+Expand More Icon:      v       => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg  
+Expand Less Icon:     /\       => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_less/v12/24px.svg
 
-Expand More Icon:      v    => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg  
-Expand Less Icon:     /\    => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_less/v12/24px.svg
+Arrow Back Icon:       <-      => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+Arrow Back Icon:       ->      => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_forward/v12/24px.svg
+ 
+My Location:          GPS      => https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg
 
-Arrow Back Icon:       <-   => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
-Arrow Back Icon:       ->   => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_forward/v12/24px.svg
-
-My Location:          GPS   => https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg
-
-Marker                      => https://fonts.gstatic.com/s/i/materialiconsoutlined/room/v14/24px.svg
-Draw a rectangle:           => https://fonts.gstatic.com/s/i/materialiconsoutlined/crop_square/v12/24px.svg
+Marker                         => https://fonts.gstatic.com/s/i/materialiconsoutlined/room/v14/24px.svg
+Draw a rectangle:              => https://fonts.gstatic.com/s/i/materialiconsoutlined/crop_square/v12/24px.svg
 
 */
 
