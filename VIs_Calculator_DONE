@@ -2353,7 +2353,7 @@ var chartStyle = {
 //Defined visualization parameters with color palettes
 var visParams = {
   RVI:   { min: 0, max: 30, palette: ['#f7fcf5', '#c7e9c0', '#74c476', '#41ab5d', '#238b45', '#005a32'] },
-  NDVI:  { min: -1, max: 1, palette: ['FFFFFF', 'CE7E45', 'DF923D', 'F1B555', 'FCD163', '99B718', '74A901', '66A000', '529400', '3E8601', '023B01', '012E01', '011D01', '011301'] },
+  NDVI:  { min: -1, max: 1, palette: ['#0000FF', '#8A2BE2', '#00FFFF', '#FFA500', '#FF0000', '#FFFF00', '#FF1493', '#40E0D0', '#FFD700', '#006400'] },
   NDRE:  { min: -1, max: 1, palette: ['#000000', '#8c510a', '#d73027', '#f46d43', '#fdae61', '#0e78c8', '#1a9641'] },
   GNDVI: { min: -1, max: 1, palette: ['#000000', '#8c510a', '#d73027', '#f46d43', '#fdae61', '#0e78c8', '#1a9641'] },
   NDGRI: { min: -1, max: 1, palette: ['#000000', '#8c510a', '#d73027', '#f46d43', '#fdae61', '#0e78c8', '#1a9641'] },
@@ -4440,12 +4440,12 @@ var runButton = ui.Button({
     var startDate;
     var endDate;
 
-    // Checks which Data Type is selected
+    // Checks if the data values are different from null and empty string
     if (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null) {
       var year = yearSelector.getValue();
       startDate = year + '-01-01';
       endDate = year + '-12-31';
-    } else if(dateTypeSelector.getValue() === 'YYYY-MM-DD' && startDateTextbox.getValue() !== null && endDateTextbox.getValue() !== null) {
+    } else if(dateTypeSelector.getValue() === 'YYYY-MM-DD' && startDateTextbox.getValue() !== null && startDateTextbox.getValue() !== '' && endDateTextbox.getValue() !== null && endDateTextbox.getValue() !== '') {
       startDate = startDateTextbox.getValue();
       endDate = endDateTextbox.getValue();
     }else{
@@ -4454,6 +4454,11 @@ var runButton = ui.Button({
       runButton.setDisabled(true);
       return;
     }
+    
+    
+    
+    
+    
     
     
     if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
