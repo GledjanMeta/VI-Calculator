@@ -4839,6 +4839,8 @@ function generateGIF(region, startDate, endDate, palette, index) {
 button.setImageUrl('')
 
 
+Full Screen Exit       EXIT => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg
+
 Close Icon:            x    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
 
 Minimize Icon:         _    => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
