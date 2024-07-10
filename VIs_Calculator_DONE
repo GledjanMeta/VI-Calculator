@@ -2262,8 +2262,6 @@ var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
 ui.root.clear();
 // Ridefinition of a new the Map
 var map = ui.Map();
-// Bootstrap
-//var bootstrap = require('users/InifapCenidRaspa/VICAL:Style');
 // Debug
 var debug = ui.url.get('debug', true);
 
@@ -3609,7 +3607,7 @@ var openButton = ui.Button({
 //Button that center the map over the PUGLIA region
 var positionButton = ui.Button({
   label: 'Get Current Position',
-  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg ',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg',
   onClick: function () {
     //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
     map.centerObject(PUGLIA, 8.5);
@@ -4847,11 +4845,14 @@ Minimize Icon:         _    => https://fonts.gstatic.com/s/i/materialiconsoutlin
 
 Help Icon:            Help  => https://fonts.gstatic.com/s/i/materialiconsoutlined/help_outline/v12/24px.svg
 
+Launch Icon:   Launch  Open => https://fonts.gstatic.com/s/i/materialiconsoutlined/launch/v12/24px.svg
 Open in New Tab Icon:  Open => https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg
 
 Expand More Icon:      v    => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg  
 
 Arrow Back Icon:       <-   => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+
+My Location:          GPS  => https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg
 
 */
 
