@@ -5429,8 +5429,8 @@ function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex,
   
   
   var nameOG;
-  map.layers().forEach(function (layer) { 
-    if (layerNames.includes(layer.getName()) && layer.getShown()) {
+  map.layers().forEach(function(layer) { 
+    if (layerNames.indexOf(layer.getName()) !== -1 && layer.getShown()) {
       nameOG = layer.getName();
     }
   });
