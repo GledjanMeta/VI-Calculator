@@ -4359,10 +4359,6 @@ function updateCheckboxes(selectedCheckbox) {
 checkboxNord.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('North');
-   
-    
-   
-
     selectedLand = Puglia_North;
     ulivetiRegion = uliveti_North;
     runButton.setDisabled(false);
@@ -4375,7 +4371,6 @@ checkboxNord.onChange(function (checked) {
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
-    
     selectedLand = Puglia_Central;
     ulivetiRegion = uliveti_Central;
     runButton.setDisabled(false);
@@ -4388,10 +4383,6 @@ checkboxCentrale.onChange(function (checked) {
 });
 checkboxSouth.onChange(function (checked) {
   if (checked) {
-    
-   
-    
-    
     updateCheckboxes('South');
     selectedLand = Puglia_South;
     ulivetiRegion = uliveti_South;
