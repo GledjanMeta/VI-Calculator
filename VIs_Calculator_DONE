@@ -3446,22 +3446,28 @@ var visParams = {
 // Various Olive Groves Layers
 //==============================================================================
 
-
-
-
-
 //map.addLayer(PUGLIA, {color: '#313131', width: 1}, 'Puglia',true, 0.5);
-
-
 var northLayer = ui.Map.Layer(Puglia_North, {color: '#40968e', width: 1}, 'Puglia Nord',true, 0.5);
+var centralLayer = ui.Map.Layer(Puglia_Central, {color: '#b5d011', width: 1}, 'Puglia Central',true, 0.5);
+var southLayer = ui.Map.Layer(Puglia_South, {color: '#ee9400', width: 1}, 'Puglia Sud',true, 0.5);
 
-map.layers().add(northLayer);
+var peranzanaLayer = ui.Map.Layer(Peranzana, {color: '#a89cb9', width: 1}, 'Peranzana',false, 0.5);
+var rotondellaLayer = ui.Map.Layer(Rotondella, {color: '#f7b4d0', width: 1}, 'Rotondella', false, 0.5);
+var coratinaLayer = ui.Map.Layer(Coratina, {color: '#c179a3', width: 1}, 'Coratina', false, 0.5);
+var cima_di_BitontoLayer = ui.Map.Layer(Cima_di_Bitonto, {color: '#a9cacc', width: 1}, 'Cima di Bitonto', false, 0.5);
+var cima_di_MolaLayer = ui.Map.Layer(Cima_di_Mola, {color: '#9fbd38', width: 1}, 'Cima di Mola', false, 0.5);
+var ogliarola_SalentinaLayer = ui.Map.Layer(Ogliarola_Salentina, {color: '#195c2e', width: 1}, 'Ogliarola Salentina', false, 0.5);
+var cellina_di_NardoLayer = ui.Map.Layer(Cellina_di_Nardo, {color: '#ffc82d', width: 1}, 'Cellina di Nardo', false, 0.5);
+var ogliarola_garganicaLayer = ui.Map.Layer(Ogliarola_garganica, {color: '#d2dca0', width: 1}, 'Ogliarola Garganica', false, 0.5);
 
 
-map.addLayer(Puglia_Central, {color: '#b5d011', width: 1}, 'Puglia Central',true, 0.5);
-map.addLayer(Puglia_South, {color: '#ee9400', width: 1}, 'Puglia Sud',true, 0.5);
 
-map.layers().remove(northLayer);
+
+
+
+
+
+
 //==============================================================================
 // End Olive Groves Layers
 //==============================================================================
