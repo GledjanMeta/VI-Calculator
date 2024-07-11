@@ -3445,11 +3445,12 @@ var visParams = {
 //==============================================================================
 // Various Olive Groves Layers
 //==============================================================================
+var layerNames = ['Peranzana', 'Rotondella', 'Coratina', 'Cima di Bitonto', 'Cima di Mola', 'Ogliarola Salentina', 'Cellina di Nardo', 'Ogliarola Garganica'];
 
 //map.addLayer(PUGLIA, {color: '#313131', width: 1}, 'Puglia',true, 0.5);
-var northLayer = ui.Map.Layer(Puglia_North, {color: '#40968e'}, 'Puglia Nord', true, 0.5);
-var centralLayer = ui.Map.Layer(Puglia_Central, {color: '#b5d011'}, 'Puglia Central', true, 0.5);
-var southLayer = ui.Map.Layer(Puglia_South, {color: '#ee9400'}, 'Puglia Sud', true, 0.5);
+var northLayer = ui.Map.Layer(Puglia_North, {color: '#40968e'}, 'Puglia Nord', false, 0.5);
+var centralLayer = ui.Map.Layer(Puglia_Central, {color: '#b5d011'}, 'Puglia Central', false, 0.5);
+var southLayer = ui.Map.Layer(Puglia_South, {color: '#ee9400'}, 'Puglia Sud', false, 0.5);
 
 var peranzanaLayer = ui.Map.Layer(Peranzana, {color: '#a89cb9'}, 'Peranzana', false, 0.5);
 var rotondellaLayer = ui.Map.Layer(Rotondella, {color: '#f7b4d0'}, 'Rotondella', false, 0.5);
@@ -3459,6 +3460,7 @@ var cima_di_MolaLayer = ui.Map.Layer(Cima_di_Mola, {color: '#9fbd38'}, 'Cima di 
 var ogliarola_SalentinaLayer = ui.Map.Layer(Ogliarola_Salentina, {color: '#195c2e'}, 'Ogliarola Salentina', false, 0.5);
 var cellina_di_NardoLayer = ui.Map.Layer(Cellina_di_Nardo, {color: '#ffc82d'}, 'Cellina di Nardo', false, 0.5);
 var ogliarola_garganicaLayer = ui.Map.Layer(Ogliarola_garganica, {color: '#d2dca0'}, 'Ogliarola Garganica', false, 0.5);
+
 
 
 //==============================================================================
@@ -4324,6 +4326,27 @@ checkboxNord.onChange(function (checked) {
 checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
+    
+    if(){
+      // Remove the layers that were previously added
+      map.layers().remove(northLayer);
+      map.layers().remove(southLayer);
+      map.layers().remove(peranzanaLayer);
+      map.layers().remove(rotondellaLayer);
+      map.layers().remove(ogliarola_garganicaLayer);
+      map.layers().remove(ogliarola_SalentinaLayer);
+      map.layers().remove(cellina_di_NardoLayer);
+  
+      
+      // Add the layers that were previously removed
+      map.layers().add(centralLayer);
+      map.layers().add(coratinaLayer);
+      map.layers().add(cima_di_BitontoLayer);
+      map.layers().add(cima_di_MolaLayer);
+    }
+    
+    
+    
     selectedLand = Puglia_Central;
     ulivetiRegion = uliveti_Central;
     runButton.setDisabled(false);
@@ -5360,8 +5383,6 @@ function getTimeSeriesForLand(beginDate, lastDate, chosenLand, chosenIndex, oliv
 
 
 
-
-
 // Function to create graphs for each of the chosen territories
 function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex, uliveti_Region) {
 
@@ -5381,8 +5402,18 @@ function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex,
     }, geometry)
   );
   
+  
+  var nameOG;
+  map.layers().forEach(function (layer) { 
+    if (layerNames.includes(layer.getName()) && layer.getShown()) {
+      nameOG = layer.getName();
+    }
+  });
+
+
+  
   // change some style
-  chartStyle.title = 'Peranzana ' + selectedIndex + ' annual evolution' ;
+  chartStyle.title = nameOG + ' ' + selectedIndex + ' annual evolution' ;
   chartStyle.vAxis.title = selectedIndex ;
 
   // Create a chart
