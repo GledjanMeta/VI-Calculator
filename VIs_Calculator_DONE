@@ -2,7 +2,7 @@
 var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
     L2_A = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED"),
     PUGLIA = 
-    /* color: #e2e2e2 */
+    /* color: #9d9d9d */
     /* shown: false */
     /* locked: true */
     ee.Geometry.Polygon(
@@ -3316,3 +3316,2690 @@ var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
           [15.126155665589911, 41.61189379483902],
           [15.123924196800802, 41.631401217316615]]]);
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
+//                                                  VERSION 10/07/2024 12:00                                                            \\
+
+
+// Clear the default Map
+ui.root.clear();
+// Ridefinition of a new the Map
+var map = ui.Map();
+// Debug
+var debug = ui.url.get('debug', true);
+
+//map.addLayer(PUGLIA, {color: '#313131', width: 1}, 'Puglia',true, 0.5);
+map.addLayer(Puglia_North, {color: '#40968e', width: 1}, 'Puglia Nord',true, 0.5);
+map.addLayer(Puglia_Central, {color: '#b5d011', width: 1}, 'Puglia Central',true, 0.5);
+map.addLayer(Puglia_South, {color: '#ee9400', width: 1}, 'Puglia Sud',true, 0.5);
+
+
+//==============================================================================
+// STYLE Section
+//==============================================================================
+// Rights style
+var rightsStyle = { fontSize: '10px', textAlign: 'center', color: "#3b5703", backgroundColor: "#ffffff", margin: 'auto' };
+// Widget style
+var widgetStyle = { fontSize: '15px', textAlign: 'center', color: "#ffffff", backgroundColor: "#3b5703", margin: '8px 8px 8px 8px' };
+// textBoxStyle
+var boxStyle = { width: '300px', padding: '0px' };
+// Widget Panel style
+var widgetPanelStyle = { backgroundColor: "#3b5703", color: "#ffffff", margin: '2px 5px' };
+// Download Panel style
+var downloadPanelStyle = { fontSize: '15px', textAlign: 'center',fontWeight: 'bold', color: "#ffffff", backgroundColor: "#3b5703", margin: '15px 8px 8px 8px' };
+// Label style
+var titleWebApp = { fontSize: '24px', fontWeight: 'bold', backgroundColor: "#ffffff", color: "#3b5703", textAlign: 'center', margin: 'auto', padding: '15px 60px 15px 60px' }; 
+// Date style
+var dateStyle = { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' };
+// ROI style
+var roiButtonStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px', fontWeight: 'bold' };
+// Run Buttons style
+var executeButtonsStyle = { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '30%', fontSize: '18px', fontWeight: 'bold' };
+// Checkbox style
+var checkboxStyle = { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'center', padding: '20px 0px' };
+// Help Button style
+var helpStyle = { color: '#000000', fontWeight: 'bold', textAlign: 'top-center', padding: '0px', margin: 'auto', fontSize: '15px', width: '45px', height: '30px' };
+// Close Button style
+var closeButtonStyle = { fontSize: '26px', position: 'top-left', color: '#000000',padding: '5px', margin: '5px', width: '80px'};
+// VIstyle
+var vStyle = { fontSize: '15px', color: '#3b5703', fontWeight: 'bold' };
+
+// Charts Style
+var chartStyle = {
+      title: '',       // Add a chart title
+      titleTextStyle: {
+        bold: true,
+        color: 'black',
+        fontWeight: 'bold',
+        fontSize: 24, // Increase title font size
+        italic: false,
+        textAlign: 'center'
+      },
+      vAxis: { 
+        //title: selectedIndex,  // Y-axis label
+        //minValue: -1,        // Minimum Y-axis value
+        //maxValue: 1,         // Maximum Y-axis value
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
+        textStyle: { color: 'black' },// Set text color for the y-axis
+        gridlines: { color: 'lightgray' }, // Add vertical grid lines
+      },
+      hAxis: {
+        title: 'Date',
+        format: 'MMM-yyyy', // Display only the month on the x-axis
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
+        gridlines: { color: 'lightgray', count: -1},                  // Add orizonatal grid lines,  // Default number of gridlines
+      },
+      series: {
+        0: { lineWidth: 1, color: 'green', pointSize: 2 },
+        1: { lineWidth: 1, color: 'red', pointSize: 2 },
+        2: { lineWidth: 1, color: 'blue', pointShape: 'square', pointSize: 2 },
+        3: { lineWidth: 1, color: 'orange', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
+        4: { lineWidth: 1, color: 'purple', pointSize: 2 },
+      },
+      legend: {
+        position: 'right',     // Position of the legend
+        textStyle: { color: 'black', fontWeight: 'bold' }, // legend fontweight
+        backgroundColor: '#FFFFFF',    // Legend background color
+       },
+      curveType: 'function',    // Smoothing option for lines
+      backgroundColor: '#FFFFFF', // Change background color
+      height: 350,
+      chartArea: { 
+        left: '10%',    // Adjust the left margin
+        top: '10%',     // Adjust the top margin
+        width: '70%',   // Adjust the width of the chart area
+        height: '70%',  // Adjust the height of the chart area
+        //backgroundColor: '#E5ECF6' // Set chart area background color
+      },
+      //lineWidth: 1.2,
+      //pointSize: 2,
+    };
+
+
+
+//Defined visualization parameters with color palettes
+var visParams = {
+  RVI:   { min:  0, max: 5, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  NDVI:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  NDRE:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  GNDVI: { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  NDGRI: { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  TVI:   { min: 0,  max: 2, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  MTVI:  { min: -0.5,max: 1,palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  SAVI:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  OSAVI: { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  SAVI2: { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  MSAVI: { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  EVI:{ min:-1100, max:1100, palette:["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  EVI2:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  GDVI:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  LSWI:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  NDWI:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#8A2BE2", "#FF0000", "#f2ff00", "#00ff1a", "#FF8C00", "#006400"]},
+  GCI:   { min: 0, max: 10, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
+  RECI:  { min: 0, max: 10, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]}
+};
+
+
+
+//==============================================================================
+// END STYLE Section
+//==============================================================================
+
+
+
+
+
+//==============================================================================
+// SET Drawing Tools
+//==============================================================================
+var drawingTools = map.drawingTools();
+drawingTools.setLinked(false).setShown(true).setDrawModes([]);
+map.centerObject(PUGLIA, 6); // Center the map on the ROI
+
+
+// =============================================================================
+// VIs Function
+// =============================================================================
+// Function to calculate various Vegetation Indices for Sentinel-2 Level-2A data
+var vegetationIndices = function (img) {
+
+  // Ratio VI (RVI)
+  var RVI = img.expression('B8 / B4', {
+    'B8': img.select('B8'), // NIR
+    'B4': img.select('B4')  // Red
+  }).rename('RVI');
+
+  // Normalized Difference Vegetation Index (NDVI)
+  var NDVI = img.normalizedDifference(['B8', 'B4']).rename('NDVI');
+
+  // Normalized Difference Red Edge (NDRE)
+  var NDRE = img.normalizedDifference(['B8', 'B5']).rename('NDRE');
+
+  // Green Normalized Difference Vegetation Index (GNDVI)
+  var GNDVI = img.normalizedDifference(['B8', 'B3']).rename('GNDVI');
+
+  // Normalized Difference Green/Red Index (NDGRI)
+  var NDGRI = img.normalizedDifference(['B3', 'B4']).rename('NDGRI');
+
+  // Transformed Vegetation Index (TVI)
+  var TVI = img.expression('sqrt(NDVI+0.5)', {
+    'NDVI': NDVI // Use the previously calculated NDVI
+  }).rename('TVI');
+
+
+  // Calculate the Modified Triangular Vegetation Index (MTVI)
+  var MTVI = img.expression('1/(2 *(1.2*(B8-B3)-(2.5*(B4-B3))))', {
+    'B8': img.select('B8'),  // NIR band
+    'B4': img.select('B4'), // RED band
+    'B3': img.select('B3') // GREEN band
+  }).rename('MTVI');
+
+
+  // Calculate Soil-Adjusted Vegetation Index (SAVI)
+  var SAVI = img.expression('((B8-B4)/(B8+B4+L))*(1+L)', {
+    'B8': img.select('B8'),   // NIR band
+    'B4': img.select('B4'),  // Red band
+    'L': 0.5               // Canopy background adjustment factor
+  }).rename('SAVI');
+
+
+  // Calculate the Optimized Soil-Adjusted Vegetation Index (OSAVI)
+  var OSAVI = img.expression('(B8-B4)/(B8+B4+L)', {
+    'B8': img.select('B8'),   // NIR band
+    'B4': img.select('B4'),  // Red band
+    'L': 0.16               // Canopy background adjustment factor
+  }).rename('OSAVI');
+
+
+  // Calculate the Soil-Adjusted Vegetation Index 2 (SAVI2)
+  var SAVI2 = img.expression('(B8)/(B4)', {
+    'B8': img.select('B8'),   // NIR band
+    'B4': img.select('B4'),  // Red band
+  }).rename('SAVI2');
+
+
+  // Calculate the Modified Soil-Adjusted Vegetation Index (MSAVI)
+  var MSAVI = img.expression('0.5*(2*B8+1-sqrt(pow(2*B8+1,2)-8*(B8-B4)))', {
+    'B8': img.select('B8'), // Near Infrared band
+    'B4': img.select('B4') // Red band
+  }).rename('MSAVI');
+
+
+
+  // Calculate the Enhanced Vegetation Index (EVI)
+  var EVI = img.expression('G*((B8-B4)/(B8+C1*B4-C2*B2+L))', {
+    'B2': img.select('B2'),   // Blue band
+    'B4': img.select('B4'),  // Red band
+    'B8': img.select('B8'), // Near Infrared band
+    'G': 2.5,    // Gain factor
+    'C1': 6,    // Coefficient for aerosol resistance
+    'C2': 7.5, // Coefficient for aerosol resistance
+    'L': 1    // Canopy background adjustment
+  }).rename('EVI');
+
+  // Enhanced Vegetation Index 2 (EVI2)
+  var EVI2 = img.expression('G*(B8-B4)/(B8+C1*B4+L)', {  //L=1   REMOVE THE SPACES IN THE EXPRESSION
+    'B4': img.select('B4'),   // Red
+    'B8': img.select('B8'),  // NIR
+    'G': 2.5,       // Gain factor
+    'C1': 2.4,     // Coefficient for aerosol resistance
+    'L': 1        // Canopy background adjustmen
+  }).rename('EVI2');
+
+
+
+  // Calculate Generalized Difference Vegetation Index (GDVI) 
+  var GDVI = img.expression('(pow(RVI,n)-1)/(pow(RVI,n)+1)', {
+    'RVI': RVI,
+    'n': 1     // Exponent value for non-linear transformation
+  }).rename('GDVI');
+
+
+  // Calculate the Land Surface Water Index (LSWI)
+  var LSWI = img.normalizedDifference(['B8', 'B11']).rename('LSWI');  // B11 penetrates the smoke molecules  NDMI
+
+  // Normalized Difference Water Index (NDWI)
+  var NDWI = img.normalizedDifference(['B3', 'B11']).rename('NDWI');
+
+  
+  // Green Chlorophyll Index
+  var GCI = img.expression('(B8/B3)-1', {
+    'B8': img.select('B8'), // NIR
+    'B3': img.select('B3')  // Green
+  }).rename('GCI');
+  
+  // Red Edge Chlorophyll Index
+  var RECI = img.expression('(B8/B4)-1', {
+    'B8': img.select('B8'), // NIR
+    'B4': img.select('B4')  // Red
+  }).rename('RECI');
+  
+  
+  
+  // Return the image with all calculated indices added as bands
+  return img
+    .addBands(RVI)
+    .addBands(NDVI)
+    .addBands(NDRE)
+    .addBands(GNDVI)
+    .addBands(NDGRI)
+    .addBands(TVI)
+    .addBands(MTVI)
+    .addBands(SAVI)
+    .addBands(OSAVI)
+    .addBands(SAVI2)
+    .addBands(MSAVI)
+    .addBands(EVI)
+    .addBands(EVI2)
+    .addBands(GDVI)
+    .addBands(LSWI)
+    .addBands(NDWI)
+    .addBands(GCI)
+    .addBands(RECI);
+};
+
+
+// =============================================================================
+// LEFT Panel Section
+// =============================================================================
+
+// Button to close the panel
+var closeButton = ui.Button({
+  label: 'minimize Panel',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg',
+  style: { textAlign: 'top-left' },
+  onClick: function () {
+    controlPanel.style().set('shown', false), // hide the panel
+      openButton.style().set('shown', true); // reveals the open button
+  }
+});
+
+// =============================================================================
+// Logo
+var logo = ee.Image(logoApp).visualize({
+    bands:  ['b1', 'b2', 'b3'],
+    min: 0,
+    max: 255
+    });
+
+// Create a thumbnail of the visualized image
+var thumb = ui.Thumbnail({
+  image: logo,
+  params: {
+    dimensions: '642x291',
+    format: 'png'
+  },
+  style: {
+    height: '127px',
+    width: '280px',
+    padding: '0',
+    margin: '0 auto' // Center the thumbnail within its container
+  }
+});
+
+// Create a panel and add the thumbnail to it, centering the thumbnail
+var logoPanel = ui.Panel({  
+  widgets: [thumb],
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: {
+    width: '410px',
+    textAlign: 'center',          // Center the thumbnail
+    padding: '10px 0px 25px 0px' // Optional: add some padding around the thumbnail
+  }
+});
+
+// Rights
+var projectRights = ui.Label({ value: 'All rights reserved © 2024 META Gledjan.', style: rightsStyle });
+
+
+// =============================================================================
+// =============================================================================
+// Label to display error messages
+var errorMessageDate1 = ui.Label('', { color: 'red' }); // ui.Label(value, style)
+
+// Box that indicates the Section of date selection
+var data_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,
+  widgets: [ui.Label({ value: 'Select Period', style: widgetStyle })]
+});
+
+//year label
+var yearLabel = ui.Label({ value: 'Year:', style: dateStyle });
+
+// Create a dropdown for the year
+var yearSelector = ui.Select({
+  items: ['2017', '2018', '2019', '2020', '2021', '2022', '2023'],
+  placeholder: '⌨︎ Select Year',
+  value: null,                            //Default value
+  onChange: function (value) {
+    if(value === null) return;
+    if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
+
+    var year = parseInt(value, 10);    // string to int
+    print('Year: ', year);
+    
+    errorMessageDate1.setValue('');    // Clear any previous error message
+    
+    if(year !== 2023){
+      var temps ;
+      // Switch statement to handle different cases based on endYear
+      switch (year) {
+        case 2017:
+          temps = [
+            { label: '< 2017 ➫ 2018 >', value: '2018' },
+            { label: '< 2017 ➫ 2019 >', value: '2019' },
+            { label: '< 2017 ➫ 2020 >', value: '2020' },
+            { label: '< 2017 ➫ 2021 >', value: '2021' },
+            { label: '< 2017 ➫ 2022 >', value: '2022' },
+            { label: '< 2017 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2018:
+          temps = [
+            { label: '< 2018 ➫ 2019 >', value: '2019' },
+            { label: '< 2018 ➫ 2020 >', value: '2020' },
+            { label: '< 2018 ➫ 2021 >', value: '2021' },
+            { label: '< 2018 ➫ 2022 >', value: '2022' },
+            { label: '< 2018 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2019:
+          temps = [
+            { label: '< 2019 ➫ 2020 >', value: '2020' },
+            { label: '< 2019 ➫ 2021 >', value: '2021' },
+            { label: '< 2019 ➫ 2022 >', value: '2022' },
+            { label: '< 2019 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2020:
+          temps = [
+            { label: '< 2020 ➫ 2021 >', value: '2021' },
+            { label: '< 2020 ➫ 2022 >', value: '2022' },
+            { label: '< 2020 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2021:
+          temps = [
+            { label: '< 2021 ➫ 2022 >', value: '2022' },
+            { label: '< 2021 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        case 2022:
+          temps = [
+            { label: '< 2022 ➫ 2023 >', value: '2023' }
+          ];
+          break;
+        default:
+          // Disable variationYearSelector or handle default behavior
+          variationYearSelector.setDisabled(true);
+      }    
+      
+      var varYearSelector = updateVarYearOptions(temps);
+      variationYearPanel.add(varYearSelector);
+      checkVariation.setDisabled(false);
+    }else{
+      checkVariation.setValue(false);
+      checkVariation.setDisabled(true);  
+    }
+      errorMessageDate1.setValue(''),
+      errorMessageDate2.setValue(''),
+      errorMessageLandType.setValue('');
+
+  },
+  style: boxStyle
+});
+
+
+// Panel to hold the date YYYY inputs
+var datePanel1 = ui.Panel({
+  widgets: [yearLabel, yearSelector, errorMessageDate1],
+  layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
+  style: { position: 'top-center', padding: '10px', shown: false} // hidden by default
+});
+
+
+
+
+// =============================================================================
+// Label to display error messages
+var errorMessageDate2 = ui.Label('', { color: 'red' }); // ui.Label(value, style)
+// Create labels for the textboxes
+var startDateLabel = ui.Label({ value: 'Start Date:', style: dateStyle });
+var endDateLabel = ui.Label({ value: 'End Date:', style: dateStyle });
+
+// Get today's date in YYYY-MM-DD format
+var today = new Date().toISOString().split('T')[0];
+
+// Function to validate date format
+function isValidDateFormat(dateString) {
+  var regex = /^\d{4}-\d{2}-\d{2}$/;  //Regex
+  if (!dateString.match(regex)) return false;
+  var date = new Date(dateString);
+  
+  if (date.toString() === 'Invalid Date') return false;
+
+  return dateString === date.toISOString().split('T')[0];
+}
+
+// Start Date BOX
+var startDateTextbox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  value: null,
+  onChange: function (startDate) {
+    errorMessageDate2.setValue('');
+    endDateTextbox.setValue('',false),
+     endDateTextbox.setDisabled(true);
+    if(startDate === null) return;
+
+    //checkVariation.setValue(false),
+    // checkVariation.setDisabled(true); 
+    
+    if (!isValidDateFormat(startDate)) { // if not valid
+      errorMessageDate2.setValue(''), 
+        errorMessageDate2.setValue('Start Date format is not YYYY-MM-DD.'); 
+      print('Error: Start Date format is incorrect. Please use YYYY-MM-DD.');
+      startDateTextbox.setValue('',false); // Clear the invalid value  (NO trigger)
+      return;
+    }else{ // if valid
+        var startYear = parseInt(startDate.split('-')[0], 10);
+        
+        //var endYear = endDateTextbox.getValue() !== null ? parseInt(endDateTextbox.getValue().split('-')[0], 10) : 2024;
+
+        if (startYear < 2017) {
+            print('Error: Start date cannot be before 2017.');
+            errorMessageDate2.setValue('Start date cannot be before 2017.'); 
+            startDateTextbox.setValue('',false); // Clear the invalid value
+        } else if (startDate > today) {
+            print('Error: Start date cannot be in the future.');
+            errorMessageDate2.setValue('Start date cannot be in the future.'); 
+            startDateTextbox.setValue('',false); // Clear the invalid value
+        }else {
+            errorMessageDate2.setValue(''); 
+            endDateTextbox.setDisabled(false);
+            print('Start date: ', startDate);
+        }
+        return;
+    }
+    
+  },
+  style: boxStyle 
+});
+
+// Variable which contains the options of the ui.Select() of variations
+var itemsVar = [];
+
+// End Date BOX
+var endDateTextbox = ui.Textbox({
+  placeholder: 'YYYY-MM-DD',
+  value: null,
+  onChange: function (endDate) {
+    errorMessageDate2.setValue(''); 
+    checkVariation.setValue(false);
+    checkVariation.setDisabled(true);
+    if(endDate === null) return;
+
+    if (!isValidDateFormat(endDate)) { // if not valid
+      errorMessageDate2.setValue(''), 
+        errorMessageDate2.setValue('End Date format is not YYYY-MM-DD.'); 
+      print('Error: End Date format is incorrect. Please use YYYY-MM-DD.');
+      endDateTextbox.setValue('',false); // Clear the invalid value
+      return;
+    }else{ // if valid
+        var startYear = parseInt(startDateTextbox.getValue().split('-')[0], 10);
+        var endYear = parseInt(endDate.split('-')[0], 10);
+        
+        if (endYear < 2017) {
+            print('Error: End date cannot be before 2017.');
+            errorMessageDate2.setValue('End date cannot be before 2017.'); 
+            endDateTextbox.setValue('',false); // Clear the invalid value
+        } else if (endDate > today) {
+            print('Error: End date cannot be in the future.');
+            errorMessageDate2.setValue('End date cannot be in the future.'); 
+            endDateTextbox.setValue('',false); // Clear the invalid value
+        } else if (endDate === startDateTextbox.getValue()) {
+            print('Error: Start date and End date cannot be the same.');
+            errorMessageDate2.setValue('Start date cannot be same as End date.'); 
+            endDateTextbox.setValue('',false); // Clear the invalid value
+        } else if (endYear < startYear) {
+            print('Error: End Year has to be GTE Start Year.');
+            errorMessageDate2.setValue('End ≥ Start Year.'); 
+            endDateTextbox.setValue('',false); // Clear the invalid value
+        }else {
+            errorMessageDate2.setValue(''); 
+            if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
+
+            print('End date: ', endDate);
+            
+            var temps ;
+            if(endYear !== 2023){
+              // Switch statement to handle different cases based on endYear
+              switch (endYear) {
+                case 2017:
+                  temps = [
+                    { label: '< 2017 ➫ 2018 >', value: '2018' },
+                    { label: '< 2017 ➫ 2019 >', value: '2019' },
+                    { label: '< 2017 ➫ 2020 >', value: '2020' },
+                    { label: '< 2017 ➫ 2021 >', value: '2021' },
+                    { label: '< 2017 ➫ 2022 >', value: '2022' },
+                    { label: '< 2017 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2018:
+                  temps = [
+                    { label: '< 2018 ➫ 2019 >', value: '2019' },
+                    { label: '< 2018 ➫ 2020 >', value: '2020' },
+                    { label: '< 2018 ➫ 2021 >', value: '2021' },
+                    { label: '< 2018 ➫ 2022 >', value: '2022' },
+                    { label: '< 2018 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2019:
+                  temps = [
+                    { label: '< 2019 ➫ 2020 >', value: '2020' },
+                    { label: '< 2019 ➫ 2021 >', value: '2021' },
+                    { label: '< 2019 ➫ 2022 >', value: '2022' },
+                    { label: '< 2019 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2020:
+                  temps = [
+                    { label: '< 2020 ➫ 2021 >', value: '2021' },
+                    { label: '< 2020 ➫ 2022 >', value: '2022' },
+                    { label: '< 2020 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2021:
+                  temps = [
+                    { label: '< 2021 ➫ 2022 >', value: '2022' },
+                    { label: '< 2021 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                case 2022:
+                  temps = [
+                    { label: '< 2022 ➫ 2023 >', value: '2023' }
+                  ];
+                  break;
+                default:
+                  // Disable variationYearSelector or handle default behavior
+                  variationYearSelector.setDisabled(true);
+              }
+  
+              var varYearSelector = updateVarYearOptions(temps);
+              //variationYearPanel.add(variation_T);
+              variationYearPanel.add(varYearSelector);
+              checkVariation.setDisabled(false);
+            }else{
+              checkVariation.setValue(false);
+              checkVariation.setDisabled(true);
+            }
+              errorMessageDate1.setValue(''),
+               errorMessageDate2.setValue(''),
+               errorMessageLandType.setValue('');
+        }
+        
+        
+        return; // when the poperties were not satisfied
+    }
+  },
+  disabled: true,
+  style: boxStyle
+});
+
+
+// Panel to hold the date YYYY-MM-DD inputs
+var datePanel2 = ui.Panel({
+  widgets: [startDateLabel, startDateTextbox, endDateLabel, endDateTextbox, errorMessageDate2],
+  layout: ui.Panel.Layout.flow('vertical'), // Use vertical layout
+  style: { position: 'top-center', padding: '10px', shown: true }
+});
+
+
+
+
+// =============================================================================
+// Section of date type selection
+var type_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,
+  widgets: [
+    ui.Label({ value: 'Date Type', style: widgetStyle })
+  ]
+});
+
+// Create a dropdown for the year
+var dateTypeSelector = ui.Select({
+  items: ['YYYY', 'YYYY-MM-DD'],
+  placeholder: '▤ Select',
+  value: 'YYYY-MM-DD',  //Default value
+  onChange: function (value) {
+    runButton.setDisabled(true);
+    errorMessageDate1.setValue(''); 
+    errorMessageDate2.setValue(''); 
+    checkVariation.setValue(false),  //checkVariation.setValue(false, true)
+     checkVariation.setDisabled(true);
+    startDateTextbox.setValue(null),
+    endDateTextbox.setValue(null),
+    yearSelector.setValue(null);
+    
+    print('Date Type: ', value);
+    
+    if (value === 'YYYY') {
+      datePanel1.style().set('shown', true),
+        datePanel2.style().set('shown', false);
+    } else {
+      datePanel1.style().set('shown', false),
+        datePanel2.style().set('shown', true);
+    }
+  },
+  style: { width: '60%', padding: '0px 0px 0px 10px' } // <--------- STYLE
+});
+
+
+// check Box for the calculation of the variation
+var checkVariation = ui.Checkbox({
+  label: 'Δ',
+  value: false,
+  onChange: function (value) {
+    print('Variation Check: ', value);
+    
+    if(value){
+      variationYearPanel.style().set('shown', true);
+    }else{
+      variationYearPanel.style().set('shown', false);
+    }
+    
+  },
+  disabled:true,
+  style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'left', padding: '0px' }
+});
+
+
+
+
+// Create a panel to hold the date inputs
+var dateModePanel = ui.Panel({
+  widgets: [type_T, dateTypeSelector, checkVariation],
+  layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
+  style: { position: 'top-center', padding: '0px' }
+});
+
+
+
+// =============================================================================
+// Section of the year to calculate the variation
+var variation_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,
+  widgets: [
+    ui.Label({ value: 'Var ΔYear', style: widgetStyle })
+  ]
+});
+
+
+// function that updates Variation Year
+function updateVarYearOptions(newItems) {
+
+    if (variationYearPanel.widgets().contains(variationYearSelector)) {
+        variationYearPanel.remove(variationYearSelector);
+        //variationYearPanel.clear();
+    }
+  // Recreate the select widget with updated items
+  variationYearSelector = ui.Select({
+    items: newItems,
+    placeholder: 'Δ Variation Year',
+    value: null,                            //Default value
+    onChange: function (value) {
+      errorMessageDate1.setValue('');    // Clear any previous error message
+      var year = parseInt(value, 10);    // string to int
+      print('Variation Year: ', year);
+    },
+    style: { width: '60%', padding: '0px 0px 0px 10px' }
+    });
+    
+  return variationYearSelector;
+
+}
+
+
+// selector of the variation
+var variationYearSelector = ui.Select();
+
+
+// Create a panel to hold the date inputs
+var variationYearPanel = ui.Panel({
+  widgets: [variation_T, variationYearSelector],
+  layout: ui.Panel.Layout.flow('horizontal'), // Use vertical layout
+  style: { position: 'top-center', padding: '0px', shown: false }
+});
+
+
+
+
+// =============================================================================
+// =============================================================================
+// Label to display error messages
+var errorMessageIndex = ui.Label('', { color: 'red' });
+
+var index_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select Vegetation Index to Calculate', style: widgetStyle })]
+});
+
+// =============================================================================
+// HELP Section
+var explained_VI = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  widgets: [
+    ui.Label({ value: 'VEGETATION INDICES', style: { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding: '20px', margin: 'auto' } }),
+    ui.Label({ value: 'The following list shows the vegetation indices and their formula: ', style: vStyle }),
+    
+    ui.Label({ value: '====================================================================================', style: { fontSize: '13px' } }),
+    
+    ui.Label({ value: '1. RVI: Ratio Vegetation Index', style: vStyle }),
+    ui.Label({ value: '-> RVI = NIR/RED ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    ui.Label({ value: '2. NDVI: Normalized Difference Vegetation Index ', style: vStyle }),
+    ui.Label({ value: '-> NDVI = (NIR-RED)/(NIR+RED) ', style: { fontSize: '13px', color: '#727171' } }),
+
+    ui.Label({ value: '3. NDRE: Normalized Difference Red Edge ', style: vStyle }),
+    ui.Label({ value: '-> NDRE = (NIR-RED_EDGE1)/(NIR+RED_EDGE1) ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    ui.Label({ value: '4. GNDVI: Green Normalized Difference Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '-> GNDVI = (NIR-GREEN)/(NIR+GREEN) ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    ui.Label({ value: '5. NDGRI: Normalized Difference Green-Red Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '-> NDGRI = (GREEN-RED)/(GREEN+RED) ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '6. TVI: Triangular Vegetation Index ', style: vStyle }),
+    ui.Label({ value: '-> TVI = √([(NIR-RED)/(NIR+RED)] + 0.5) ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '7. MTVI: Modiﬁed triangular vegetation index   ', style: vStyle }),
+    ui.Label({ value: '-> MTVI = 1 / (2[1.2(NIR-GREEN)-2.5(RED-GREEN)])   ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '8. SAVI: Soil Adjusted Vegetation Index', style: vStyle }),
+    ui.Label({ value: '-> SAVI = ((NIR-RED)/(NIR+RED+L))(1+L);   => default values: L=0.5', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '9. OSAVI: Optimized Soil Adjusted Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '-> OSAVI = (NIR-RED)/(NIR+RED+X);   => default values: X=0.16 ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '10. SAVI2: Modified Soil Adjusted Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '-> SAVI2 = NIR/(RED + b/a)', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '11. MSAVI: Modified Soil Adjusted Vegetation Index  ', style: vStyle}),
+    ui.Label({ value: '->  MSAVI = ((2*NIR+1)-√((2*NIR+1)^2 - 8*(NIR-Red)))/2', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '12. EVI: Enhanced Vegetation Index  ', style: vStyle }),
+    ui.Label({ value: '->  EVI = G*((NIR-RED)/(NIR+C1*RED-C2*BLUE+L));    => default values: G =2.5 C1=6.0; C2=7.5; L=1', style: { fontSize: '13px', color: '#727171' } }),
+
+    ui.Label({ value: '13. EVI2: Enhanced Vegetation Index 2 ', style: vStyle }),
+    ui.Label({ value: '->  EVI2 = G*((NIR - RED)/(NIR + C1*RED + L)); => default values: G = 2.5; C1=2.4; L=1  ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '14. GDVI:  Generalized Difference Vegetation Index ', style: vStyle }),
+    ui.Label({ value: '->  GDVI = (SRVI-1)/(SRVI+1) = ((RED/NIR)-1)/((RED/NIR)+1)', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '15. LSWI: Land Surface Water Index ', style: vStyle }),
+    ui.Label({ value: '->  LSWI = (NIR-SWIR)/(NIR+SWIR)', style: { fontSize: '13px', color: '#727171' } }),
+    
+    ui.Label({ value: '16. NDWI: Normalized Difference Water Index ', style: vStyle }),
+    ui.Label({ value: '->  NDWI = (GREEN - SWIR)/(GREEN + SWIR) ', style: { fontSize: '13px', color: '#727171' } }),
+        
+    ui.Label({ value: '17. GCI: Green Chlorophyll Index ', style: vStyle }),
+    ui.Label({ value: '->  GCI =  (NIR/GREEN) - 1 ', style: { fontSize: '13px', color: '#727171' } }),
+    
+    
+    ui.Label({ value: '18. RECI: Red Edge Chlorophyll Index ', style: vStyle }),
+    ui.Label({ value: '->  RECI = (NIR/RED) - 1 ', style: { fontSize: '13px', color: '#727171' } }),  
+        
+  ],
+  style: { position: 'top-center', shown: true, width: '40%', height: '70%', padding: '0%', margin: '0%', }
+});
+
+
+// =============================================================================
+// Label
+var VIsLabel = ui.Label({ value: 'VI Index:', style: { fontSize: '16px', fontWeight: 'bold', color: '#3b5703', padding: '0px' } });
+
+// Create the dropdown for selecting indices
+var indexSelector = ui.Select({
+  items: [
+    { label: "1.RVI", value: 'RVI' },
+    { label: "2.NDVI", value: 'NDVI' },
+    { label: "3.NDRE", value: 'NDRE' },
+    { label: "4.GNDVI", value: 'GNDVI' },
+    { label: "5.NDGRI", value: 'NDGRI' },
+    { label: "6.TVI", value: 'TVI' },
+    { label: "7.MTVI", value: 'MTVI' },
+    { label: "8.SAVI", value: 'SAVI' },
+    { label: "9.OSAVI", value: 'OSAVI' },
+    { label: "10.SAVI2", value: 'SAVI2' },
+    { label: "11.MSAVI", value: 'MSAVI' },
+    { label: "12.EVI", value: 'EVI' },
+    { label: "13.EVI2", value: 'EVI2' },
+    { label: "14.GDVI", value: 'GDVI' },
+    { label: "15.LSWI", value: 'LSWI' },
+    { label: "16.NDWI", value: 'NDWI' },
+    { label: "17.GCI", value: 'GCI' },
+    { label: "18.RECI", value: 'RECI' }   
+  ],
+  placeholder: '▤ Select an index',
+  value: null,
+  onChange: function (selectedIndex) {
+    
+    if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
+      controlPanel.remove(downloadVI),
+        downloadVI.remove(downloadButton);
+      
+      if (controlPanel.widgets().contains(animationPanel)) {
+        controlPanel.remove(animationPanel);
+      }
+      runButton.setDisabled(false);
+    }
+    if(landTypeSelector.getValue() === 'sameLand' || landTypeSelector.getValue() === 'differentLands'){runButton.setDisabled(false)}
+    print('Selected index: ', selectedIndex);
+    errorMessageIndex.setValue('');
+    
+  },
+  style: boxStyle
+});
+
+
+// HELP Button
+var VIHelp_Button = ui.Button({
+  label: 'Help',
+  style: helpStyle,
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/help_outline/v12/24px.svg',
+  onClick: function () { 
+    VIHelp_Button.setDisabled(true),
+     map.add(explained_VI); 
+  }
+});
+
+
+//Close HELP Button
+var CloseButtonExplainedIndices = ui.Button({
+  label: 'Close', 
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/close/v14/24px.svg', 
+  style: closeButtonStyle,
+  onClick: function () {
+    VIHelp_Button.setDisabled(false),
+      map.remove(explained_VI);
+
+  }
+});
+
+
+// Add close button to the help panel
+explained_VI.add(CloseButtonExplainedIndices);
+
+
+// Help Panel
+var VIHelp_Panel = ui.Panel({
+  widgets: [indexSelector, VIHelp_Button],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { position: 'top-center', padding: '10px' },
+});
+
+// Panel that contains Name, Selector, Help button
+var indexPanel = ui.Panel({
+  widgets: [VIsLabel, VIHelp_Panel, errorMessageIndex],
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: { position: 'top-center', padding: '10px 0px' },
+});
+
+
+// =============================================================================
+// =============================================================================
+var selectedLand = Puglia_North;
+var ulivetiRegion = uliveti_North; // Variable which contains the selected olive groves region
+
+// Create checkboxes  OG = OLIVE GROVES = ULIVETI
+var checkboxNord = ui.Checkbox({ label: 'OG North', value: true, style: checkboxStyle });
+var checkboxCentrale = ui.Checkbox({ label: 'OG Central', value: false, style: checkboxStyle });
+var checkboxSouth = ui.Checkbox({ label: 'OG South', value: false, style: checkboxStyle });
+
+
+// Function to ensure only one checkbox is selected at a time
+function updateCheckboxes(selectedCheckbox) {
+  checkboxNord.setValue(selectedCheckbox === 'North');
+  checkboxCentrale.setValue(selectedCheckbox === 'Central');
+  checkboxSouth.setValue(selectedCheckbox === 'South');
+
+}
+// Add event listeners to the checkboxes
+checkboxNord.onChange(function (checked) {
+  if (checked) {
+    updateCheckboxes('North');
+    selectedLand = Puglia_North;
+    ulivetiRegion = uliveti_North;
+    runButton.setDisabled(false);
+    graphButton.setDisabled(false);
+    print("North");
+  }else{
+    if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
+  }
+});
+checkboxCentrale.onChange(function (checked) {
+  if (checked) {
+    updateCheckboxes('Central');
+    selectedLand = Puglia_Central;
+    ulivetiRegion = uliveti_Central;
+    runButton.setDisabled(false);
+    graphButton.setDisabled(false);
+    print("Central");
+  }else{
+    if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
+  }
+  
+});
+checkboxSouth.onChange(function (checked) {
+  if (checked) {
+    updateCheckboxes('South');
+    selectedLand = Puglia_South;
+    ulivetiRegion = uliveti_South;
+    runButton.setDisabled(false);
+    graphButton.setDisabled(false);
+    print('South');
+  }else{
+    if (!checkboxNord.getValue() && !checkboxCentrale.getValue() && !checkboxSouth.getValue()) { runButton.setDisabled(true);}
+  }
+});
+
+
+// Create a horizontal panel for checkboxes
+var checkboxPanel = ui.Panel({
+  widgets: [checkboxNord, checkboxCentrale, checkboxSouth],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal', shown: false }
+});
+
+
+// controlPanel.add(5,checkboxPanel);    <----------------------------------- HERE
+
+// ============================================================================= 
+// Function to remove all markers and layers
+function clearAllMarkers() {
+  // Clear any drawn geometries using the drawing tools
+  drawingTools.layers().forEach(function (layer) {
+    drawingTools.layers().remove(layer);
+  });
+
+  // Remove all layers from the map
+  map.layers().forEach(function (layer) {
+    map.layers().remove(layer);
+  });
+
+  // Optionally, you may want to reset the drawing tools to their initial state
+  drawingTools.setDrawModes([]);
+}
+
+
+// =============================================================================
+//Button to edit the drawn Polygon
+var clearSelection = ui.Button('Clear ROI Selections', Edit, false, { margin: 'auto', textAlign: 'center', padding: '15px 0px', width: '40%', fontSize: '18px', fontWeight: 'bold' });
+
+function Edit() {
+  clearAllMarkers(),
+    drawingTools.setDrawModes(['point', 'polygon']),
+    openButton.style().set('shown', false),
+    map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
+    map.style().set('cursor', 'hand'),
+    //map.add(positionButton),
+    map.add(openButton),
+    map.add(site_puglia),
+    map.add(title),
+    map.clear(),
+    map.setOptions('TERRAIN');
+    selectedLands = [];
+
+}
+
+
+// Create a horizontal panel for Edit Button
+var drawEditPanel = ui.Panel({
+  widgets: [clearSelection],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal', position: 'bottom-center', shown: false }
+});
+
+
+
+// =============================================================================
+// =============================================================================
+var roi_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Select Region of Interest', style: widgetStyle })]
+});
+
+// =============================================================================
+// REGION OF INTEREST(ROI) BUTTONS
+// Create a button to run the code and add the layer
+var chooseButton = ui.Button({
+  label: '𖡡 SELECT ROI',
+  onClick: function () {
+    buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+      landTypeSelector.setValue('default', true),
+       landTypeSelector.setDisabled(true);
+    checkboxPanel.style().set('shown', true),
+      roiButtonsPanel.style().set('shown', false);
+    
+    // Verify if we can activate the ADD MASK Button
+    var isYearSelected = (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null);
+    var isDateRangeSelected = (dateTypeSelector.getValue() !== 'YYYY' && startDateTextbox.getValue() !== null && endDateTextbox.getValue() !== null);
+    var isIndexSelected = (indexSelector.getValue() !== null);
+    
+    if ((isYearSelected || isDateRangeSelected) && isIndexSelected) {
+      runButton.setDisabled(false);
+    }
+    
+  },
+  style: roiButtonStyle,
+});
+
+// Button to Draw ROI
+var drawButton = ui.Button({
+  label: '✎ DRAW ROI',
+  onClick: function () {
+    drawingTools.setDrawModes(['point', 'polygon']),
+    drawEditPanel.style().set('shown', true);
+    if(landTypeSelector.getValue() !== 'differentLands'){ landTypeSelector.setValue('sameLand', true);}
+    if(!buttonsPanel.widgets().contains(returnButton)) { buttonsPanel.insert(0, returnButton); map.add(title); } //buttonsPanel.add(returnButton);
+    roiButtonsPanel.style().set('shown', false);
+    map.centerObject(PUGLIA, 9);
+  },
+  style: roiButtonStyle,
+});
+
+
+// Create a horizontal panel for selct roi Buttons
+var roiButtonsPanel = ui.Panel({
+  widgets: [chooseButton, drawButton],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal', position: 'bottom-center' }
+});
+
+
+// =============================================================================
+// =============================================================================
+var errorMessageLandType = ui.Label('', { color: 'red' }); // ui.Label(value, style)
+// Panel of ROI buttons
+var land_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,    // border: '0.5px solid #000000' 
+  widgets: [ui.Label({ value: 'Land Type', style: widgetStyle })]
+});
+
+
+// Create the dropdown for selecting indices
+var landTypeSelector = ui.Select({
+  items: [
+    { label: "1.Default", value: 'default' },
+    { label: "2.One Land ", value: 'sameLand' },
+    { label: "3.Different Lands", value: 'differentLands' },
+  ],
+  placeholder: '▤ Select the type of Land',
+  value: null,
+  onChange: function (value) {
+    
+    if(value === 'sameLand' || value === 'differentLands' ){
+      
+      if(! buttonsPanel.widgets().contains(returnButton)){buttonsPanel.insert(0, returnButton)}      //buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
+      
+      checkboxPanel.style().set('shown', false),
+       drawingTools.setDrawModes(['point', 'polygon']),
+       chooseButton.setDisabled(true),
+       drawButton.setDisabled(false),
+       drawEditPanel.style().set('shown', true),
+       roiButtonsPanel.style().set('shown', false);
+       
+
+    }else if(value === 'default'){
+      checkboxPanel.style().set('shown', false),
+       chooseButton.setDisabled(false),
+       drawButton.setDisabled(true),
+       drawEditPanel.style().set('shown', false),
+       returnButton.setDisabled(false),
+       roiButtonsPanel.style().set('shown', true);
+    }else{
+      print(value);
+    }
+    print('Selected type of Land: ', value);
+  },
+  style: { width: '60%', padding: '0px 10px' }
+});
+
+
+// Panel to show min max
+var minMaxPanel = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: { position: 'top-center', shown: true, padding: '5px 10px', margin: 'auto' }
+});
+
+
+// check Box for the calculation of the variation
+var checkboxMinMax = ui.Checkbox({
+  label: '⇅',
+  value: false,
+  onChange: function (value) {
+   
+    print('Max_Min Check: ', value);
+    
+    if(value){
+      map.add(minMaxPanel);
+    }else{
+      map.remove(minMaxPanel);
+    }
+    
+  },
+  disabled:true,
+  style: { color: '#3b5703', fontWeight: 'bold', margin: 'auto', textAlign: 'left', padding: '0px' }
+});
+
+
+
+// Create a horizontal panel for selct roi Buttons
+var landTypePanel = ui.Panel({
+  widgets: [land_T, landTypeSelector,checkboxMinMax],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal', position: 'bottom-center', margin: '15px 0px'}
+});
+
+
+// =============================================================================
+// END LEFT Panel Section
+// =============================================================================
+
+
+
+
+
+// =============================================================================
+//  ADD Point | Draw Polygon  FUNCTIONALITY
+// =============================================================================
+var longitude;
+var latitude;
+var selectedLands = [];
+//var drawingTools = ui.Map.DrawingTools(); // Assuming drawingTools is defined like this
+
+// Function to handle the drowing of the ROI
+function handlePoint(geom, isPoint) {
+  var pointGeometry;
+  if (isPoint) {
+    pointGeometry = geom;
+  } else {
+    // Reduce the polygon to its centroid point
+    pointGeometry = geom.centroid();
+  }
+
+  // Define the regions and their names
+  var regions = [{ name: 'North', polygon: Puglia_North }, { name: 'Central', polygon: Puglia_Central },{ name: 'South', polygon: Puglia_South }];
+
+  // Get the coordinates of the point
+  var coords = pointGeometry.coordinates().getInfo();
+
+  // Create a dictionary to hold the region names and their containment results
+  var containmentResults = ee.Dictionary.fromLists(   
+    regions.map(function (reg) { return reg.name; }),
+    regions.map(function (reg) { return reg.polygon.contains(pointGeometry); })
+  );
+
+  // Evaluate all containment results in a single pass
+  containmentResults.evaluate(function (results) {
+    
+    var isPointWithinAnyRegion = false;
+    
+    for (var regionName in results) {
+     
+      if (results[regionName]) {  //  This is evaluated in True
+
+        //region_of_Interest = geom;
+        isPointWithinAnyRegion = true;
+        longitude = coords[0];
+        latitude = coords[1];
+        print('Center Coordinates ', [longitude, latitude], 'are within the region:', regionName);
+
+        // Update checkboxes 
+        if (isPoint) {
+          updateCheckboxes(regionName);
+           print('Point.');
+          switch (regionName) {
+            case 'North':
+              selectedLand = Puglia_North;
+              break;
+            case 'Central':
+              selectedLand = Puglia_Central;
+              break;
+            case 'South':
+              selectedLand = Puglia_South;
+              break;
+            default:
+              selectedLand = null;
+          }
+        } else {
+          updateCheckboxes(regionName);  // Check Again
+          selectedLand = geom; //???
+          selectedLands.push(geom);
+          
+          if (landTypeSelector.getValue() === 'differentLands' && selectedLands.length > 2) {
+              graphButton.setDisabled(false);
+              runButton.setDisabled(false);
+              returnButton.setDisabled(false);
+              
+              
+              
+          } else if(landTypeSelector.getValue() === 'sameLand' && selectedLands.length === 1 ) {
+              graphButton.setDisabled(false);
+              returnButton.setDisabled(false);
+          } else if(landTypeSelector.getValue() === 'default'){
+              graphButton.setDisabled(false);
+              returnButton.setDisabled(false);
+          } else {
+              runButton.setDisabled(true);
+              graphButton.setDisabled(true);
+              returnButton.setDisabled(true);
+          }
+        }
+
+        //print(selectedLand.getInfo());
+       // print(ulivetiRegion.first());
+        break;
+      }
+      
+    }
+    if (!isPointWithinAnyRegion) {
+      var geomType = isPoint ? 'Point' : 'Polygon';
+      print(geomType, coords, 'is outside all regions.');
+    }
+  });
+  
+  
+}
+
+
+// Function to handle drawn geometries
+function handleDrawnGeometries(geom) {
+  var geomType = geom.type().getInfo();
+
+  switch (geomType) {
+    case 'Point':
+      // Set the draw modes to include only points
+      drawingTools.setDrawModes(['point']);
+      // Call handler
+      handlePoint(geom, true);
+      break;
+    case 'Polygon':
+      // Set the draw modes to include only polygons
+      drawingTools.setDrawModes(['polygon']);
+      // Call handler
+      handlePoint(geom, false);
+      break;
+    default:
+      print('Unsupported geometry type:', geomType);
+  }
+}
+
+// Handle the drawing event
+drawingTools.onDraw(function (event) {
+  landTypeSelector.setDisabled(true);
+  handleDrawnGeometries(event);  // Continue drawing without stopping the drawing tools
+});
+
+
+// =============================================================================
+//  END: ADD Point | Draw Polygon  FUNCTIONALITY
+// =============================================================================
+
+
+
+// =============================================================================
+// MAP Section
+// =============================================================================
+
+//Button that opens the panel  OK
+var openButton = ui.Button({
+  label: 'Open Panel',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg',
+  style: { position: 'top-left' },
+  onClick: function () {
+    controlPanel.style().set('shown', true),
+      openButton.style().set('shown', false);  // has to diasappear
+  }
+});
+
+//Button that center the map over the PUGLIA region
+var positionButton = ui.Button({
+  label: 'Get Current Position',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg',
+  onClick: function () {
+    //ui.util.getCurrentPosition(imp.current_position,imp.Error) //function that gets our position in real time 
+    map.centerObject(PUGLIA, 8.5);
+  }
+});
+
+// Links
+var site_puglia = ui.Label('PUGLIA', { position: 'bottom-left' }).setUrl('https://pugliacon.regione.puglia.it/');
+var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center', fontWeight: 'bold' } });
+
+// ==================================================================================
+// Create a panel to hold the COLOR legend of the selected VI.
+var legend = ui.Panel({
+  style: {
+    position: 'bottom-right',
+    padding: '12px 30px'
+  }
+});
+
+// Define the flag outside the function
+var isFirstExecution = true;
+var isFirstExecution2 = true;  //????
+var downloadButton;
+// Var which will conatin the mask layer 
+var layer;
+
+
+// ==================================<< BEGIN MASK FUNCTIONS >>================================================
+
+// Function that filters the Sentinel data collection based on the parameters
+function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
+
+  var filteredCollection = L2_A.filterBounds(selected_Land)
+                               .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                               .filterDate(beginDate, lastDate)
+                               .select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11'])  // Select only the bands of interest
+                               .map(vegetationIndices)  // Apply vegetation indices function
+                               .select(selected_Index)  // Select the specified vegetation index
+                               .map(function(image) { return image.clip(selected_Land);})
+                               .mean()
+                               .clip(oliveGroves_Region);  // Clip to the region of interest
+
+  return filteredCollection;
+}
+// Get the Label associated to the particular VARIATION YEARS
+function getLabelForValue(itemsList, value) {
+  
+  var foundLabel = null;
+  
+  itemsList.forEach(function(dict) {
+    if (dict.value === value) {
+      foundLabel = dict.label;
+    }
+  });
+  
+  return foundLabel;
+}
+
+// Function to Create the legend
+function createLegend(index, valueLegend) {
+  
+  // Variable which contains the title of the Legend
+  var legendTitle = ui.Label({
+    value: valueLegend,
+    style: { fontWeight: 'bold', fontSize: '18px', margin: '0 0 4px 0', padding: '10px' }
+  });
+  
+  var colorBar = ui.Thumbnail({
+  image: ee.Image.pixelLonLat().select(0),//.multiply(ee.Number(index.max).subtract(index.min)).add(index.min),
+    params: {
+      bbox: [index.min, 0, index.max, 0.1],
+      dimensions: '400x10',
+      format: 'png',
+      min: index.min,
+      max: index.max,
+      palette: index.palette
+      
+    },
+    style: { stretch: 'horizontal', margin: '0 8px' }
+  });
+
+  
+  var legendLabels = ui.Panel({
+    widgets: [
+      ui.Label(index.min.toString(), { margin: '4px 8px' }),
+      
+      ui.Label(((index.min + ((index.min + ((index.min + index.max) / 2)) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label( ((index.min + ((index.min + index.max) / 2)) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      
+      ui.Label(((((index.min + ((index.min + index.max) / 2)) / 2) + ((index.min + index.max) / 2)) / 2 ).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((index.min + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((index.min + index.max) / 2) + ((((index.min + index.max) / 2) + index.max) / 2))/2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      
+      ui.Label(((((index.min + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      ui.Label(((((((index.min + index.max) / 2) + index.max) / 2) + index.max) / 2).toString(), { margin: '4px 8px', textAlign: 'center', stretch: 'horizontal' }),
+      
+      ui.Label(index.max.toString(), { margin: '4px 8px' })
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+
+  // Create a panel for the legend and add the components
+  legend.add(legendTitle);
+  legend.add(colorBar);
+  legend.add(legendLabels);
+  
+  
+}
+
+
+
+// Function to calcualte Min & Max
+function getMinMax(image, land, index, callback) {
+  // Get the minimum and maximum values using reduceRegion
+  var minMax = image.reduceRegion({ 
+    reducer: ee.Reducer.minMax(),
+    geometry: land,
+    scale: 30, // Adjust the scale to match your data's resolution
+    maxPixels: 1e9
+  });
+  
+  // Evaluate the result to get the actual values
+  minMax.evaluate(function(result) {
+    var max = result[index + '_max']; // Replace 'MAX_band' with the actual band name
+    var min = result[index + '_min']; // Replace 'MIN_band' with the actual band name
+    
+    print('Maximum value:', max);
+    print('Minimum value:', min);
+    
+    // Return the result through the callback function
+    callback({max: max, min: min}, index);
+  });
+}
+// Function to create a panel for the Maximum and the Minimum value present in the image
+function handleMinMax(minMaxValues, index) {
+  var max = minMaxValues.max;
+  var min = minMaxValues.min; 
+  
+  var minMaxTitle = ui.Label({value: ' MIN ⬇ and ⬆ MAX    ['+ index + ']' , style: { fontSize: '16px', color: '#FF0000', fontWeight: 'bold', textAlign: 'center', padding: '10px 15px', margin: 'auto' }});
+  var minMaxLabels = ui.Panel({
+    widgets: [
+      ui.Label("Min Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center', padding:'6px',  margin: 'auto' }),
+      ui.Label((Math.floor(min * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 25px 0px 0px' }),
+      ui.Label("Max Value: ", { fontSize: '18px', color: '#3b5703', fontWeight: 'bold', textAlign: 'center',padding:'6px', margin: 'auto' }),
+      ui.Label((Math.floor(max * 100) / 100).toString(), { fontSize: '16px', color: '#000000', fontWeight: 'bold', textAlign: 'center', margin: 'auto', padding:'0px 6px 0px 0px'}),
+    ],
+    layout: ui.Panel.Layout.flow('horizontal')
+  });
+  
+  minMaxPanel.add(minMaxTitle);
+  minMaxPanel.add(minMaxLabels);
+  checkboxMinMax.setValue(false);
+  checkboxMinMax.setDisabled(false);
+ }
+    
+    
+// Function to calculate the histogram of an image within a region
+function calculateHistogram(image, band, region, callback) {
+  
+  var histogram = image.reduceRegion({
+    reducer: ee.Reducer.histogram({}),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
+    geometry: region,
+    scale: 10,
+    maxPixels: 1e9
+  });
+  
+ 
+
+  
+  /* 
+ This other method to calculate the histogram works with raw data, and we don't have the possibility to change { maxBuckets: 20, minBucketWidth: 0.1 }, 
+ which we might need to adjust in order to perform a more detailed inspection of the pixels in the image. For example, if we use a large number of buckets, 
+ the range of pixel values will be divided among this number of buckets. The larger the number of buckets, the smaller the range of pixel values per bucket. 
+ This allows us to analyze more deeply each interval of the pixel values, understanding how many pixels fall within each specified interval in the given image.
+
+  var histogramChart = ui.Chart.image.histogram({
+    image: image.select(band),
+    region: region,
+    scale: 10,
+    maxPixels: 1e9
+  }).setOptions({
+      title: band + ' Histogram HELLO',
+      titleTextStyle: {
+          bold: true,
+          color: 'black',
+          fontWeight: 'bold',
+          fontSize: 24, // Increase title font size
+          italic: false,
+          textAlign: 'center'
+        },
+      vAxis: { title: 'Pixel Frequency',
+               titleTextStyle: { color: 'black', fontWeight: 'bold'},
+               textStyle: { color: 'black' },// Set text color for the y-axis
+               gridlines: { color: 'lightgray' }, // Add vertical grid lines
+      },
+      hAxis: {
+        title: band + ' Values',
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
+        gridlines: { color: 'lightgray', count: -1}, 
+        
+        //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
+      },
+      series: { 0: { color: 'red', labelInLegend: 'Custom Legend Name'} },
+      legend: {     
+        position: 'right',     // Position of the legend
+        textStyle: { color: 'black', fontWeight: 'bold' }, // legend fontweight
+        backgroundColor: '#FFFFFF',    // Legend background color
+         },
+      colors: ['#3b5703'],
+      //chartArea: { width: 45 },
+      bar: { groupWidth: '10%' },
+      histogram: {
+        bucketSize: 100,
+        maxNumBuckets: 20, // nr max of cans
+        //minValue: -1,
+        //maxValue: 1
+      }
+    });
+  
+  chartPanel.add(histogramChart);*/
+
+
+  // Evaluate the result to get the actual values
+  histogram.evaluate(function(result) {
+    callback(result[band], band);
+  });
+}
+
+// Function to handle the histogram result and create a UI chart
+function handleHistogram(histogramResult, band) {
+  // Print the histogram result
+  //print('Histogram:', histogramResult);
+  var varLabel = checkVariation.getValue() ? ("Δ ") : ("");
+  print('Calculating ' + varLabel + band + ' Histogram...');
+  
+  var options = {
+      title: varLabel + 'Histogram',
+      titleTextStyle: {
+          bold: true,
+          color: 'black',
+          fontWeight: 'bold',
+          fontSize: 24, // Increase title font size
+          italic: false,
+          textAlign: 'center'
+        },
+      vAxis: { title: 'Pixels Frequency',
+               titleTextStyle: { color: 'black', fontWeight: 'bold'},
+               textStyle: { color: 'black' },// Set text color for the y-axis
+               gridlines: { color: 'lightgray' }, // Add vertical grid lines
+      },
+      hAxis: {
+        title: band + ' Values',
+        titleTextStyle: { color: 'black', fontWeight: 'bold'},
+        gridlines: { color: 'lightgray', count: -1}, 
+        
+        //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
+      },
+      series: { 0: { color: 'red', labelInLegend: band} },
+      legend: {     
+        position: 'right',     // Position of the legend
+        textStyle: { color: 'black', fontWeight: 'bold' }, // legend fontweight
+        backgroundColor: '#FFFFFF',    // Legend background color
+         },
+      colors: ['#3b5703'],
+      //chartArea: { width: 45 },
+      bar: { gap :0, /*groupWidth: '0%'*/ },
+      histogram: {
+        bucketSize: 100,
+        maxNumBuckets: 2000, // nr max of cans
+        minNumBuckets: 500,
+        //minValue: -1,
+        //maxValue: 1
+      }
+    };
+
+  // Create a histogram chart using the result
+  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans).setChartType('ColumnChart').setOptions(options);
+
+
+  // Add the chart to the UI
+  chartPanel.add(chartHistogram);
+  
+}
+
+
+
+
+
+
+    
+// Function that adds the Index Mask layer to a single land
+function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, uliveti_Region) {
+
+  map.centerObject(selected_Land, 10);
+  var index = visParams[selectedIndex];
+
+  if (!isFirstExecution2) {
+    // Clear all widgets from the control panel 
+    print('Clear');
+    legend.clear();
+    minMaxPanel.clear();
+    map.remove(layer);
+    map.remove(legend);
+    
+  }
+
+  // Filter the image collection
+  var img = generateImageCollection(startDate, endDate, selected_Land, selectedIndex, uliveti_Region);
+
+  if(checkVariation.getValue()){ // if true/checked
+    
+    var yearVar = variationYearSelector.getValue();
+    var activeList = variationYearSelector.items();
+    var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
+    
+    var startDateVar;
+    var endDateVar;
+    
+    if(dateTypeSelector.getValue() === 'YYYY'){
+      startDateVar = yearVar + startDate.substring(4);
+      endDateVar = yearVar + endDate.substring(4);
+    }else{
+      if(startDate.split('-')[0] === endDate.split('-')[0]){
+         startDateVar = yearVar + startDate.substring(4);
+         endDateVar = yearVar + endDate.substring(4);
+      }else{
+          // Convert yearVar to integer and subtract 1 for startDateVar
+          var startYearVar = parseInt(yearVar, 10) - 1;
+          
+          // Ensure the start date and end date have the correct year part
+          startDateVar = startYearVar.toString() + startDate.substring(4);
+          endDateVar = yearVar + endDate.substring(4);
+      }
+    }
+    
+    
+    print('startDate_Δ: ', startDateVar);
+    print('endDate_Δ: ', endDateVar);
+    
+    var imgVar = generateImageCollection(startDateVar, endDateVar, selected_Land, selectedIndex, uliveti_Region);
+    img = imgVar.subtract(img);//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
+    
+
+    print(img);
+    print(img.getInfo());
+    //Add
+    layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+  
+  }else{
+    
+    //Get Year
+    var year = startDate.split('-')[0];
+    layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+  }
+  
+  // Check if varSet is defined and set the legend value accordingly
+  var valueLegend = checkVariation.getValue() ? ("Legend Δ" + selectedIndex) : ("Legend " + selectedIndex);
+ 
+ 
+ 
+  //legendTitle.setValue(valueLegend);
+  createLegend(index, valueLegend);
+  
+  map.add(layer);
+  map.add(legend);
+   
+  //Fuse the simplified pieces into a single geometry and simplify further
+  //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
+  getMinMax(img, selected_Land, selectedIndex, handleMinMax);
+
+  // Calculate the histogram with a callback to handle the result
+  calculateHistogram(img, selectedIndex, selected_Land, handleHistogram);
+
+  
+
+  // Add download button
+  downloadButton = ui.Button({
+      label: '⇓ ' + selectedIndex,
+      onClick: function() {
+        // Export the image to Google Drive
+        Export.image.toDrive({
+          image: img.visualize(index).clip(uliveti_Region),
+          description: selectedIndex + '_RGB',
+          scale: 10,
+          region: selected_Land,
+          maxPixels: 1e13
+        });
+      },
+      style: {
+        margin: '10px 5px 10px 100px',
+        fontWeight: 'bold',
+        fontSize: '14px',
+        color: "#ff0000"
+      }
+    });
+
+
+  // Add download button to download VIs panel
+  downloadVI.add(downloadButton);
+  controlPanel.add(downloadVI);
+  
+  isFirstExecution2 = false;
+}
+
+
+
+
+// Function that adds the Index Mask layer to all the lands
+function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedIndex, uliveti_Region) {
+  
+
+  map.centerObject(selected_Lands[0], 10);
+  var index = visParams[selectedIndex];
+  
+  // Clear previous layers and legends if it's not the first execution
+  if (!isFirstExecution) {
+    // Clear all widgets from the control panel 
+    print('Clear...');
+    legend.clear(); // Clear the legend
+    minMaxPanel.clear();
+    map.remove(legend);
+    map.clear();  // removes all the layers
+  }
+  
+  //Get Year
+  var year = startDate.split('-')[0];
+
+
+  // Ceck if the checkbox of calculation the variation is checked
+  if(checkVariation.getValue()){ // if true/checked
+      var yearVar = variationYearSelector.getValue();
+      var activeList = variationYearSelector.items();
+      var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
+      
+      var startDateVar;
+      var endDateVar;
+      
+      if(dateTypeSelector.getValue() === 'YYYY'){
+        startDateVar = yearVar + startDate.substring(4);
+        endDateVar = yearVar + endDate.substring(4);
+      }else{
+        if(startDate.split('-')[0] === endDate.split('-')[0]){
+           startDateVar = yearVar + startDate.substring(4);
+           endDateVar = yearVar + endDate.substring(4);
+        }else{
+            // Convert yearVar to integer and subtract 1 for startDateVar
+            var startYearVar = parseInt(yearVar, 10) - 1;
+            // Ensure the start date and end date have the correct year part
+            startDateVar = startYearVar.toString() + startDate.substring(4);
+            endDateVar = yearVar + endDate.substring(4);
+        }
+      }
+      
+      print('startDateVar: ', startDateVar);
+      print('endDateVar: ', endDateVar);
+  }
+
+  var img;
+
+  // Loop through each selected land area
+  selected_Lands.forEach(function(selected_Land, landCounter) {
+    
+    // Filter the image collection for the selected land area and time range
+    img = generateImageCollection(startDate, endDate, selected_Land, selectedIndex, uliveti_Region);
+    
+    if(checkVariation.getValue()){
+      
+      var imgVar = generateImageCollection(startDateVar, endDateVar, selected_Land, selectedIndex, uliveti_Region);
+      
+      img = imgVar.subtract(img).divide(2); //.divide(img).multiply(100); //variazione percentuale .multiply(100) tra due immagini 
+      //Add
+      layer = ui.Map.Layer(img.select(selectedIndex), index, 'Δ' + selectedIndex + ' ' + currentLabel + ' Land ' + (landCounter + 1));    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
+      map.add(layer);
+      
+    }else{
+      
+      layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year + ' Land ' + (landCounter + 1));   
+      map.add(layer);
+    }
+      
+    
+  });
+
+    // Check if varSet is defined and set the legend value accordingly
+  var valueLegend = checkVariation.getValue() ? ("Legend Δ" + selectedIndex) : ("Legend " + selectedIndex);
+  //legendTitle.setValue(valueLegend);
+
+
+  //---------------  Create the Legend for the selected Index -----------------\\
+  createLegend(index, valueLegend);
+
+  // HERE TO DOWNLOAD WE WOULD HAVE TO COMBINE THE LANDS
+  // Function to union all polygons in the list iteratively.
+
+   // Reduce the FeatureCollection to a single MultiPolygon
+  var combinedLands = ee.FeatureCollection(selected_Lands)
+    .geometry()
+    .geometries()
+    .iterate(function(geometry, accumulator) {
+      return ee.Geometry(accumulator).union(geometry);
+    }, ee.Geometry.MultiPolygon([]));
+
+  
+  // Calculate the min and the max values of img
+  getMinMax(img, combinedLands, selectedIndex, handleMinMax);
+  
+  // Add download button
+  downloadButton = ui.Button({
+    label: '⇓ ' + selectedIndex,
+    onClick: function() {
+      // Export the image to Google Drive
+      Export.image.toDrive({
+        image: img.visualize(index).clip(ulivetiRegion),
+        description: selectedIndex + '_RGB',
+        scale: 10,
+        region: combinedLands,
+        maxPixels: 1e13
+      });
+    },
+    style: {margin: '10px 5px 10px 100px', fontWeight: 'bold', fontSize: '14px', color: "#ff0000"}
+  });
+
+
+  // Add download button to download VIs panel
+  downloadVI.add(downloadButton);
+  controlPanel.add(downloadVI);
+  
+  // Add the properties in the legend panel called legend
+  map.add(legend);
+  isFirstExecution = false;
+}
+
+
+
+// ==================================<< END MASK FUNCTIONS >>===================================================
+
+
+//Download pannel
+var downloadVI = ui.Panel({
+  layout: ui.Panel.Layout.flow("horizontal"),
+  style: { backgroundColor: "#3b5703", position: 'top-center', shown: false },
+  widgets: [ui.Label('Download Vegetation index MAP ', downloadPanelStyle)]
+});
+
+// =============================================================================================================
+
+
+
+
+
+
+
+
+
+
+// -----------------------------------------------------------------------------
+// RIGHT Panel Section
+// -----------------------------------------------------------------------------
+// Box that indicates the section of Graph
+var graph_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: widgetPanelStyle,
+  widgets: [
+    ui.Label({ value: 'Graphs', style: widgetStyle })
+  ]
+});
+
+
+
+// Create a panel to hold the charts
+var chartPanel = ui.Panel({
+  widgets: [graph_T],
+  style: {
+    width: '300px',
+    height: '100%',
+    position: 'top-right',
+    padding: '0px',
+    shown: false,    // Initially closed
+    border: '1px solid #3b5703',
+  }
+});
+
+// Create a SPLIT Panel
+var splitPanel = ui.SplitPanel({
+  firstPanel: map,
+  secondPanel: chartPanel,
+  orientation: 'horizontal',  // Horizontal split, control panel on the right
+  wipe: false,  // Do not allow wiping out the panels completely
+  style: {
+    stretch: 'both',
+    backgroundColor: '#1D1F21',  // Set background color to Black Pearl
+    //shown: false,
+    //position: 'top-left'
+  }
+});
+
+
+// Insert the chartPanel and resize button into the ui.root
+//ui.root.insert(5, splitPanel);  //static
+ui.root.add(splitPanel);
+
+
+
+
+
+
+
+
+// ==================================<< BEGIN GRAPH FUNCTIONS >>===================================================
+
+// Function to compute NDVI time series for a given land
+function getTimeSeriesForLand(beginDate, lastDate, chosenLand, chosenIndex, oliveGroves_Region, land_Counter) {
+  
+  // calculate img collection
+  var img = L2_A.filterBounds(chosenLand)
+                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+                .filterDate(beginDate, lastDate)
+                .select(['B2', 'B3', 'B4','B5', 'B8', 'B11'])
+                .map(vegetationIndices)
+                .select(chosenIndex)
+                .map(function (image) { return image.clip(oliveGroves_Region); });
+
+  var timeSeries = img.map(function (image) {
+    var mean = image.reduceRegion({
+      reducer: ee.Reducer.mean(),
+      geometry: chosenLand,
+      scale: 10
+    }).get(chosenIndex);
+
+    return ee.Feature(null, { 
+      'date': ee.Date(image.get('system:time_start')).format('MMM-YYYY'), // Format date to show only month
+      'mean': mean,
+      'land': ' Land ' + (land_Counter + 1)
+    });
+  });
+
+  return timeSeries;
+}
+
+
+
+
+
+
+
+
+
+
+
+// Function to create graphs for each of the chosen territories
+function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex, uliveti_Region) {
+
+
+  // zoom in
+  map.centerObject(selected_Lands[0], 10);
+  // Extract the year from the start date for the title
+  var year = start_Date.split('-')[0];
+
+
+  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
+  var combinedTimeSeries = ee.FeatureCollection(
+    selected_Lands.map(function (selectedLand, counter) {
+      return getTimeSeriesForLand(start_Date, end_Date, selectedLand, selectedIndex, uliveti_Region, counter);
+    }).reduce(function (previous, current) {
+      return previous.merge(current);
+    }, geometry)
+  );
+  
+  // change some style
+  chartStyle.title = 'Peranzana ' + selectedIndex + ' annual evolution' ;
+  chartStyle.vAxis.title = selectedIndex ;
+
+  // Create a chart
+  var chart0 = ui.Chart.feature.groups({
+    features: combinedTimeSeries, // inserts all the graphs
+    xProperty: 'date',
+    yProperty: 'mean',   //the average VI value for the selected region.
+    seriesProperty: 'land'
+  }).setChartType('LineChart').setOptions(chartStyle);
+
+  // Add the chart to the panel
+  chartPanel.add(chart0);
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+// Function to indicate how VIs change over tim in a choosen Land
+function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region) {
+
+  
+  map.centerObject(selected_Land, 10);
+
+  /*if (!isFirstExecutionChart) {
+    // Clear all widgets from the control panel 
+    print('Clear charts');
+    map.remove(chartPanel);
+
+  }*/
+
+  // Select only the calculated indices for display
+  var   Vindices = ['RVI', 'NDVI','NDRE', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI','GCI', 'RECI'];
+
+  // Filter the image collection
+  var img = L2_A.filterBounds(selectedLand)
+    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+    .filterDate(start_Date, end_Date)
+    .select(['B2', 'B3', 'B4', 'B5','B8', 'B11'])    // Select only the bands of interest
+    .map(vegetationIndices)
+    .select(Vindices)
+    .map(function (image) { return image.clip(uliveti_Region); });  // per ogni immagine clippa solo i pezzi del territorio che ci interessano
+
+
+
+  print(img);
+  var year = start_Date.split('-')[0];
+  
+
+  chartStyle.title = ' Vegetation Indices Over Time during ' + year ;
+  chartStyle.vAxis.title = ' Index Value ' ;
+
+  //var simplifiedROI = selectedLand.geometry().simplify(100); // Adjust tolerance as needed
+
+   
+  //*********************************** CHART 1 *********************************
+  // Create CHART
+  var chart1 = ui.Chart.image.series({
+    imageCollection: img.select(['NDVI','NDRE', 'GNDVI', 'NDGRI', 'NDWI']),
+    region: selected_Land,
+    reducer: ee.Reducer.mean(),
+    scale: 100,                // Adjust scale as needed
+    xProperty: 'system:time_start', // gets the image at a specific time 
+  }).setOptions(chartStyle).setChartType('LineChart');
+  
+
+  // Create a chart using ui.Chart.image.regions
+  /*var chart = ui.Chart.image.regions({
+    image: img.select(['NDVI', 'GNDVI', 'NDGRI', 'NDWI']),
+    regions: ulivetiRegion,                // Use the defined regions
+    reducer: ee.Reducer.mean(),      // Use mean reducer  //ee.Reducer.first()
+    scale: 100,                      // Adjust the scale to your needs
+    seriesProperty: 'label',         // Property to label different series
+    xLabels: 'system:time_start'   // Property to use for x-axis (time)
+  }).setChartType('LineChart');*/
+
+
+  //*********************************** CHART 2 ********************************
+  var chart2 = ui.Chart.image.series({
+    imageCollection: img.select(['RVI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
+    region: selectedLand,
+    reducer: ee.Reducer.mean(),
+    scale: 100,        // Adjust scale as needed
+    xProperty: 'system:time_start', // gets the image at a specific time 
+  }).setOptions(chartStyle);
+  
+ 
+  chartPanel.add(chart1);
+  chartPanel.add(chart2);
+
+  //isFirstExecutionChart = false;
+}
+
+
+
+
+
+
+
+
+// ==================================<< END GRAPH FUNCTIONS >>===================================================
+
+
+// -----------------------------------------------------------------------------
+// END RIGHT Panel Section
+// -----------------------------------------------------------------------------
+
+
+
+
+// =============================================================================
+//  RUN BUTTONS
+// =============================================================================
+
+// Create a button to run the code and add the layer
+var returnButton = ui.Button({  
+  label: '↺ RETURN',
+  onClick: function () {
+  
+    buttonsPanel.remove(returnButton),
+      checkboxPanel.style().set('shown', false),
+      //clearAllMarkers(),
+      chooseButton.setDisabled(false),
+      drawEditPanel.style().set('shown', false),
+      downloadVI.style().set('shown', false),
+      drawButton.setDisabled(false),
+      landTypeSelector.setDisabled(false),
+      landTypeSelector.setValue(null),
+      map.remove(title),
+      minMaxPanel.clear(),
+      runButton.setDisabled(true),
+      roiButtonsPanel.style().set('shown', true);
+      //Remove Animation Button
+      selectedLands = [];
+      if (controlPanel.widgets().contains(animationPanel)) { controlPanel.remove(animationPanel);}
+  },
+  style: executeButtonsStyle
+
+});
+
+
+
+// Create a button to run the code and add the MASK layer
+var runButton = ui.Button({
+  label: '⎗ ADD MASK',
+  onClick: function () {
+ 
+    var selectedIndex = indexSelector.getValue(); // VI index
+    var startDate;
+    var endDate;
+
+    // Checks if the data values are different from null and empty string
+    if (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null) {
+      var year = yearSelector.getValue();
+      startDate = year + '-01-01';
+      endDate = year + '-12-31';
+    } else if(dateTypeSelector.getValue() === 'YYYY-MM-DD' && startDateTextbox.getValue() !== null && startDateTextbox.getValue() !== '' && endDateTextbox.getValue() !== null && endDateTextbox.getValue() !== '') {
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }else{
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
+      runButton.setDisabled(true);
+      return;
+    }
+    
+    
+    
+    
+    
+    
+    
+    if(downloadVI.widgets().contains(downloadButton)){          //downloadVI.widgets().contains(downloadButton)  !isFirstExecution2 ???
+      controlPanel.remove(downloadVI),
+        downloadVI.remove(downloadButton);
+      
+      if (controlPanel.widgets().contains(animationPanel)) {
+        controlPanel.remove(animationPanel);
+      }
+    }
+    
+    
+    //check if the va
+    if(checkVariation.getValue() && !variationYearSelector.getValue()) {
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
+      return;
+    }
+
+    
+    if (selectedIndex && ulivetiRegion) {
+      errorMessageIndex.setValue('');
+      errorMessageDate1.setValue('');
+      errorMessageDate2.setValue('');
+      errorMessageLandType.setValue('');
+      checkboxMinMax.setValue(false);
+      checkboxMinMax.setDisabled(true);
+      landTypeSelector.setDisabled(true);
+      
+      //check if the animated button is added
+      if (selectedIndex === 'NDVI' && !controlPanel.widgets().contains(animationPanel)) {
+          controlPanel.add(animationPanel);
+          animationButton.setDisabled(false);
+      }
+
+        splitPanel.setSecondPanel(chartPanel),
+        chartPanel.style().set('shown', true);
+        
+      //ADD MASK
+      print('Adding Mask...');
+      
+      if(landTypeSelector.getValue() === 'differentLands' ){ 
+         addMultipleIndexLayers(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);
+         
+      }else if(landTypeSelector.getValue() === 'sameLand'){
+        selectedLand = selectedLands[0]; //select the first land by default
+        addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+      }else if(landTypeSelector.getValue() === 'default'){
+        addSingleIndexLayer(startDate, endDate, selectedLand, selectedIndex, ulivetiRegion);
+      }else{
+        errorMessageLandType.setValue('Select the Type of Land.');
+        landTypePanel.add(errorMessageLandType);
+      }
+
+      
+      //chartPanel.style().set('shown', false),
+      downloadVI.style().set('shown', true),
+        errorMessageIndex.setValue(''), // Clear any previous error message
+        errorMessageDate1.setValue('');
+      
+      runButton.setDisabled(true);
+      
+    } else {
+      errorMessageIndex.setValue('You must select.');
+    }
+  },
+  disabled: true,
+  style: executeButtonsStyle
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Create a button to run the code and add Graphs
+var graphButton = ui.Button({
+  label: '⎘ ADD GRAPHS',
+  onClick: function () {
+      
+    var selectedIndex = indexSelector.getValue();
+    var startDate;
+    var endDate;
+
+    // Checks if the data values are different from null and empty string
+    if (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null) {
+      var year = yearSelector.getValue();
+      startDate = year + '-01-01';
+      endDate = year + '-12-31';
+    } else if(dateTypeSelector.getValue() === 'YYYY-MM-DD' && startDateTextbox.getValue() !== null && startDateTextbox.getValue() !== '' && endDateTextbox.getValue() !== null && endDateTextbox.getValue() !== '') {
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }else{
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
+      runButton.setDisabled(true);
+      return;
+    }
+    
+    
+    if (selectedIndex && ulivetiRegion) {
+      errorMessageIndex.setValue('');
+      errorMessageDate1.setValue('');
+      errorMessageDate2.setValue('');
+      errorMessageLandType.setValue('');
+      checkboxMinMax.setValue(false);
+      checkboxMinMax.setDisabled(true);
+      landTypeSelector.setDisabled(true);
+
+
+      print('Calculating Graphs...');
+      
+      //Calculate function
+      if(landTypeSelector.getValue() === 'differentLands' ){
+         addSingleVI_Graphs(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);  // I takes the last land selected
+      
+      }else if(landTypeSelector.getValue() === 'sameLand'){
+        
+        selectedLand = selectedLands[0];
+        addSingleVIsGraphs(startDate, endDate, selectedLand, ulivetiRegion);
+      }else{
+        addSingleVIsGraphs(startDate, endDate, selectedLand, ulivetiRegion);
+      }
+
+      splitPanel.setSecondPanel(chartPanel),
+        chartPanel.style().set('shown', true);
+      errorMessageDate1.setValue('');     // Clear any previous error message
+
+    } else {
+      errorMessageDate1.setValue('You must select Date');
+    }
+  },
+  disabled: true,
+  style: executeButtonsStyle
+
+});
+
+
+
+// Create a horizontal panel for checkboxes
+var buttonsPanel = ui.Panel({
+  widgets: [runButton, graphButton],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal' }
+});
+
+
+
+
+
+
+// =============================================================================
+//  END RUN BUTTONS
+// =============================================================================
+
+
+var gifLabel = ui.Label('GIF', {
+  position: 'top-right',
+  backgroundColor: 'lightgray' // Set the background color here
+});
+
+
+// Create a button to run the code and add the layer
+var animationButton = ui.Button({
+  label: 'ADD ANIMATION',
+  onClick: function () {
+    var selectedIndex = indexSelector.getValue();
+    var startDate;
+    var endDate;
+
+    if (dateTypeSelector.getValue() === 'YYYY') {
+      var year = yearSelector.getValue();
+      startDate = year + '-01-01';
+      endDate = year + '-12-31';
+    } else {
+      startDate = startDateTextbox.getValue();
+      endDate = endDateTextbox.getValue();
+    }
+
+    if (startDate && endDate && selectedLand && selectedIndex) {
+      //var index = visParams[selectedIndex];
+
+      //Calculate function
+      var palette_VI = visParams[selectedIndex].palette;
+      var animationLink = generateGIF(selectedLand, startDate, endDate, palette_VI, selectedIndex);
+      gifLabel.setUrl(animationLink); // Set the URL for the label
+      gifLabel.setImageUrl('https://fonts.gstatic.com/s/i/materialiconsoutlined/launch/v12/24px.svg'); 
+
+      // Add the label to the map
+      map.add(gifLabel);
+      
+      errorMessageDate1.setValue('');     // Clear any previous error message
+      errorMessageDate2.setValue('');     // Clear any previous error message
+      animationButton.setDisabled(true);
+
+    } else {
+      errorMessageDate1.setValue('You must select Date');
+      errorMessageDate2.setValue('You must select Date');
+
+    }
+  },
+  disabled:false,
+  style: executeButtonsStyle
+});
+
+
+// Clear all button
+var clearAll = ui.Button({
+  label: 'CLEAR ALL', 
+  onClick: function (event) {
+    clearAllMarkers(),
+      drawingTools.setDrawModes([]),
+      openButton.style().set('shown', false),
+      map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
+      map.style().set('cursor', 'hand'),
+      map.clear(),
+      map.setOptions('Hybrid');
+      map.add(positionButton);
+      //returnButton.onClick();
+    }, 
+  disabled: false, 
+  style: executeButtonsStyle,
+  
+  });
+
+
+
+
+// Create a horizontal panel for checkboxes
+var animationPanel = ui.Panel({
+  widgets: [animationButton, clearAll],
+  layout: ui.Panel.Layout.flow('horizontal'),
+  style: { stretch: 'horizontal' }
+});
+
+
+
+// END LINE
+var endLine_T = ui.Panel({
+  layout: ui.Panel.Layout.flow('vertical'),
+  style: {
+    width: '100%',
+    margin: 'auto',
+    border: '3px solid #3b5703',  // Set the border to create the line
+    stretch: 'horizontal'  // Stretch the panel horizontally to span the entire width
+  }
+});
+
+
+
+
+
+// =============================================================================
+//  CONTROL PANEL
+// =============================================================================
+// Create a panel to hold the dropdown, button, and close button
+
+var controlPanel = ui.Panel({
+  widgets: [
+    closeButton,
+    logoPanel,
+    projectRights,
+    data_T, 
+    datePanel1, 
+    datePanel2,
+    variationYearPanel,
+    dateModePanel, 
+    index_T, 
+    indexPanel, 
+    roi_T, 
+    checkboxPanel, 
+    drawEditPanel, 
+    roiButtonsPanel,
+    landTypePanel,
+    endLine_T,
+    buttonsPanel,
+    ], 
+    
+  style: {
+    width: '25%',
+    margin: 'auto',
+    position: 'top-left',
+    padding: '5px',
+    shown: true,    // Initially shown
+    height: '100%',
+    border: '2px solid #3b5703',
+    //backgroundColor: '#d3d3d3',
+  }
+});
+
+
+// Add the control panel to the map root
+ui.root.insert(0, controlPanel);
+// Add the control panel to the map
+// /*ui.root.widgets().reset([ui.Map()]);*/
+
+
+map.add(positionButton);
+map.add(openButton);
+openButton.style().set('shown', false);  //Default 
+map.add(site_puglia);
+//map.setOptions('Hybrid');   //Makes the Map Satellite mode
+map.setOptions('TERRAIN');
+
+
+
+
+
+
+// -----------------------------------------------------------------------------
+// START Animation
+// -----------------------------------------------------------------------------
+
+/*
+  I dati 'MODIS/061/MOD13A2' fa parte del catalogo di dati satellitari forniti dal Moderate Resolution Imaging 
+  Spectroradiometer (MODIS), che è uno strumento a bordo dei satelliti Terra e Aqua della NASA.
+  
+  The function `generateGIF` creates an animated GIF showing the median NDVI (Normalized Difference Vegetation Index) 
+  for a specified region over a given time period. It performs the following steps:
+  
+  1. Loads MODIS NDVI Data: Imports the MODIS NDVI image collection and selects the NDVI band.
+  2. Masks the Region: Applies a mask to focus on the specified region.
+  3. Groups by Day of Year: Groups images by the day of the year (DOY) to enable temporal compositing.
+  4. Joins Image Collections: Joins images from the full collection with those from a specific year to match by DOY.
+  5. Reduces Composites: Applies a median reducer to composites of matching DOY collections.
+  6. Visualizes Images: Creates RGB visualization images using specified color palette parameters.
+  7. Generates GIF: Produces an animated GIF from the visualization images and prints the GIF URL to the console.
+  
+  This function helps visualize vegetation changes over time within the specified region.
+
+
+*/
+
+function generateGIF(region, startDate, endDate, palette, index) {
+
+  // Import the MODIS NDVI collection
+  var col = ee.ImageCollection('MODIS/061/MOD13A2').select(index);
+
+  // Define the mask using the region geometry.
+  var mask = ee.Image.constant(1).clip(region).mask();
+
+  // Group images by composite date
+  col = col.map(function (img) {
+    var doy = ee.Date(img.get('system:time_start')).getRelative('day', 'year');
+    return img.set('doy', doy);
+  });
+
+  var distinctDOY = col.filterDate(startDate, endDate);
+
+  // Define a filter that identifies which images from the complete collection 
+  // match the DOY from the distinct DOY collection.
+  var filter = ee.Filter.equals({ leftField: 'doy', rightField: 'doy' });
+  // Define a join.
+  var join = ee.Join.saveAll('doy_matches');
+
+  // Apply the join and convert the resulting FeatureCollection to an ImageCollection.
+  var joinCol = ee.ImageCollection(join.apply(distinctDOY, col, filter));
+
+  // Reduce composite groups
+  // Apply median reduction among matching DOY collections.
+  var comp = joinCol.map(function (img) {
+    var doyCol = ee.ImageCollection.fromImages(
+      img.get('doy_matches')
+    );
+    return doyCol.reduce(ee.Reducer.median()).updateMask(mask);
+  });
+
+  // Define RGB visualization parameters.
+  var visParams = {
+    min: 0.0,
+    max: 9000.0,
+    palette: palette,
+  };
+
+  // Create RGB visualization images for use as animation frames.
+  var rgbVis = comp.map(function (img) {
+    return img.visualize(visParams);
+  });
+
+  // Define GIF visualization parameters.
+  var gifParams = {
+    'region': region,
+    'dimensions': 600,
+    'crs': 'EPSG:3857',
+    'framesPerSecond': 10
+  };
+
+
+
+  //print(ui.Thumbnail(rgbVis, gifParams));
+  // Return the GIF animation in the console.
+  return rgbVis.getVideoThumbURL(gifParams);
+
+}
+
+// -----------------------------------------------------------------------------
+// END Animation
+// -----------------------------------------------------------------------------
+
+
+
+
+
+
+
+// SI SUPPONE CHE QUANDO SCEGLIAMO LE LANDS DEVONO ESSERE TUTTE PRESENTE ALLA STESSA PARTE DELLA REGIONE
+// Bisogna aggiungere anche l'anno dopo agli grafici Prova con tutte due i casi
+
+
+
+
+
+
+
+
+
+/* WORKS 
+
+button.setImageUrl('')            https://fonts.gstatic.com/s/i/materialiconsoutlined/{NOME_GIF}/v12/24px.svg    V12 Funziona con tutte 
+
+
+Full Screen Exit       Full    => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen/v12/24px.svg
+  
+Full Screen Exit       EXIT    => https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg
+
+Close Icon:            x       => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+
+Minimize Icon:         _       => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+
+Help Icon:            Help     => https://fonts.gstatic.com/s/i/materialiconsoutlined/help_outline/v12/24px.svg
+
+Launch Icon:   Launch  Open    => https://fonts.gstatic.com/s/i/materialiconsoutlined/launch/v12/24px.svg
+Open in New Tab Icon:  Open    => https://fonts.gstatic.com/s/i/materialiconsoutlined/open_in_new/v14/24px.svg
+
+Expand More Icon:      v       => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_more/v14/24px.svg  
+Expand Less Icon:     /\       => https://fonts.gstatic.com/s/i/materialiconsoutlined/expand_less/v12/24px.svg
+
+Arrow Back Icon:       <-      => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_back/v14/24px.svg
+Arrow Back Icon:       ->      => https://fonts.gstatic.com/s/i/materialiconsoutlined/arrow_forward/v12/24px.svg
+ 
+My Location:          GPS      => https://fonts.gstatic.com/s/i/materialiconsoutlined/my_location/v12/24px.svg
+
+Marker                         => https://fonts.gstatic.com/s/i/materialiconsoutlined/room/v14/24px.svg
+Draw a rectangle:              => https://fonts.gstatic.com/s/i/materialiconsoutlined/crop_square/v12/24px.svg
+
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
