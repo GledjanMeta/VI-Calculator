@@ -3627,7 +3627,7 @@ var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using 
 var legend = ui.Panel({
   style: {
     position: 'bottom-right',
-    padding: '15px 40px'
+    padding: '12px 30px'
   }
 });
 
