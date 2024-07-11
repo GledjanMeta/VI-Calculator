@@ -3462,12 +3462,6 @@ var ogliarola_garganicaLayer = ui.Map.Layer(Ogliarola_garganica, {color: '#d2dca
 
 
 
-
-
-
-
-
-
 //==============================================================================
 // End Olive Groves Layers
 //==============================================================================
@@ -4303,6 +4297,22 @@ function updateCheckboxes(selectedCheckbox) {
 checkboxNord.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('North');
+    
+    map.layers().add(northLayer);
+    map.layers().add(peranzanaLayer);
+    map.layers().add(rotondellaLayer);
+    map.layers().add(coratinaLayer);
+    map.layers().add(ogliarola_garganicaLayer);
+    
+    
+    map.layers().remove(centralLayer);
+    map.layers().remove(southLayer);
+
+    map.layers().remove(cima_di_BitontoLayer);
+    map.layers().remove(cima_di_MolaLayer);
+    map.layers().remove(ogliarola_SalentinaLayer);
+    map.layers().remove(cellina_di_NardoLayer);
+
     selectedLand = Puglia_North;
     ulivetiRegion = uliveti_North;
     runButton.setDisabled(false);
