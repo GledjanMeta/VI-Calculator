@@ -2352,28 +2352,26 @@ var chartStyle = {
 
 //Defined visualization parameters with color palettes
 var visParams = {
-  RVI:   { min: 0, max: 1000, palette: ['#f7fcf5', '#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b', '#00200e'] },
-  NDVI:  { min: -1, max: 1, palette: ['#0000FF', '#0040FF', '#FF0000', '#FF4000', '#FF8000', '#FFBF00', '#FFFF00', '#80FF00', '#1aa890', '#006400'] },
-  
-  NDRE:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  
-  GNDVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  NDGRI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  TVI:   { min: 0, max: 2, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  MTVI:  { min:-0.5, max:1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  SAVI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  OSAVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  SAVI2: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  MSAVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  EVI:   { min: -1100, max: 1100, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  EVI2:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  GDVI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  LSWI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  NDWI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  
-  GCI:   { min: 0, max: 10, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
-  RECI:  { min: 0, max: 10, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] }
+  RVI:   { min: 0, max: 1000, palette: ["#0000FF", "#FFFF00", "#FF0000", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"] },
+  NDVI:  { min: -1, max: 1, palette: ["#0000FF", "#FFFF00", "#FF0000", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"] },
+  NDRE:  { min: -1, max: 1, palette: ["#8A2BE2", "#0000FF", "#FFFF00", "#FF0000", "#00ff1a", "#FF8C00", "#006400"] },
+  GNDVI: { min: -1, max: 1, palette: ["#00ff1a", "#0000FF", "#FFFF00", "#FF0000", "#8A2BE2", "#FF8C00", "#006400"] },
+  NDGRI: { min: -1, max: 1, palette: ["#FF0000", "#8A2BE2", "#FFFF00", "#0000FF", "#00ff1a", "#FF8C00", "#006400"] },
+  TVI:   { min: 0, max: 2, palette: ["#FFFF00", "#FF0000", "#0000FF", "#8A2BE2", "#00ff1a", "#FF8C00", "#006400"] },
+  MTVI:  { min: -0.5, max: 1, palette: ["#FF8C00", "#FF0000", "#0000FF", "#FFFF00", "#8A2BE2", "#00ff1a", "#006400"] },
+  SAVI:  { min: -1, max: 1, palette: ["#0000FF", "#00ff1a", "#FF0000", "#FFFF00", "#8A2BE2", "#FF8C00", "#006400"] },
+  OSAVI: { min: -1, max: 1, palette: ["#FF0000", "#8A2BE2", "#0000FF", "#FFFF00", "#00ff1a", "#FF8C00", "#006400"] },
+  SAVI2: { min: -1, max: 1, palette: ["#00ff1a", "#FF0000", "#0000FF", "#8A2BE2", "#FFFF00", "#FF8C00", "#006400"] },
+  MSAVI: { min: -1, max: 1, palette: ["#0000FF", "#8A2BE2", "#FFFF00", "#FF0000", "#00ff1a", "#FF8C00", "#006400"] },
+  EVI:   { min: -1100, max: 1100, palette: ["#FFFF00", "#FF0000", "#0000FF", "#8A2BE2", "#00ff1a", "#FF8C00", "#006400"] },
+  EVI2:  { min: -1, max: 1, palette: ["#8A2BE2", "#0000FF", "#FF0000", "#FFFF00", "#00ff1a", "#FF8C00", "#006400"] },
+  GDVI:  { min: -1, max: 1, palette: ["#00ff1a", "#8A2BE2", "#FFFF00", "#FF0000", "#0000FF", "#FF8C00", "#006400"] },
+  LSWI:  { min: -1, max: 1, palette: ["#FF0000", "#0000FF", "#FFFF00", "#8A2BE2", "#00ff1a", "#FF8C00", "#006400"] },
+  NDWI:  { min: -1, max: 1, palette: ["#0000FF", "#FFFF00", "#8A2BE2", "#FF0000", "#00ff1a", "#FF8C00", "#006400"] },
+  GCI:   { min: 0, max: 10, palette: ["#00ff1a", "#FFFF00", "#0000FF", "#FF0000", "#8A2BE2", "#FF8C00", "#006400"] },
+  RECI:  { min: 0, max: 10, palette: ["#8A2BE2", "#FF0000", "#0000FF", "#FFFF00", "#00ff1a", "#FF8C00", "#006400"] }
 };
+
 
 
 //==============================================================================
