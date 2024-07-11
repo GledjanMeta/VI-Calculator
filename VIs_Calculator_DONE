@@ -5457,14 +5457,6 @@ function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex,
 
 
 
-
-
-
-
-
-
-
-
 // Function to indicate how VIs change over tim in a choosen Land
 function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region) {
 
@@ -5539,9 +5531,6 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
 
   //isFirstExecutionChart = false;
 }
-
-
-
 
 
 
