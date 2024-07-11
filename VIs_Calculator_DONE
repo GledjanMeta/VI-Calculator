@@ -3391,6 +3391,21 @@ var chartStyle = {
         2: { lineWidth: 1, color: 'blue', pointShape: 'square', pointSize: 2 },
         3: { lineWidth: 1, color: 'orange', pointShape: '*', pointSize: 2, tooltip: { textStyle: { fontSize: 12 } } },
         4: { lineWidth: 1, color: 'purple', pointSize: 2 },
+        5: { lineWidth: 1, color: 'black', pointShape: 'triangle', pointSize: 2 },
+        6: { lineWidth: 1, color: 'brown', pointSize: 2 },
+        7: { lineWidth: 1, color: 'yellow', pointShape: 'diamond', pointSize: 2 },
+        8: { lineWidth: 1, color: 'pink', pointSize: 2 },
+        9: { lineWidth: 1, color: 'cyan', pointShape: 'star', pointSize: 2 },
+        10: { lineWidth: 1, color: 'magenta', pointSize: 2 },
+        11: { lineWidth: 1, color: 'lime', pointShape: 'circle', pointSize: 2 },
+        12: { lineWidth: 1, color: 'navy', pointSize: 2 },
+        13: { lineWidth: 1, color: 'teal', pointShape: 'pentagon', pointSize: 2 },
+        14: { lineWidth: 1, color: 'olive', pointSize: 2 },
+        15: { lineWidth: 1, color: 'maroon', pointShape: 'hexagon', pointSize: 2 },
+        16: { lineWidth: 1, color: 'gold', pointSize: 2 },
+        17: { lineWidth: 1, color: 'silver', pointShape: 'triangle-down', pointSize: 2 },
+        18: { lineWidth: 1, color: 'indigo', pointSize: 2 },
+        19: { lineWidth: 1, color: 'violet', pointShape: 'cross', pointSize: 2 }
       },
       legend: {
         position: 'right',     // Position of the legend
@@ -5013,7 +5028,7 @@ function handleHistogram(histogramResult, band) {
           bold: true,
           color: 'black',
           fontWeight: 'bold',
-          fontSize: 24, // Increase title font size
+          fontSize: 22, // Increase title font size
           italic: false,
           textAlign: 'center'
         },
