@@ -4300,7 +4300,7 @@ checkboxNord.onChange(function (checked) {
     updateCheckboxes('North');
     map.layers().add(northLayer);
     
-    if(){
+    if(landTypeSelector.getValue() === 'differentLands'){
       map.layers().add(peranzanaLayer);
       map.layers().add(rotondellaLayer);
       map.layers().add(coratinaLayer);
@@ -4327,7 +4327,7 @@ checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
     
-    if(){
+    if(landTypeSelector.getValue() === 'differentLands'){
       // Remove the layers that were previously added
       map.layers().remove(northLayer);
       map.layers().remove(southLayer);
@@ -4337,14 +4337,12 @@ checkboxCentrale.onChange(function (checked) {
       map.layers().remove(ogliarola_SalentinaLayer);
       map.layers().remove(cellina_di_NardoLayer);
   
-      
       // Add the layers that were previously removed
       map.layers().add(centralLayer);
       map.layers().add(coratinaLayer);
       map.layers().add(cima_di_BitontoLayer);
       map.layers().add(cima_di_MolaLayer);
     }
-    
     
     
     selectedLand = Puglia_Central;
@@ -4359,6 +4357,26 @@ checkboxCentrale.onChange(function (checked) {
 });
 checkboxSouth.onChange(function (checked) {
   if (checked) {
+    
+    if(landTypeSelector.getValue() === 'differentLands'){
+      // Remove the layers that were previously added
+      map.layers().remove(northLayer);
+      map.layers().remove(centralLayer);
+      
+      map.layers().remove(coratinaLayer);
+      map.layers().remove(peranzanaLayer);
+      map.layers().remove(rotondellaLayer);
+      map.layers().remove(ogliarola_garganicaLayer);
+      map.layers().remove(ogliarola_SalentinaLayer);
+      map.layers().remove(cellina_di_NardoLayer);
+      
+      // Add the layers that were previously removed
+      map.layers().add(southLayer);
+      map.layers().add(ogliarola_SalentinaLayer);
+      map.layers().add(cellina_di_NardoLayer);
+    }
+    
+    
     updateCheckboxes('South');
     selectedLand = Puglia_South;
     ulivetiRegion = uliveti_South;
