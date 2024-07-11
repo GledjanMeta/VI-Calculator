@@ -3772,10 +3772,10 @@ function handleMinMax(minMaxValues, index) {
 function calculateHistogram(image, band, region, callback) {
   
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram({ maxBuckets: 2000, minBucketWidth: 0.1}),//{ maxBuckets: 20, minBucketWidth: 0.1}),   // Increase or decrease this value as needed // Adjust this value to define the bin width
+    reducer: ee.Reducer.histogram({ maxBuckets: 20, minBucketWidth: 0.1}),   // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
     scale: 10,
-    maxPixels: 1e9
+    maxPixels: 1e10
   });
 
   
@@ -3842,7 +3842,8 @@ function calculateHistogram(image, band, region, callback) {
 function handleHistogram(histogramResult, band) {
   // Print the histogram result
   //print('Histogram:', histogramResult);
-
+  print('Calculating ' + band + ' Histogram...');
+  
   var options = {
       title: band + ' Histogram',
       titleTextStyle: {
@@ -3865,7 +3866,7 @@ function handleHistogram(histogramResult, band) {
         
         //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
       },
-      series: { 0: { color: 'red', labelInLegend: 'Custom Legend Name'} },
+      series: { 0: { color: 'red', labelInLegend: band} },
       legend: {     
         position: 'right',     // Position of the legend
         textStyle: { color: 'black', fontWeight: 'bold' }, // legend fontweight
@@ -3873,7 +3874,7 @@ function handleHistogram(histogramResult, band) {
          },
       colors: ['#3b5703'],
       //chartArea: { width: 45 },
-      bar: { gap: 0 },
+      bar: { gap :0, /*groupWidth: '0%'*/ },
       histogram: {
         bucketSize: 100,
         maxNumBuckets: 20, // nr max of cans
