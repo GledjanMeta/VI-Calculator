@@ -2353,8 +2353,10 @@ var chartStyle = {
 //Defined visualization parameters with color palettes
 var visParams = {
   RVI:   { min: 0, max: 1000, palette: ['#f7fcf5', '#e5f5e0', '#c7e9c0', '#a1d99b', '#74c476', '#41ab5d', '#238b45', '#006d2c', '#00441b', '#00200e'] },
-  NDVI:  { min: -1, max: 1, palette: ['#00FFFF', '#FFA500', '#000000', '#0000FF', '#FF0000', '#40E0D0', '#4B0082', '#8B4513', '#006400'] },
+  NDVI:  { min: -1, max: 1, palette: ['#0000FF', '#0040FF', '#FF0000', '#FF4000', '#FF8000', '#FFBF00', '#FFFF00', '#80FF00', '#1aa890', '#006400'] },
+  
   NDRE:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
+  
   GNDVI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   NDGRI: { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   TVI:   { min: 0, max: 2, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
@@ -2368,6 +2370,7 @@ var visParams = {
   GDVI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   LSWI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   NDWI:  { min: -1, max: 1, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
+  
   GCI:   { min: 0, max: 10, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] },
   RECI:  { min: 0, max: 10, palette: ['#313695', '#4575B4', '#74ADD1', '#ABD9E9', '#E0F3F8', '#FFFFBF', '#FDAE61', '#F46D43', '#D73027', '#006400'] }
 };
@@ -3679,14 +3682,14 @@ function createLegend(index, valueLegend) {
   });
   
   var colorBar = ui.Thumbnail({
-  image: ee.Image.pixelLonLat().select(0).multiply(ee.Number(index.max).subtract(index.min)).add(index.min),
+  image: ee.Image.pixelLonLat().select(0),//.multiply(ee.Number(index.max).subtract(index.min)).add(index.min),
     params: {
       bbox: [index.min, 0, index.max, 0.1],
-      dimensions: '350x10',
+      dimensions: '400x10',
       format: 'png',
       min: index.min,
       max: index.max,
-      palette: ['#0000FF', '#0040FF','#FF0000', '#FF4000', '#FF8000', '#FFBF00', '#FFFF00','#80FF00', '#006400']
+      palette: index.palette
       
     },
     style: { stretch: 'horizontal', margin: '0 8px' }
