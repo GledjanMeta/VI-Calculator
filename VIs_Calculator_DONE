@@ -3768,26 +3768,23 @@ function handleMinMax(minMaxValues, index) {
  }
     
     
-    
-    
-
 // Function to calculate the histogram of an image within a region
 function calculateHistogram(image, band, region, callback) {
   
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram({ maxBuckets: 20, minBucketWidth: 0.1}),//{ maxBuckets: 20, minBucketWidth: 0.1}),   // Increase or decrease this value as needed // Adjust this value to define the bin width
+    reducer: ee.Reducer.histogram({ maxBuckets: 2000, minBucketWidth: 0.1}),//{ maxBuckets: 20, minBucketWidth: 0.1}),   // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
-    scale: 10, // the scale of dettail  10m x 10
-    maxPixels: 1e10
+    scale: 10,
+    maxPixels: 1e9
   });
 
-  //
+  
   /* 
  This other method to calculate the histogram works with raw data, and we don't have the possibility to change { maxBuckets: 20, minBucketWidth: 0.1 }, 
  which we might need to adjust in order to perform a more detailed inspection of the pixels in the image. For example, if we use a large number of buckets, 
  the range of pixel values will be divided among this number of buckets. The larger the number of buckets, the smaller the range of pixel values per bucket. 
  This allows us to analyze more deeply each interval of the pixel values, understanding how many pixels fall within each specified interval in the given image.
- 
+
   var histogramChart = ui.Chart.image.histogram({
     image: image.select(band),
     region: region,
@@ -3845,11 +3842,7 @@ function calculateHistogram(image, band, region, callback) {
 function handleHistogram(histogramResult, band) {
   // Print the histogram result
   //print('Histogram:', histogramResult);
-  var data = histogramResult.histogram.map(function(count, index) {
-    return [histogramResult.bucketMeans[index], count];
-  });
-  
-  
+
   var options = {
       title: band + ' Histogram',
       titleTextStyle: {
@@ -3860,7 +3853,7 @@ function handleHistogram(histogramResult, band) {
           italic: false,
           textAlign: 'center'
         },
-      vAxis: { title: 'Normalized Pixel Frequency',
+      vAxis: { title: 'Pixels Frequency',
                titleTextStyle: { color: 'black', fontWeight: 'bold'},
                textStyle: { color: 'black' },// Set text color for the y-axis
                gridlines: { color: 'lightgray' }, // Add vertical grid lines
@@ -3872,7 +3865,7 @@ function handleHistogram(histogramResult, band) {
         
         //ticks: [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1]
       },
-      series: { 0: { color: 'red', labelInLegend: band } },
+      series: { 0: { color: 'red', labelInLegend: 'Custom Legend Name'} },
       legend: {     
         position: 'right',     // Position of the legend
         textStyle: { color: 'black', fontWeight: 'bold' }, // legend fontweight
@@ -3890,11 +3883,7 @@ function handleHistogram(histogramResult, band) {
     };
 
   // Create a histogram chart using the result
-  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans)
-  .setChartType('ColumnChart')
-  .setOptions(options)
-  .setSeriesNames([band])
-  .setAnnotations(data);
+  var chartHistogram = ui.Chart.array.values(histogramResult.histogram, 0, histogramResult.bucketMeans).setChartType('ColumnChart').setOptions(options);
 
 
   // Add the chart to the UI
