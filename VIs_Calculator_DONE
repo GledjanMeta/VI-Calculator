@@ -2258,6 +2258,7 @@ var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                  VERSION 10/07/2024 12:00                                                            \\
 
+
 // Clear the default Map
 ui.root.clear();
 // Ridefinition of a new the Map
@@ -2265,6 +2266,7 @@ var map = ui.Map();
 // Debug
 var debug = ui.url.get('debug', true);
 
+map.add(ui.Map.Layer(Puglia_North, 'Puglia Nord'));
 
 
 //==============================================================================
@@ -3287,7 +3289,7 @@ function Edit() {
     openButton.style().set('shown', false),
     map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
     map.style().set('cursor', 'hand'),
-    map.add(positionButton),
+    //map.add(positionButton),
     map.add(openButton),
     map.add(site_puglia),
     map.add(title),
@@ -3390,10 +3392,12 @@ var landTypeSelector = ui.Select({
       if(! buttonsPanel.widgets().contains(returnButton)){buttonsPanel.insert(0, returnButton)}      //buttonsPanel.insert(0, returnButton), //buttonsPanel.add(returnButton);
       
       checkboxPanel.style().set('shown', false),
+       drawingTools.setDrawModes(['point', 'polygon']),
        chooseButton.setDisabled(true),
        drawButton.setDisabled(false),
        drawEditPanel.style().set('shown', true),
-       roiButtonsPanel.style().set('shown', true);
+       roiButtonsPanel.style().set('shown', false);
+       
 
     }else if(value === 'default'){
       checkboxPanel.style().set('shown', false),
@@ -3772,11 +3776,13 @@ function handleMinMax(minMaxValues, index) {
 function calculateHistogram(image, band, region, callback) {
   
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram(),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
+    reducer: ee.Reducer.histogram({}),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
     scale: 10,
-    maxPixels: 1e10
+    maxPixels: 1e9
   });
+  
+ 
 
   
   /* 
@@ -3842,10 +3848,11 @@ function calculateHistogram(image, band, region, callback) {
 function handleHistogram(histogramResult, band) {
   // Print the histogram result
   //print('Histogram:', histogramResult);
-  print('Calculating ' + band + ' Histogram...');
+  var varLabel = checkVariation.getValue() ? ("Δ ") : ("");
+  print('Calculating ' + varLabel + band + ' Histogram...');
   
   var options = {
-      title: band + ' Histogram',
+      title: varLabel + 'Histogram',
       titleTextStyle: {
           bold: true,
           color: 'black',
@@ -3877,7 +3884,8 @@ function handleHistogram(histogramResult, band) {
       bar: { gap :0, /*groupWidth: '0%'*/ },
       histogram: {
         bucketSize: 100,
-        maxNumBuckets: 20, // nr max of cans
+        maxNumBuckets: 2000, // nr max of cans
+        minNumBuckets: 500,
         //minValue: -1,
         //maxValue: 1
       }
@@ -3965,6 +3973,8 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   
   // Check if varSet is defined and set the legend value accordingly
   var valueLegend = checkVariation.getValue() ? ("Legend Δ" + selectedIndex) : ("Legend " + selectedIndex);
+ 
+ 
  
   //legendTitle.setValue(valueLegend);
   createLegend(index, valueLegend);
@@ -4233,7 +4243,7 @@ function getTimeSeriesForLand(beginDate, lastDate, chosenLand, chosenIndex, oliv
       reducer: ee.Reducer.mean(),
       geometry: chosenLand,
       scale: 10
-    }).get(chosen_Index);
+    }).get(chosenIndex);
 
     return ee.Feature(null, { 
       'date': ee.Date(image.get('system:time_start')).format('MMM-YYYY'), // Format date to show only month
@@ -4244,6 +4254,63 @@ function getTimeSeriesForLand(beginDate, lastDate, chosenLand, chosenIndex, oliv
 
   return timeSeries;
 }
+
+
+
+
+
+
+
+
+
+
+
+// Function to create graphs for each of the chosen territories
+function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex, uliveti_Region) {
+
+
+  // zoom in
+  map.centerObject(selected_Lands[0], 10);
+  // Extract the year from the start date for the title
+  var year = start_Date.split('-')[0];
+
+
+  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
+  var combinedTimeSeries = ee.FeatureCollection(
+    selected_Lands.map(function (selectedLand, counter) {
+      return getTimeSeriesForLand(start_Date, end_Date, selectedLand, selectedIndex, uliveti_Region, counter);
+    }).reduce(function (previous, current) {
+      return previous.merge(current);
+    }, geometry)
+  );
+  
+  // change some style
+  chartStyle.title = 'Peranzana ' + selectedIndex + ' annual evolution' ;
+  chartStyle.vAxis.title = selectedIndex ;
+
+  // Create a chart
+  var chart0 = ui.Chart.feature.groups({
+    features: combinedTimeSeries, // inserts all the graphs
+    xProperty: 'date',
+    yProperty: selectedIndex + ' mean',   //the average VI value for the selected region.
+    seriesProperty: 'land'
+  }).setChartType('LineChart').setOptions(chartStyle);
+
+  // Add the chart to the panel
+  chartPanel.add(chart0);
+
+}
+
+
+
+
+
+
+
+
+
+
+
 
 // Function to indicate how VIs change over tim in a choosen Land
 function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region) {
@@ -4321,41 +4388,8 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
 }
 
 
-// Function to add a specific layer to the map based on the chosen index
-function addMultipleGraphs(start_Date, end_Date, selected_Lands, selectedIndex, uliveti_Region) {
 
 
-  // zoom in
-  map.centerObject(selected_Lands[0], 10);
-  // Extract the year from the start date for the title
-  var year = start_Date.split('-')[0];
-
-
-  // Combine time series for all selected lands (sequence of data points recorded or measured at successive points in time)
-  var combinedTimeSeries = ee.FeatureCollection(
-    selected_Lands.map(function (selectedLand, counter) {
-      return getTimeSeriesForLand(start_Date, end_Date, selectedLand, selectedIndex, uliveti_Region, counter);
-    }).reduce(function (previous, current) {
-      return previous.merge(current);
-    }, geometry)
-  );
-  
-  // change some style
-  chartStyle.title = 'Vegetation Indices Over Time' ;
-  chartStyle.vAxis.title = selectedIndex ;
-
-  // Create a chart
-  var chart0 = ui.Chart.feature.groups({
-    features: combinedTimeSeries, // inserts all the graphs
-    xProperty: 'date',
-    yProperty: 'mean',   //the average VI value for the selected region.
-    seriesProperty: 'land'
-  }).setChartType('LineChart').setOptions(chartStyle);
-
-  // Add the chart to the panel
-  chartPanel.add(chart0);
-
-}
 
 
 
@@ -4524,22 +4558,37 @@ var graphButton = ui.Button({
     var startDate;
     var endDate;
 
-    if (dateTypeSelector.getValue() === 'YYYY') {
+    // Checks if the data values are different from null and empty string
+    if (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null) {
       var year = yearSelector.getValue();
       startDate = year + '-01-01';
       endDate = year + '-12-31';
-    } else {
+    } else if(dateTypeSelector.getValue() === 'YYYY-MM-DD' && startDateTextbox.getValue() !== null && startDateTextbox.getValue() !== '' && endDateTextbox.getValue() !== null && endDateTextbox.getValue() !== '') {
       startDate = startDateTextbox.getValue();
       endDate = endDateTextbox.getValue();
+    }else{
+      errorMessageDate1.setValue('You must select.');
+      errorMessageDate2.setValue('You must select.');
+      runButton.setDisabled(true);
+      return;
     }
+    
+    
+    if (selectedIndex && ulivetiRegion) {
+      errorMessageIndex.setValue('');
+      errorMessageDate1.setValue('');
+      errorMessageDate2.setValue('');
+      errorMessageLandType.setValue('');
+      checkboxMinMax.setValue(false);
+      checkboxMinMax.setDisabled(true);
+      landTypeSelector.setDisabled(true);
 
 
-    if (startDate && endDate && selectedLands && ulivetiRegion) {
-      
       print('Calculating Graphs...');
+      
       //Calculate function
       if(landTypeSelector.getValue() === 'differentLands' ){
-         addMultipleGraphs(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);  // I takes the last land selected
+         addSingleVI_Graphs(startDate, endDate, selectedLands, selectedIndex, ulivetiRegion);  // I takes the last land selected
       
       }else if(landTypeSelector.getValue() === 'sameLand'){
         
@@ -4570,6 +4619,9 @@ var buttonsPanel = ui.Panel({
   layout: ui.Panel.Layout.flow('horizontal'),
   style: { stretch: 'horizontal' }
 });
+
+
+
 
 
 
