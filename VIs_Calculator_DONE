@@ -3461,7 +3461,7 @@ map.layers().add(northLayer);
 map.addLayer(Puglia_Central, {color: '#b5d011', width: 1}, 'Puglia Central',true, 0.5);
 map.addLayer(Puglia_South, {color: '#ee9400', width: 1}, 'Puglia Sud',true, 0.5);
 
-
+map.layers().remove(northLayer);
 //==============================================================================
 // End Olive Groves Layers
 //==============================================================================
