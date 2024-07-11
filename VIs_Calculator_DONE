@@ -4293,26 +4293,75 @@ function updateCheckboxes(selectedCheckbox) {
   checkboxCentrale.setValue(selectedCheckbox === 'Central');
   checkboxSouth.setValue(selectedCheckbox === 'South');
 
+  // Verify the land type only once at the top
+  if (landTypeSelector.getValue() === 'differentLands') {
+    switch(selectedCheckbox) {
+      case 'North':
+        // Add layers for North
+        // map.layers().add(northLayer);
+        map.layers().add(peranzanaLayer);
+        map.layers().add(rotondellaLayer);
+        map.layers().add(coratinaLayer);
+        map.layers().add(ogliarola_garganicaLayer);
+
+        // Remove layers for Central and South
+        map.layers().remove(centralLayer);
+        map.layers().remove(southLayer);
+        map.layers().remove(cima_di_BitontoLayer);
+        map.layers().remove(cima_di_MolaLayer);
+        map.layers().remove(ogliarola_SalentinaLayer);
+        map.layers().remove(cellina_di_NardoLayer);
+        break;
+
+      case 'Central':
+        // Remove layers for North and South
+        // map.layers().remove(northLayer);
+        // map.layers().remove(southLayer);
+        map.layers().remove(peranzanaLayer);
+        map.layers().remove(rotondellaLayer);
+        map.layers().remove(ogliarola_garganicaLayer);
+        map.layers().remove(ogliarola_SalentinaLayer);
+        map.layers().remove(cellina_di_NardoLayer);
+
+        // Add layers for Central
+        // map.layers().add(centralLayer);
+        map.layers().add(coratinaLayer);
+        map.layers().add(cima_di_BitontoLayer);
+        map.layers().add(cima_di_MolaLayer);
+        break;
+
+      case 'South':
+        // Remove layers for North and Central
+        // map.layers().remove(northLayer);
+        // map.layers().remove(centralLayer);
+        map.layers().remove(coratinaLayer);
+        map.layers().remove(peranzanaLayer);
+        map.layers().remove(rotondellaLayer);
+        map.layers().remove(ogliarola_garganicaLayer);
+        map.layers().remove(ogliarola_SalentinaLayer);
+        map.layers().remove(cellina_di_NardoLayer);
+
+        // Add layers for South
+        // map.layers().add(southLayer);
+        map.layers().add(ogliarola_SalentinaLayer);
+        map.layers().add(cellina_di_NardoLayer);
+        break;
+    }
+  }
 }
+
+
+
+
+
+
 // Add event listeners to the checkboxes
 checkboxNord.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('North');
-    map.layers().add(northLayer);
+   
     
-    if(landTypeSelector.getValue() === 'differentLands'){
-      map.layers().add(peranzanaLayer);
-      map.layers().add(rotondellaLayer);
-      map.layers().add(coratinaLayer);
-      map.layers().add(ogliarola_garganicaLayer);
-      
-      map.layers().remove(centralLayer);
-      map.layers().remove(southLayer);
-  
-      map.layers().remove(cima_di_BitontoLayer);
-      map.layers().remove(cima_di_MolaLayer);
-      map.layers().remove(ogliarola_SalentinaLayer);
-    }
+   
 
     selectedLand = Puglia_North;
     ulivetiRegion = uliveti_North;
@@ -4327,24 +4376,6 @@ checkboxCentrale.onChange(function (checked) {
   if (checked) {
     updateCheckboxes('Central');
     
-    if(landTypeSelector.getValue() === 'differentLands'){
-      // Remove the layers that were previously added
-      map.layers().remove(northLayer);
-      map.layers().remove(southLayer);
-      map.layers().remove(peranzanaLayer);
-      map.layers().remove(rotondellaLayer);
-      map.layers().remove(ogliarola_garganicaLayer);
-      map.layers().remove(ogliarola_SalentinaLayer);
-      map.layers().remove(cellina_di_NardoLayer);
-  
-      // Add the layers that were previously removed
-      map.layers().add(centralLayer);
-      map.layers().add(coratinaLayer);
-      map.layers().add(cima_di_BitontoLayer);
-      map.layers().add(cima_di_MolaLayer);
-    }
-    
-    
     selectedLand = Puglia_Central;
     ulivetiRegion = uliveti_Central;
     runButton.setDisabled(false);
@@ -4358,23 +4389,7 @@ checkboxCentrale.onChange(function (checked) {
 checkboxSouth.onChange(function (checked) {
   if (checked) {
     
-    if(landTypeSelector.getValue() === 'differentLands'){
-      // Remove the layers that were previously added
-      map.layers().remove(northLayer);
-      map.layers().remove(centralLayer);
-      
-      map.layers().remove(coratinaLayer);
-      map.layers().remove(peranzanaLayer);
-      map.layers().remove(rotondellaLayer);
-      map.layers().remove(ogliarola_garganicaLayer);
-      map.layers().remove(ogliarola_SalentinaLayer);
-      map.layers().remove(cellina_di_NardoLayer);
-      
-      // Add the layers that were previously removed
-      map.layers().add(southLayer);
-      map.layers().add(ogliarola_SalentinaLayer);
-      map.layers().add(cellina_di_NardoLayer);
-    }
+   
     
     
     updateCheckboxes('South');
