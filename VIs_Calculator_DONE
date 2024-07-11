@@ -3326,7 +3326,7 @@ var map = ui.Map();
 // Debug
 var debug = ui.url.get('debug', true);
 
-/*
+
 
 
 //==============================================================================
@@ -3441,7 +3441,7 @@ var visParams = {
 //==============================================================================
 // END STYLE Section
 //==============================================================================
-*/
+
 //==============================================================================
 // Various Olive Groves Layers
 //==============================================================================
@@ -3453,10 +3453,11 @@ var visParams = {
 //map.addLayer(PUGLIA, {color: '#313131', width: 1}, 'Puglia',true, 0.5);
 
 
+var northLayer = ui.Map.Layer(Puglia_North, {color: '#40968e', width: 1}, 'Puglia Nord',true, 0.5);
 
-var peranzanaLayer = 
+map.layers().add(northLayer);
 
-map.addLayer(Puglia_North, {color: '#40968e', width: 1}, 'Puglia Nord',true, 0.5);
+
 map.addLayer(Puglia_Central, {color: '#b5d011', width: 1}, 'Puglia Central',true, 0.5);
 map.addLayer(Puglia_South, {color: '#ee9400', width: 1}, 'Puglia Sud',true, 0.5);
 
