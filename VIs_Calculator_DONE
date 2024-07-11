@@ -3772,7 +3772,7 @@ function handleMinMax(minMaxValues, index) {
 function calculateHistogram(image, band, region, callback) {
   
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram({ maxBuckets: 20, minBucketWidth: 0.1}),   // Increase or decrease this value as needed // Adjust this value to define the bin width
+    reducer: ee.Reducer.histogram(),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
     scale: 10,
     maxPixels: 1e10
