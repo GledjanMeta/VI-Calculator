@@ -3326,7 +3326,7 @@ var map = ui.Map();
 // Debug
 var debug = ui.url.get('debug', true);
 
-
+/*
 
 
 //==============================================================================
@@ -3412,6 +3412,8 @@ var chartStyle = {
 
 
 
+
+
 //Defined visualization parameters with color palettes
 var visParams = {
   RVI:   { min:  0, max: 5, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
@@ -3439,13 +3441,21 @@ var visParams = {
 //==============================================================================
 // END STYLE Section
 //==============================================================================
-
+*/
 //==============================================================================
 // Various Olive Groves Layers
 //==============================================================================
 
 
+
+
+
 //map.addLayer(PUGLIA, {color: '#313131', width: 1}, 'Puglia',true, 0.5);
+
+
+
+var peranzanaLayer = 
+
 map.addLayer(Puglia_North, {color: '#40968e', width: 1}, 'Puglia Nord',true, 0.5);
 map.addLayer(Puglia_Central, {color: '#b5d011', width: 1}, 'Puglia Central',true, 0.5);
 map.addLayer(Puglia_South, {color: '#ee9400', width: 1}, 'Puglia Sud',true, 0.5);
