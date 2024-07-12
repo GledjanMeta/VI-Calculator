@@ -4317,19 +4317,25 @@ function updateCheckboxes(selectedCheckbox) {
     switch(selectedCheckbox) {
       case 'North':
         // Add layers for North
+                // Remove layers for Central and South
+        //map.layers().remove(centralLayer);
+        //map.layers().remove(southLayer);
+
+        map.layers().remove(peranzanaLayer);
+        map.layers().remove(rotondellaLayer);
+        map.layers().remove(coratinaLayer);
+        map.layers().remove(cima_di_BitontoLayer);
+        map.layers().remove(cima_di_MolaLayer);
+        map.layers().remove(ogliarola_SalentinaLayer);
+        map.layers().remove(cellina_di_NardoLayer);
+        map.layers().remove(ogliarola_garganicaLayer);
         // map.layers().add(northLayer);
         map.layers().add(peranzanaLayer);
         map.layers().add(rotondellaLayer);
         map.layers().add(coratinaLayer);
         map.layers().add(ogliarola_garganicaLayer);
 
-        // Remove layers for Central and South
-        map.layers().remove(centralLayer);
-        map.layers().remove(southLayer);
-        map.layers().remove(cima_di_BitontoLayer);
-        map.layers().remove(cima_di_MolaLayer);
-        map.layers().remove(ogliarola_SalentinaLayer);
-        map.layers().remove(cellina_di_NardoLayer);
+
         break;
 
       case 'Central':
@@ -4338,9 +4344,12 @@ function updateCheckboxes(selectedCheckbox) {
         // map.layers().remove(southLayer);
         map.layers().remove(peranzanaLayer);
         map.layers().remove(rotondellaLayer);
-        map.layers().remove(ogliarola_garganicaLayer);
+        map.layers().remove(coratinaLayer);
+        map.layers().remove(cima_di_BitontoLayer);
+        map.layers().remove(cima_di_MolaLayer);
         map.layers().remove(ogliarola_SalentinaLayer);
         map.layers().remove(cellina_di_NardoLayer);
+        map.layers().remove(ogliarola_garganicaLayer);
 
         // Add layers for Central
         // map.layers().add(centralLayer);
