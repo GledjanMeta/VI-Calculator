@@ -3415,7 +3415,7 @@ var chartStyle = {
         //backgroundColor: '#E5ECF6' // Set chart area background color
         left: 100,    // Adjust the left margin
         top: 70,     // Adjust the top margin
-        width: 650,   // Adjust the width of the chart area
+        width: 850,   // Adjust the width of the chart area
         height: 350  // Adjust the height of the chart area*/
       },
       //lineWidth: 1.2,
@@ -4794,7 +4794,16 @@ var positionButton = ui.Button({
 // Links
 var site_puglia = ui.Label('PUGLIA', { position: 'bottom-left' }).setUrl('https://pugliacon.regione.puglia.it/');
 var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center', fontWeight: 'bold' } });
-
+//Button show all
+var showButtons = ui.Button({
+  label: 'SHOW',
+  imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg',
+  onClick: function () {
+    openButton.style().set('shown', true);
+    updatecheckboa
+  },
+  style: { position: 'bottom-right', padding: '0px', margin:'0px' }
+});
 // ==================================================================================
 // Create a panel to hold the COLOR legend of the selected VI.
 var legend = ui.Panel({
@@ -5463,7 +5472,7 @@ function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex,
 
   
   // change some style
-  chartStyle.title = nameOG + ' ' + selectedIndex + ' annual evolution' ;
+  chartStyle.title = nameOG + ' ' + selectedIndex + ' evolution' ;
   chartStyle.vAxis.title = selectedIndex ;
 
   // Create a chart
@@ -5939,6 +5948,7 @@ map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);  //Default 
 map.add(site_puglia);
+map.add(showButtons);
 //map.setOptions('Hybrid');   //Makes the Map Satellite mode
 map.setOptions('TERRAIN');
 
