@@ -4809,7 +4809,6 @@ var showButtons = ui.Button({
   imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg',
   onClick: function () {
     openButton.style().set('shown', true);
-    updatecheckboa
   },
   style: { position: 'bottom-right', padding: '0px', margin:'0px' }
 });
