@@ -3319,7 +3319,7 @@ var logoApp = ee.Image("projects/tree-progression-drying-data/assets/LogoApp"),
 /***** End of imports. If edited, may not auto-convert in the playground. *****/
 //                                                  VERSION 10/07/2024 12:00                                                            \\
 
-geometry = /* color: #d63000 */geometry;
+
 // Clear the default Map
 ui.root.clear();
 // Ridefinition of a new the Map
