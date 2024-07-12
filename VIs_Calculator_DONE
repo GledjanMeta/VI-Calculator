@@ -3406,17 +3406,17 @@ var chartStyle = {
        },
       curveType: 'function',    // Smoothing option for lines
       backgroundColor: '#FFFFFF', // Change background color
-      height: 350,
+      height: 550,
       chartArea: { 
-        left: '10%',    // Adjust the left margin
-        top: '10%',     // Adjust the top margin
-        width: '70%',   // Adjust the width of the chart area
-        height: '70%',  // Adjust the height of the chart area
+        //left: '10%',    // Adjust the left margin
+        //top: '10%',     // Adjust the top margin
+        //width: '50%',   // Adjust the width of the chart area
+        //height: '50%',  // Adjust the height of the chart area
         //backgroundColor: '#E5ECF6' // Set chart area background color
-        /*left: 50,    // Adjust the left margin
+        left: 50,    // Adjust the left margin
         top: 70,     // Adjust the top margin
-        width: 550,   // Adjust the width of the chart area
-        height: 250  // Adjust the height of the chart area*/
+        width: 750,   // Adjust the width of the chart area
+        height: 450  // Adjust the height of the chart area*/
       },
       //lineWidth: 1.2,
       //pointSize: 2,
@@ -3473,7 +3473,6 @@ var ogliarola_SalentinaLayer = ui.Map.Layer(Ogliarola_Salentina, {color: '#195c2
 var cellina_di_NardoLayer = ui.Map.Layer(Cellina_di_Nardo, {color: '#ffc82d'}, 'Cellina di Nardo', false, 0.5);
 var ogliarola_garganicaLayer = ui.Map.Layer(Ogliarola_garganica, {color: '#d2dca0'}, 'Ogliarola Garganica', false, 0.5);
 
-
 map.layers().add(peranzanaLayer);
 map.layers().add(rotondellaLayer);
 map.layers().add(coratinaLayer);
@@ -3482,6 +3481,7 @@ map.layers().add(cima_di_MolaLayer);
 map.layers().add(ogliarola_SalentinaLayer);
 map.layers().add(cellina_di_NardoLayer);
 map.layers().add(ogliarola_garganicaLayer);
+
 //==============================================================================
 // End Olive Groves Layers
 //==============================================================================
@@ -4451,16 +4451,18 @@ function Edit() {
     drawingTools.setDrawModes(['point', 'polygon']),
     openButton.style().set('shown', false),
     map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
-    map.style().set('cursor', 'hand'),
-    //map.add(positionButton),
-    //map.add(openButton),
-    map.add(site_puglia),
-    map.add(title),
+    map.style().set('cursor', 'hand');
     map.clear(),
     map.setOptions('TERRAIN');
-    selectedLands = [];
-    isFirstExecutionGraph = true;
 
+      if(isFirstExecution){
+      map.add(positionButton),
+      map.add(openButton),
+      map.add(site_puglia),
+      map.add(title);
+  }
+  selectedLands = [];
+  isFirstExecutionGraph = true;
 }
 
 
@@ -4492,6 +4494,7 @@ var chooseButton = ui.Button({
        landTypeSelector.setDisabled(true);
     checkboxPanel.style().set('shown', true),
       roiButtonsPanel.style().set('shown', false);
+    drawButton.setDisabled(true);
     
     // Verify if we can activate the ADD MASK Button
     var isYearSelected = (dateTypeSelector.getValue() === 'YYYY' && yearSelector.getValue() !== null);
@@ -4517,6 +4520,7 @@ var drawButton = ui.Button({
     roiButtonsPanel.style().set('shown', false);
     map.centerObject(PUGLIA, 9);
   },
+  disabled:true,
   style: roiButtonStyle,
 });
 
@@ -5047,7 +5051,7 @@ function handleHistogram(histogramResult, band) {
         backgroundColor: '#FFFFFF',    // Legend background color
          },
       colors: ['#3b5703'],
-      //chartArea: { width: 45 },
+      chartArea: { width: 550,},
       bar: { gap :0, /*groupWidth: '0%'*/ },
       histogram: {
         bucketSize: 100,
@@ -5079,7 +5083,7 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   map.centerObject(selected_Land, 10);
   var index = visParams[selectedIndex];
 
-  if (!isFirstExecution2) {
+  if (!isFirstExecution) {
     // Clear all widgets from the control panel 
     print('Clear');
     legend.clear();
@@ -5184,7 +5188,7 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   downloadVI.add(downloadButton);
   controlPanel.add(downloadVI);
   
-  isFirstExecution2 = false;
+  isFirstExecution = false;
 }
 
 
@@ -5604,6 +5608,7 @@ var returnButton = ui.Button({
 var runButton = ui.Button({
   label: '⎗ ADD MASK',
   onClick: function () {
+    
  
     var selectedIndex = indexSelector.getValue(); // VI index
     var startDate;
@@ -5623,10 +5628,6 @@ var runButton = ui.Button({
       runButton.setDisabled(true);
       return;
     }
-    
-    
-    
-    
     
     
     
@@ -5663,7 +5664,7 @@ var runButton = ui.Button({
           animationButton.setDisabled(false);
       }
 
-        splitPanel.setSecondPanel(chartPanel),
+      splitPanel.setSecondPanel(chartPanel),
         chartPanel.style().set('shown', true);
         
       //ADD MASK
