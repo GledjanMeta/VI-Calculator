@@ -4453,7 +4453,7 @@ function Edit() {
     map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
     map.style().set('cursor', 'hand'),
     //map.add(positionButton),
-    map.add(openButton),
+    //map.add(openButton),
     map.add(site_puglia),
     map.add(title),
     map.clear(),
