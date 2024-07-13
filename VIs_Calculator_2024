@@ -4600,7 +4600,7 @@ var minMaxPanel = ui.Panel({
 var checkboxMinMax = ui.Checkbox({
   label: '⇅',
   value: false,
-  onChange: function (value) {
+  onChange: function (value){
    
     print('Max_Min Check: ', value);
     
