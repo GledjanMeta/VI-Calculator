@@ -4804,14 +4804,15 @@ var positionButton = ui.Button({
 var site_puglia = ui.Label('PUGLIA', { position: 'bottom-left' }).setUrl('https://pugliacon.regione.puglia.it/');
 var title = ui.Label({ value: 'Draw the Polygons of the agricultural area using the drawing tools', style: { color: 'red', position: 'bottom-center', fontWeight: 'bold' } });
 //Button show all
-var showButtons = ui.Button({
+/*var showButtons = ui.Button({
   label: 'SHOW',
   imageUrl: 'https://fonts.gstatic.com/s/i/materialiconsoutlined/fullscreen_exit/v12/24px.svg',
   onClick: function () {
     openButton.style().set('shown', true);
   },
   style: { position: 'bottom-right', padding: '0px', margin:'0px' }
-});
+});*/
+
 // ==================================================================================
 // Create a panel to hold the COLOR legend of the selected VI.
 var legend = ui.Panel({
@@ -4960,10 +4961,13 @@ function handleMinMax(minMaxValues, index) {
     
     
 // Function to calculate the histogram of an image within a region
-function calculateHistogram(image, band, region, callback) {
+function calculateHistogram(image, band, region, callback, year) {
   
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram({}),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
+    reducer: ee.Reducer.histogram({  //bucketSize: 100,
+    //maxBuckets: 2000,
+    //minBuckets: 500
+    }),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
     scale: 10,
     maxPixels: 1e9
@@ -5027,19 +5031,19 @@ function calculateHistogram(image, band, region, callback) {
 
   // Evaluate the result to get the actual values
   histogram.evaluate(function(result) {
-    callback(result[band], band);
+    callback(result[band], band, year);
   });
 }
 
 // Function to handle the histogram result and create a UI chart
-function handleHistogram(histogramResult, band) {
+function handleHistogram(histogramResult, band, year) {
   // Print the histogram result
   //print('Histogram:', histogramResult);
   var varLabel = checkVariation.getValue() ? ("Δ ") : ("");
   print('Calculating ' + varLabel + band + ' Histogram...');
   
   var options = {
-      title: varLabel + 'Histogram',
+      title: varLabel + 'Histogram ' + year,
       titleTextStyle: {
           bold: true,
           color: 'black',
@@ -5049,6 +5053,7 @@ function handleHistogram(histogramResult, band) {
           textAlign: 'center'
         },
       vAxis: { title: 'Pixels Frequency',
+               logScale: true,
                titleTextStyle: { color: 'black', fontWeight: 'bold'},
                textStyle: { color: 'black' },// Set text color for the y-axis
                gridlines: { color: 'lightgray' }, // Add vertical grid lines
@@ -5098,7 +5103,7 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
 
   map.centerObject(selected_Land, 10);
   var index = visParams[selectedIndex];
-
+  var histoLabel;
   if (!isFirstExecution) {
     // Clear all widgets from the control panel 
     print('Clear');
@@ -5108,7 +5113,7 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
     map.remove(legend);
     
   }
-
+  
   // Filter the image collection
   var img = generateImageCollection(startDate, endDate, selected_Land, selectedIndex, uliveti_Region);
 
@@ -5117,7 +5122,7 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
     var yearVar = variationYearSelector.getValue();
     var activeList = variationYearSelector.items();
     var currentLabel = getLabelForValue(activeList, yearVar);     // Recupera la label corrispondente al valore corrente
-    
+    histoLabel = currentLabel;
     var startDateVar;
     var endDateVar;
     
@@ -5155,6 +5160,7 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
     
     //Get Year
     var year = startDate.split('-')[0];
+    histoLabel = year;
     layer = ui.Map.Layer(img.select(selectedIndex), index, selectedIndex + ' ' + year);    //map.addLayer(img.select(selectedIndex), index, selectedIndex + ' ' + year;
   }
   
@@ -5173,8 +5179,9 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
   //var semplifiedUlivetiRegion = ulivetiRegion.geometry().dissolve().simplify(1000); 
   getMinMax(img, selected_Land, selectedIndex, handleMinMax);
 
+
   // Calculate the histogram with a callback to handle the result
-  calculateHistogram(img, selectedIndex, selected_Land, handleHistogram);
+  calculateHistogram(img, selectedIndex, selected_Land, handleHistogram, histoLabel);
 
   
 
@@ -5308,7 +5315,8 @@ function addMultipleIndexLayers(startDate, endDate, selected_Lands, selectedInde
   
   // Calculate the min and the max values of img
   getMinMax(img, combinedLands, selectedIndex, handleMinMax);
-  
+  //calculateHistogram(img, selectedIndex, combinedLands, handleHistogram, year);
+
   // Add download button
   downloadButton = ui.Button({
     label: '⇓ ' + selectedIndex,
@@ -5493,7 +5501,6 @@ function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex,
 
   // Add the chart to the panel
   chartPanel.add(chart0);
-  
 }
 
 
@@ -5871,6 +5878,7 @@ var clearAll = ui.Button({
       map.drawingTools().layers().forEach(function (layer) { layer.setShown(true); }), // ADD all the hidden layers
       map.style().set('cursor', 'hand'),
       map.clear(),
+      chartPanel.clear();
       map.setOptions('Hybrid');
       map.add(positionButton);
       //returnButton.onClick();
@@ -5956,7 +5964,7 @@ map.add(positionButton);
 map.add(openButton);
 openButton.style().set('shown', false);  //Default 
 map.add(site_puglia);
-map.add(showButtons);
+//map.add(showButtons);
 //map.setOptions('Hybrid');   //Makes the Map Satellite mode
 map.setOptions('TERRAIN');
 
