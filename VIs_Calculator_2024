@@ -4964,9 +4964,9 @@ function handleMinMax(minMaxValues, index) {
 function calculateHistogram(image, band, region, callback, year) {
   
   var histogram = image.reduceRegion({
-    reducer: ee.Reducer.histogram({  //bucketSize: 100,
-    //maxBuckets: 2000,
-    //minBuckets: 500
+    reducer: ee.Reducer.histogram({  //maxRaw: 10000000,
+    //maxBuckets: 16,  // power of 2
+    minBucketWidth: 0.2 , // minimo grandezza del contenitore
     }),   // { maxBuckets: 20, minBucketWidth: 0.1} // Increase or decrease this value as needed // Adjust this value to define the bin width
     geometry: region,
     scale: 10,
@@ -5053,7 +5053,7 @@ function handleHistogram(histogramResult, band, year) {
           textAlign: 'center'
         },
       vAxis: { title: 'Pixels Frequency',
-               logScale: true,
+               //logScale: true,
                titleTextStyle: { color: 'black', fontWeight: 'bold'},
                textStyle: { color: 'black' },// Set text color for the y-axis
                gridlines: { color: 'lightgray' }, // Add vertical grid lines
@@ -5074,13 +5074,13 @@ function handleHistogram(histogramResult, band, year) {
       colors: ['#3b5703'],
       chartArea: { width: 550},
       bar: { gap :0, /*groupWidth: '0%'*/ },
-      histogram: {
-        bucketSize: 100,
-        maxNumBuckets: 2000, // nr max of cans
-        minNumBuckets: 500,
+      //histogram: {
+        //bucketSize: 100,
+        //maxNumBuckets: 2000, // nr max of cans
+        //minNumBuckets: 500,
         //minValue: -1,
         //maxValue: 1
-      }
+      //}
     };
 
   // Create a histogram chart using the result
