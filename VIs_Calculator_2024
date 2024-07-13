@@ -4831,13 +4831,15 @@ var layer;
 // Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
-  var filteredCollection = L2_A.filterBounds(Peranzana)
+  selected_Land = Peranzana; //infiltrato
+  
+  var filteredCollection = L2_A.filterBounds(selected_Land)
                                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
                                .filterDate(beginDate, lastDate)
                                .select(['B2', 'B3', 'B4', 'B5', 'B8', 'B11'])  // Select only the bands of interest
                                .map(vegetationIndices)  // Apply vegetation indices function
                                .select(selected_Index)  // Select the specified vegetation index
-                               .map(function(image) { return image.clip(Peranzana);})
+                               .map(function(image) { return image.clip(selected_Land);})
                                .mean()
                                .clip(oliveGroves_Region);  // Clip to the region of interest
 
@@ -4959,6 +4961,8 @@ function handleMinMax(minMaxValues, index) {
     
 // Function to calculate the histogram of an image within a region
 function calculateHistogram(image, band, region, callback, year) {
+  
+  region=Peranzana; //Infiltarto
   
   var histogram = image.reduceRegion({
     reducer: ee.Reducer.histogram({  //maxRaw: 10000000,
@@ -5099,7 +5103,7 @@ function handleHistogram(histogramResult, band, year) {
 function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, uliveti_Region) {
 
   
-  map.centerObject(selected_Land, 10);
+  //map.centerObject(selected_Land, 10);
   var index = visParams[selectedIndex];
   var histoLabel;
   if (!isFirstExecution) {
