@@ -3401,7 +3401,7 @@ var chartStyle = {
        },
       curveType: 'function',    // Smoothing option for lines
       backgroundColor: '#FFFFFF', // Change background color
-      height: 550,
+      height: 450,
       chartArea: { 
         //left: '10%',    // Adjust the left margin
         //top: '10%',     // Adjust the top margin
@@ -3410,7 +3410,7 @@ var chartStyle = {
         //backgroundColor: '#E5ECF6' // Set chart area background color
         left: 100,    // Adjust the left margin
         top: 70,     // Adjust the top margin
-        width: 850,   // Adjust the width of the chart area
+        width: 750,   // Adjust the width of the chart area
         height: 350  // Adjust the height of the chart area*/
       },
       //lineWidth: 1.2,
@@ -4831,7 +4831,7 @@ var layer;
 // Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
-  //selected_Land = Peranzana; //infiltrato
+  selected_Land = Cellina_di_Nardo; //infiltrato
   
   var filteredCollection = L2_A.filterBounds(selected_Land)
                                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
@@ -4962,7 +4962,7 @@ function handleMinMax(minMaxValues, index) {
 // Function to calculate the histogram of an image within a region
 function calculateHistogram(image, band, region, callback, year) {
   
-  //region=Peranzana; //Infiltarto
+  region=Cellina_di_Nardo; //Infiltarto
   
   var histogram = image.reduceRegion({
     reducer: ee.Reducer.histogram({  //maxRaw: 10000000,
@@ -5151,7 +5151,8 @@ function addSingleIndexLayer(startDate, endDate, selected_Land, selectedIndex, u
     
     var imgVar = generateImageCollection(startDateVar, endDateVar, selected_Land, selectedIndex, uliveti_Region);
     img = imgVar.subtract(img);//.divide(img).multiply(1); //variazione percentuale .multiply(100) tra due immagini 
-    
+    /*subtract: Is a method that performs pixel-wise subtraction between the two images. 
+    It subtracts the pixel values of img from the corresponding pixel values of imgVar.*/
 
     print(img);
     print(img.getInfo());
