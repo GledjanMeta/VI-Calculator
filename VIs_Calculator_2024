@@ -4831,7 +4831,7 @@ var layer;
 // Function that filters the Sentinel data collection based on the parameters
 function generateImageCollection(beginDate, lastDate, selected_Land, selected_Index, oliveGroves_Region) {
 
-  selected_Land = Cellina_di_Nardo; //infiltrato
+  selected_Land = Peranzana; //infiltrato
   
   var filteredCollection = L2_A.filterBounds(selected_Land)
                                .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
@@ -4962,7 +4962,7 @@ function handleMinMax(minMaxValues, index) {
 // Function to calculate the histogram of an image within a region
 function calculateHistogram(image, band, region, callback, year) {
   
-  region=Cellina_di_Nardo; //Infiltarto
+  region=Peranzana; //Infiltarto
   
   var histogram = image.reduceRegion({
     reducer: ee.Reducer.histogram({  //maxRaw: 10000000,
@@ -5505,6 +5505,9 @@ function addSingleVI_Graphs(start_Date, end_Date, selected_Lands, selectedIndex,
   // Add the chart to the panel
   chartPanel.add(chart0);
 }
+
+
+
 
 
 
