@@ -3401,7 +3401,7 @@ var chartStyle = {
        },
       curveType: 'function',    // Smoothing option for lines
       backgroundColor: '#FFFFFF', // Change background color
-      height: 500,
+      height: 800,
       chartArea: { 
         //left: '10%',    // Adjust the left margin
         //top: '10%',     // Adjust the top margin
@@ -3410,8 +3410,8 @@ var chartStyle = {
         //backgroundColor: '#E5ECF6' // Set chart area background color
         left: 100,    // Adjust the left margin
         top: 70,     // Adjust the top margin
-        width: 850,   // Adjust the width of the chart area
-        height: 350  // Adjust the height of the chart area*/
+        width: 1050,   // Adjust the width of the chart area
+        height: 450  // Adjust the height of the chart area*/
       },
       //lineWidth: 1.2,
       //pointSize: 2,
@@ -5528,12 +5528,12 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
   // Select only the calculated indices for display
   var   Vindices = ['RVI', 'NDVI','NDRE', 'GNDVI', 'NDGRI', 'TVI', 'MTVI', 'SAVI', 'OSAVI', 'SAVI2', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI', 'NDWI','GCI', 'RECI'];
 
-  //selected_Land = Cima_di_Mola;
+  selected_Land = Puglia_South;
   
   
   // Filter the image collection
   var img = L2_A.filterBounds(selectedLand)
-    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 1)
+    .filterMetadata('CLOUD_COVERAGE_ASSESSMENT', 'LESS_THAN', 0.1)
     .filterDate(start_Date, end_Date)
     .select(['B2', 'B3', 'B4', 'B5','B8', 'B11'])    // Select only the bands of interest
     .map(vegetationIndices)
@@ -5555,10 +5555,10 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
   //*********************************** CHART 1 *********************************
   // Create CHART
   var chart1 = ui.Chart.image.series({
-    imageCollection: img.select(['NDVI','NDRE', 'GNDVI', 'NDGRI', 'NDWI']),
+    imageCollection: img.select(['NDVI','NDRE', 'GCI','EVI2', 'NDGRI', 'LSWI']),
     region: selected_Land,
     reducer: ee.Reducer.mean(),
-    scale: 100,                // Adjust scale as needed
+    scale: 30,                // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
   }).setOptions(chartStyle).setChartType('LineChart');
   
@@ -5575,17 +5575,17 @@ function addSingleVIsGraphs(start_Date, end_Date, selected_Land, uliveti_Region)
 
 
   //*********************************** CHART 2 ********************************
-  var chart2 = ui.Chart.image.series({
+  /*var chart2 = ui.Chart.image.series({
     imageCollection: img.select(['TVI', 'MTVI', 'SAVI', 'OSAVI', 'MSAVI', 'EVI', 'EVI2', 'GDVI', 'LSWI']),
     region: selectedLand,
     reducer: ee.Reducer.mean(),
     scale: 100,        // Adjust scale as needed
     xProperty: 'system:time_start', // gets the image at a specific time 
-  }).setOptions(chartStyle);
+  }).setOptions(chartStyle);*/
   
  
   chartPanel.add(chart1);
-  chartPanel.add(chart2);
+  //chartPanel.add(chart2);
 
   //isFirstExecutionChart = false;
 }
