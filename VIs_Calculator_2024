@@ -3458,7 +3458,6 @@ var layerNames = ['Peranzana', 'Rotondella', 'Coratina', 'Cima di Bitonto', 'Cim
 var northLayer = ui.Map.Layer(Puglia_North, {color: '#40968e'}, 'Puglia Nord', false, 0.5);
 var centralLayer = ui.Map.Layer(Puglia_Central, {color: '#b5d011'}, 'Puglia Central', false, 0.5);
 var southLayer = ui.Map.Layer(Puglia_South, {color: '#ee9400'}, 'Puglia Sud', false, 0.5);
-
 var peranzanaLayer = ui.Map.Layer(Peranzana, {color: '#a89cb9'}, 'Peranzana', false, 0.5);
 var rotondellaLayer = ui.Map.Layer(Rotondella, {color: '#f7b4d0'}, 'Rotondella', false, 0.5);
 var coratinaLayer = ui.Map.Layer(Coratina, {color: '#c179a3'}, 'Coratina', false, 0.5);
