@@ -3421,7 +3421,7 @@ var chartStyle = {
 
 
 
-//Defined visualization parameters with color palettes
+//Defined visualization parameters with color palettes for all the vegetation indices
 var visParams = {
   RVI:   { min:  0, max: 5, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
   NDVI:  { min: -1, max: 1, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]},
@@ -3443,14 +3443,15 @@ var visParams = {
   RECI:  { min: 0, max: 10, palette: ["#0000FF", "#00e5ff", "#FF0000", "#f2ff00", "#8A2BE2", "#FF8C00", "#00ff1a", "#006400"]}
 };
 
-
-
 //==============================================================================
 // END STYLE Section
 //==============================================================================
 
+
+
+
 //==============================================================================
-// Various Olive Groves Layers
+// Various Olive Groves Layers added to the map
 //==============================================================================
 var layerNames = ['Peranzana', 'Rotondella', 'Coratina', 'Cima di Bitonto', 'Cima di Mola', 'Ogliarola Salentina', 'Cellina di Nardo', 'Ogliarola Garganica'];
 
@@ -3479,6 +3480,7 @@ map.layers().add(ogliarola_garganicaLayer);
 //==============================================================================
 // End Olive Groves Layers
 //==============================================================================
+
 
 //==============================================================================
 // SET Drawing Tools
@@ -3648,7 +3650,7 @@ var closeButton = ui.Button({
 // =============================================================================
 // Logo
 var logo = ee.Image(logoApp).visualize({
-    bands:  ['b1', 'b2', 'b3'],
+    bands:  ['b1', 'b2', 'b3'], // These are the three main colors of an img
     min: 0,
     max: 255
     });
