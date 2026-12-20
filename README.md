@@ -128,7 +128,7 @@ The app computes the following indices (formulas as implemented in the script):
   IMAGE PLACEHOLDER 2 (control panel)
   Upload a close-up of the left control panel as docs/images/control-panel.png
 -->
-![Control panel](docs/images/graph.png)
+![Control panel](docs/images/graphs.png)
 
 
 ### 1. Select the period
