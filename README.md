@@ -281,3 +281,5 @@ Developed by **Gledjan Meta**.
 - GitHub: [@GledjanMeta](https://github.com/GledjanMeta)
 
 If you use this app or the code in your work, please credit the author and link to this repository.
+<div align="center"><sub>Built by Gledjan Meta at Politecnico di Bari.</sub></div>
+
