@@ -21,7 +21,6 @@
   3. Keep the file name below identical to the one you uploaded.
 -->
 ![VI Calculator interface](docs/images/app-overview.png)
-*Screenshot placeholder: the full app, with the control panel on the left and the map on the right.*
 
 ---
 
@@ -280,6 +279,5 @@ This project is released under the **GNU General Public License v3.0**. See the 
 Developed by **Gledjan Meta**.
 
 - GitHub: [@GledjanMeta](https://github.com/GledjanMeta)
-- Contact: *add your email or LinkedIn here*
 
 If you use this app or the code in your work, please credit the author and link to this repository.
