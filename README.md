@@ -202,7 +202,6 @@ The point or the centre of each polygon must fall inside one of the three Apulia
   Upload a screenshot of the right-hand charts panel as docs/images/charts.png
 -->
 ![Charts panel](docs/images/charts.png)
-*Screenshot placeholder: time-series chart and histogram.*
 
 **Download.** The **⇓ INDEX** button starts an export task of the map as an RGB image (10 m resolution) to your Google Drive. You need to be signed in to Earth Engine and run the task from the **Tasks** tab.
 
